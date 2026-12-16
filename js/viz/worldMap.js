@@ -1,3 +1,4 @@
+import { renderSupplyChainArcs } from "./buildArcs.js";
 import { REGIONAL_BIOMES } from '../domain/biomes.js';
 import { lonLatToWorldNorm, worldNormToScreen } from '../domain/spatial.js';
 
@@ -42,6 +43,9 @@ export function renderWorldMap(canvas, speciesList, options) {
     basemap = 'satellite',
     showBiomes = true,
     viewport = { centerLon: 8, centerLat: 10, zoom: 1.55 },
+    buildAnalysis = null,
+    workshop = null,
+    showArcs = true,
     onTileLoad = null
   } = options || {};
 
@@ -152,5 +156,8 @@ export function renderWorldMap(canvas, speciesList, options) {
   }
 
   ctx.globalAlpha = 1.0;
+  if (showArcs && buildAnalysis && workshop) {
+    renderSupplyChainArcs(ctx, buildAnalysis, workshop, viewport, w, h);
+  }
   return { totalPlotted, hitTargets };
 }

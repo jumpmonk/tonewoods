@@ -1,0 +1,114 @@
+import { BUILD_SLOTS } from '../domain/buildAnalysis.js';
+import { WORKSHOP_PRESETS } from '../domain/workshops.js';
+
+function fmtRange(minVal, maxVal, digits = 2, suffix = '') {
+  if (Math.abs(maxVal - minVal) < 0.05) return `${minVal.toFixed(digits)}${suffix}`;
+  return `${minVal.toFixed(digits)}–${maxVal.toFixed(digits)}${suffix}`;
+}
+
+export function renderBuildPanel(container, allSpecies, buildState, analysis, callbacks) {
+  const { allBuilds, activeBuildId, buildName, selection, freight, salvaged, pickingShopOnMap } = buildState;
+  const workshop = buildState.workshop || WORKSHOP_PRESETS[0];
+  const activeObj = allBuilds.find((b) => b.id === activeBuildId);
+  const canDelete = Boolean(activeObj && !activeObj.isSample);
+
+  const savedOpts = allBuilds
+    .map((b) => `<option value="${b.id}" ${b.id === activeBuildId ? 'selected' : ''}>${b.name}</option>`)
+    .join('');
+
+  const workshopOpts = WORKSHOP_PRESETS.map(
+    (w) => `<option value="${w.id}" ${workshop.presetId === w.id ? 'selected' : ''}>${w.name}</option>`
+  ).join('');
+
+  const slotRowsHtml = BUILD_SLOTS.map((slot) => {
+    const opts = allSpecies
+      .map(
+        (sp) =>
+          `<option value="${sp.id}" ${selection[slot.key] === sp.id ? 'selected' : ''}>${sp.common_name}</option>`
+      )
+      .join('');
+    const checked = salvaged[slot.key] ? 'checked' : '';
+    return `
+      <div class="build-slot">
+        <div class="build-slot-top">
+          <span>${slot.label}</span>
+          <label class="salvage-lbl" title="Urban salvage / estate / reclaimed wood">
+            <input type="checkbox" data-salvage="${slot.key}" ${checked} /> Salvaged
+          </label>
+        </div>
+        <select data-slot="${slot.key}">${opts}</select>
+      </div>`;
+  }).join('');
+
+  const citesBadges = analysis.citesFlags.length
+    ? analysis.citesFlags
+        .map((x) => `<div class="flag-item warn"><strong>${x.species.common_name}:</strong> ${x.species.cites_note}</div>`)
+        .join('')
+    : '<div class="flag-item ok">No CITES-listed species in current build.</div>';
+
+  const govBadges = analysis.highGovFlags.length
+    ? analysis.highGovFlags
+        .map((x) => `<div class="flag-item risk"><strong>${x.species.common_name}:</strong> ${x.species.governance_note}</div>`)
+        .join('')
+    : '<div class="flag-item ok">Low governance &amp; illegal-logging risk across build.</div>';
+
+  container.innerHTML = `
+    <div class="build-slot">
+      <div class="build-slot-top"><span>Saved &amp; Sample Builds</span><span class="muted">${allBuilds.length} total</span></div>
+      <select id="savedBuildSelect">${savedOpts}</select>
+      <div class="save-bar">
+        <input type="text" id="buildNameInp" value="${buildName.replace(/"/g, '&quot;')}" placeholder="Instrument name..." />
+        <button type="button" class="mini-btn active-pick" id="saveBuildBtn">Save</button>
+        ${canDelete ? '<button type="button" class="mini-btn" id="delBuildBtn" title="Delete saved build">Del</button>' : ''}
+      </div>
+    </div>
+    <p class="muted" style="margin:2px 0 4px;">${activeObj?.specs || 'Custom Luthier Build'}</p>
+    <div class="build-slot">
+      <div class="build-slot-top"><span>Workshop Location</span><span class="muted">${workshop.lat.toFixed(2)}°, ${workshop.lon.toFixed(2)}°</span></div>
+      <select id="workshopSelect">${workshopOpts}</select>
+      <div class="coord-row">
+        <input type="number" step="0.01" id="shopLatInp" value="${workshop.lat}" placeholder="Lat" title="Workshop Latitude" />
+        <input type="number" step="0.01" id="shopLonInp" value="${workshop.lon}" placeholder="Lon" title="Workshop Longitude" />
+        <button type="button" class="mini-btn ${pickingShopOnMap ? 'active-pick' : ''}" id="pickOnMapBtn">
+          ${pickingShopOnMap ? 'Click Map...' : 'Pick Map'}
+        </button>
+      </div>
+    </div>
+    <div class="build-slots">${slotRowsHtml}</div>
+    <div class="freight-row">
+      <span>Transport Mode:</span>
+      <div class="seg-group">
+        <button type="button" class="seg-btn ${freight === 'sea' ? 'active' : ''}" data-freight="sea">Sea Freight</button>
+        <button type="button" class="seg-btn ${freight === 'air' ? 'active' : ''}" data-freight="air">Air Billet</button>
+      </div>
+    </div>
+    <div class="metric-grid">
+      <div class="metric-box"><span>Transport CO₂e</span><strong>${fmtRange(analysis.minShipCo2, analysis.maxShipCo2, 2, ' kg')}</strong></div>
+      <div class="metric-box"><span>Stored Carbon</span><strong>-${analysis.totalStoredCo2.toFixed(2)} kg</strong></div>
+      <div class="metric-box"><span>Max Rotation Debt</span><strong>${analysis.maxRotation} yrs</strong></div>
+      <div class="metric-box"><span>Top / Back R-Ratio</span><strong>${analysis.radiationContrast.toFixed(2)}x</strong></div>
+    </div>
+    <div class="section-mini">CITES &amp; Cross-Border Compliance</div>
+    ${citesBadges}
+    <div class="section-mini">Governance, Human &amp; Provenance Risk</div>
+    ${govBadges}
+  `;
+
+  container.querySelector('#savedBuildSelect')?.addEventListener('change', (e) => callbacks.onSelectBuild(e.target.value));
+  container.querySelector('#buildNameInp')?.addEventListener('input', (e) => callbacks.onNameInput(e.target.value));
+  container.querySelector('#saveBuildBtn')?.addEventListener('click', () => callbacks.onSaveBuild());
+  container.querySelector('#delBuildBtn')?.addEventListener('click', () => callbacks.onDeleteBuild());
+  container.querySelector('#workshopSelect')?.addEventListener('change', (e) => callbacks.onWorkshopPreset(e.target.value));
+  container.querySelector('#shopLatInp')?.addEventListener('change', (e) => callbacks.onWorkshopCoords(Number(e.target.value), workshop.lon));
+  container.querySelector('#shopLonInp')?.addEventListener('change', (e) => callbacks.onWorkshopCoords(workshop.lat, Number(e.target.value)));
+  container.querySelector('#pickOnMapBtn')?.addEventListener('click', () => callbacks.onToggleMapPick());
+  container.querySelectorAll('[data-slot]').forEach((sel) => {
+    sel.addEventListener('change', () => callbacks.onSlotChange(sel.dataset.slot, sel.value));
+  });
+  container.querySelectorAll('[data-salvage]').forEach((chk) => {
+    chk.addEventListener('change', () => callbacks.onSalvageChange(chk.dataset.salvage, chk.checked));
+  });
+  container.querySelectorAll('[data-freight]').forEach((btn) => {
+    btn.addEventListener('click', () => callbacks.onFreightChange(btn.dataset.freight));
+  });
+}

@@ -1,67 +1,94 @@
 import { computeAcousticMetrics, relativePlateThickness } from './domain/acoustics.js';
 import { filterSpecies } from './domain/spatial.js';
+import { analyzeGuitarBuild } from './domain/buildAnalysis.js';
+import { WORKSHOP_PRESETS, resolveWorkshop } from './domain/workshops.js';
+import { SAMPLE_BUILDS, getAllBuilds, saveUserBuild, deleteUserBuild } from './domain/buildStore.js';
 import { renderWorldMap } from './viz/worldMap.js';
 import { renderAshbyPlot } from './viz/ashbyPlot.js';
+import { renderBuildPanel } from './ui/buildPanel.js';
+import { bindCanvasInteractions } from './ui/interactions.js';
+import { renderInstrumentsView } from './ui/instrumentsView.js';
+import { renderHumanCostPanel } from './viz/humanCostPanel.js';
+import { renderCoupledBodyView } from './viz/bodyResponsePlot.js';
 
-const DEFAULT_VIEWPORT = { centerLon: 10, centerLat: 10, zoom: 1.5 };
+const DEFAULT_VIEWPORT = { centerLon: -15, centerLat: 18, zoom: 1.45 };
+const initialBuilds = getAllBuilds();
+const firstBuild = initialBuilds[0];
 
 const state = {
   allSpecies: [],
-  selectedId: 'sitka_spruce',
+  speciesById: new Map(),
+  selectedId: firstBuild.woods.top,
   hoveredId: null,
   region: 'all',
   role: 'all',
   cites: 'all',
   basemap: 'satellite',
   showBiomes: true,
+  showArcs: true,
   viewport: { ...DEFAULT_VIEWPORT },
+  build: {
+    allBuilds: initialBuilds,
+    activeBuildId: firstBuild.id,
+    buildName: 'My Custom Build',
+    selection: { ...firstBuild.woods },
+    salvaged: { ...firstBuild.salvaged },
+    freight: firstBuild.freight,
+    workshop: { ...firstBuild.workshop },
+    pickingShopOnMap: false,
+    bodyCfg: { archetype: 'asym_000', bracing: 'radial', topMm: 2.65, backMm: 2.40 }
+  },
   mapHits: [],
   ashbyHits: []
 };
 
-const mapCanvas = document.getElementById('worldMapCanvas');
-const ashbyCanvas = document.getElementById('ashbyCanvas');
-const mapTooltip = document.getElementById('mapTooltip');
-const ashbyTooltip = document.getElementById('ashbyTooltip');
-const occCountBadge = document.getElementById('occCountBadge');
-const speciesListEl = document.getElementById('speciesList');
-const selectedCardEl = document.getElementById('selectedCard');
+const els = {
+  mapCanvas: document.getElementById('worldMapCanvas'),
+  ashbyCanvas: document.getElementById('ashbyCanvas'),
+  mapTooltip: document.getElementById('mapTooltip'),
+  ashbyTooltip: document.getElementById('ashbyTooltip'),
+  occCountBadge: document.getElementById('occCountBadge'),
+  speciesList: document.getElementById('speciesList'),
+  selectedCard: document.getElementById('selectedCard'),
+  buildView: document.getElementById('buildView'),
+  speciesView: document.getElementById('speciesView'),
+  humanLedger: document.getElementById('humanLedgerPanel'),
+  coupledBody: document.getElementById('coupledBodyPanel')
+};
+
+function applyBuildToState(b) {
+  state.build.activeBuildId = b.id;
+  state.build.buildName = b.isSample ? `${b.name.replace(/^Sample \d+:\s*/, '')} (Copy)` : b.name;
+  state.build.selection = { ...b.woods };
+  state.build.salvaged = { ...b.salvaged };
+  state.build.freight = b.freight || 'sea';
+  state.build.workshop = { ...(b.workshop || WORKSHOP_PRESETS[0]) };
+  state.selectedId = b.woods.top;
+}
 
 function renderDetail(filtered) {
   const active = filtered.find((s) => s.id === state.selectedId) || filtered[0] || null;
   if (active) state.selectedId = active.id;
 
-  speciesListEl.innerHTML = '';
+  els.speciesList.innerHTML = '';
   for (const sp of filtered) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `species-btn ${sp.id === state.selectedId ? 'active' : ''}`.trim();
     btn.innerHTML = `<span>${sp.common_name}</span><span class="muted">${sp.region}</span>`;
-    btn.addEventListener('click', () => {
-      state.selectedId = sp.id;
-      render();
-    });
-    btn.addEventListener('mouseenter', () => {
-      state.hoveredId = sp.id;
-      renderChartsOnly();
-    });
-    btn.addEventListener('mouseleave', () => {
-      state.hoveredId = null;
-      renderChartsOnly();
-    });
-    speciesListEl.appendChild(btn);
+    btn.addEventListener('click', () => { state.selectedId = sp.id; render(); });
+    els.speciesList.appendChild(btn);
   }
 
   if (!active) {
-    selectedCardEl.innerHTML = '<p class="muted">No species match current filters.</p>';
+    els.selectedCard.innerHTML = '<p class="muted">No species match current filters.</p>';
     return;
   }
 
   const m = computeAcousticMetrics(active.density_kg_m3, active.youngs_modulus_gpa);
-  const sitkaSpeed = 5196.2;
-  const relThick = relativePlateThickness(m.soundSpeedMs, sitkaSpeed);
+  const relThick = relativePlateThickness(m.soundSpeedMs, 5196.2);
 
-  selectedCardEl.innerHTML = `
+  els.selectedCard.innerHTML = `
     <strong>${active.common_name}</strong> (<em>${active.scientific_name}</em>)<br/>
     <span class="muted">${active.biome} • CITES: ${active.cites}</span>
     <div class="metric-grid">
@@ -70,220 +97,157 @@ function renderDetail(filtered) {
       <div class="metric-box"><span>Radiation Ratio (R)</span><strong>${m.radiationRatio.toFixed(2)}</strong></div>
       <div class="metric-box"><span>Impedance (Z)</span><strong>${m.impedanceMrayl.toFixed(2)} MRayl</strong></div>
     </div>
-    <p class="muted">Equal-freq thickness vs. Sitka: <strong>${relThick.toFixed(2)}x</strong> • Janka: ${active.janka_n?.toLocaleString() ?? "—"} N</p>
-    <p class="muted">Shrinkage (Rad / Tan): ${active.radial_shrink_pct ?? "—"}% / ${active.tangential_shrink_pct ?? "—"}% • tan(&delta;): ${active.damping_tan_delta}</p>
-    <p class="muted" style="margin-top:6px;">Source: ${active.source_citation}</p>
+    <p class="muted">Equal-freq thickness vs. Sitka: <strong>${relThick.toFixed(2)}x</strong> • Janka: ${active.janka_n?.toLocaleString() ?? '—'} N</p>
+    <p class="muted">Shrinkage (Rad / Tan): ${active.radial_shrink_pct ?? '—'}% / ${active.tangential_shrink_pct ?? '—'}%</p>
+    <p class="muted" style="margin-top:4px;">${active.governance_note}</p>
   `;
 }
 
-function getFiltered() {
-  return filterSpecies(state.allSpecies, {
-    region: state.region,
-    role: state.role,
-    cites: state.cites
-  });
-}
+const getFiltered = () => filterSpecies(state.allSpecies, { region: state.region, role: state.role, cites: state.cites });
+const getAnalysis = () => analyzeGuitarBuild(state.build.selection, state.speciesById, {
+  workshop: resolveWorkshop(state.build.workshop),
+  freight: state.build.freight,
+  salvaged: state.build.salvaged
+});
 
 function renderChartsOnly() {
   const filtered = getFiltered();
-  const mapRes = renderWorldMap(mapCanvas, filtered, {
+  const mapRes = renderWorldMap(els.mapCanvas, filtered, {
     selectedId: state.selectedId,
     hoveredId: state.hoveredId,
     basemap: state.basemap,
     showBiomes: state.showBiomes,
+    showArcs: state.showArcs,
+    buildAnalysis: getAnalysis(),
+    workshop: resolveWorkshop(state.build.workshop),
     viewport: state.viewport,
     onTileLoad: () => renderChartsOnly()
   });
-  occCountBadge.textContent = `${mapRes.totalPlotted} occurrences`;
+  els.occCountBadge.textContent = `${mapRes.totalPlotted} occurrences`;
+  els.mapCanvas?.classList.toggle('pick-mode', Boolean(state.build.pickingShopOnMap));
   state.mapHits = mapRes.hitTargets;
-  state.ashbyHits = renderAshbyPlot(ashbyCanvas, filtered, state.selectedId, state.hoveredId);
+  const buildIds = new Set(Object.values(state.build.selection));
+  state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds);
 }
 
 function render() {
-  const filtered = getFiltered();
-  renderDetail(filtered);
+  renderBuildPanel(els.buildView, state.allSpecies, state.build, getAnalysis(), {
+    onSelectBuild: (id) => {
+      const found = state.build.allBuilds.find((b) => b.id === id);
+      if (found) { applyBuildToState(found); render(); }
+    },
+    onNameInput: (val) => { state.build.buildName = val; },
+    onSaveBuild: () => {
+      const current = state.build.allBuilds.find((b) => b.id === state.build.activeBuildId);
+      const saved = saveUserBuild({
+        id: current && !current.isSample ? current.id : null,
+        name: state.build.buildName,
+        woods: state.build.selection,
+        salvaged: state.build.salvaged,
+        freight: state.build.freight,
+        workshop: state.build.workshop
+      });
+      state.build.allBuilds = getAllBuilds();
+      state.build.activeBuildId = saved.id;
+      render();
+    },
+    onDeleteBuild: () => {
+      deleteUserBuild(state.build.activeBuildId);
+      state.build.allBuilds = getAllBuilds();
+      applyBuildToState(SAMPLE_BUILDS[0]);
+      render();
+    },
+    onSlotChange: (slot, id) => { state.build.selection[slot] = id; state.selectedId = id; render(); },
+    onSalvageChange: (slot, val) => { state.build.salvaged[slot] = val; render(); },
+    onFreightChange: (mode) => { state.build.freight = mode; render(); },
+    onWorkshopPreset: (presetId) => {
+      const found = WORKSHOP_PRESETS.find((w) => w.id === presetId) || WORKSHOP_PRESETS[0];
+      state.build.workshop = { presetId: found.id, name: found.name, lat: found.lat, lon: found.lon };
+      render();
+    },
+    onWorkshopCoords: (lat, lon) => {
+      state.build.workshop = { presetId: 'custom', name: `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`, lat, lon };
+      render();
+    },
+    onToggleMapPick: () => { state.build.pickingShopOnMap = !state.build.pickingShopOnMap; render(); }
+  });
+  renderHumanCostPanel(els.humanLedger, getAnalysis());
+  renderCoupledBodyView(
+    els.coupledBody,
+    state.speciesById.get(state.build.selection.top),
+    state.speciesById.get(state.build.selection.backSides),
+    state.speciesById.get('sitka_spruce'),
+    state.speciesById.get('east_indian_rosewood'),
+    state.build.bodyCfg,
+    (patch) => {
+      Object.assign(state.build.bodyCfg, patch);
+      render();
+    }
+  );
+  renderDetail(getFiltered());
   renderChartsOnly();
 }
 
-['regionFilter', 'roleFilter', 'citesFilter'].forEach((id) => {
-  document.getElementById(id)?.addEventListener('change', (e) => {
-    if (id === 'regionFilter') state.region = e.target.value;
-    if (id === 'roleFilter') state.role = e.target.value;
-    if (id === 'citesFilter') state.cites = e.target.value;
-    render();
-  });
-});
+const bindToggle = (id, fn) => document.getElementById(id)?.addEventListener('change', (e) => fn(e.target));
+bindToggle('regionFilter', (t) => { state.region = t.value; render(); });
+bindToggle('roleFilter', (t) => { state.role = t.value; render(); });
+bindToggle('citesFilter', (t) => { state.cites = t.value; render(); });
+bindToggle('biomeToggle', (t) => { state.showBiomes = t.checked; renderChartsOnly(); });
+bindToggle('arcsToggle', (t) => { state.showArcs = t.checked; renderChartsOnly(); });
 
 const satBtn = document.getElementById('baseSatBtn');
 const topoBtn = document.getElementById('baseTopoBtn');
-satBtn?.addEventListener('click', () => {
-  state.basemap = 'satellite';
-  satBtn.classList.add('active');
-  topoBtn?.classList.remove('active');
-  renderChartsOnly();
-});
-topoBtn?.addEventListener('click', () => {
-  state.basemap = 'topo';
-  topoBtn.classList.add('active');
-  satBtn?.classList.remove('active');
-  renderChartsOnly();
-});
-document.getElementById('biomeToggle')?.addEventListener('change', (e) => {
-  state.showBiomes = Boolean(e.target.checked);
-  renderChartsOnly();
-});
-document.getElementById('resetMapBtn')?.addEventListener('click', () => {
-  state.viewport = { ...DEFAULT_VIEWPORT };
-  renderChartsOnly();
+satBtn?.addEventListener('click', () => { state.basemap = 'satellite'; satBtn.classList.add('active'); topoBtn?.classList.remove('active'); renderChartsOnly(); });
+topoBtn?.addEventListener('click', () => { state.basemap = 'topo'; topoBtn.classList.add('active'); satBtn?.classList.remove('active'); renderChartsOnly(); });
+document.getElementById('resetMapBtn')?.addEventListener('click', () => { state.viewport = { ...DEFAULT_VIEWPORT }; renderChartsOnly(); });
+
+const tabBuild = document.getElementById('tabBuildBtn');
+const tabSpec = document.getElementById('tabSpeciesBtn');
+tabBuild?.addEventListener('click', () => { tabBuild.classList.add('active'); tabSpec?.classList.remove('active'); els.buildView?.classList.remove('hidden'); els.speciesView?.classList.add('hidden'); });
+tabSpec?.addEventListener('click', () => { tabSpec.classList.add('active'); tabBuild?.classList.remove('active'); els.speciesView?.classList.remove('hidden'); els.buildView?.classList.add('hidden'); });
+
+bindCanvasInteractions(els, state, render, renderChartsOnly, (lat, lon) => {
+  state.build.pickingShopOnMap = false;
+  state.build.workshop = { presetId: 'custom', name: `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`, lat, lon };
+  render();
 });
 
-let dragging = false;
-let dragStart = { x: 0, y: 0, lon: 0, lat: 0 };
 
-mapCanvas?.addEventListener('mousedown', (e) => {
-  dragging = true;
-  dragStart = {
-    x: e.clientX,
-    y: e.clientY,
-    lon: state.viewport.centerLon,
-    lat: state.viewport.centerLat
-  };
-});
+const navEco = document.getElementById('navEcologyBtn');
+const navAco = document.getElementById('navAcousticBtn');
+const navBen = document.getElementById('navBenchBtn');
+const pageEco = document.getElementById('pageEcology');
+const pageAco = document.getElementById('pageAcoustic');
+const pageBen = document.getElementById('pageBench');
 
-window.addEventListener('mouseup', () => {
-  dragging = false;
-});
+function setActivePage(page) {
+  navEco?.classList.toggle('active', page === 'ecology');
+  navAco?.classList.toggle('active', page === 'acoustic');
+  navBen?.classList.toggle('active', page === 'bench');
+  pageEco?.classList.toggle('hidden', page !== 'ecology');
+  pageAco?.classList.toggle('hidden', page !== 'acoustic');
+  pageBen?.classList.toggle('hidden', page !== 'bench');
+  if (page !== 'bench') renderChartsOnly();
+}
 
-window.addEventListener('mousemove', (e) => {
-  if (!dragging) return;
-  const rect = mapCanvas.getBoundingClientRect();
-  const dx = (e.clientX - dragStart.x) * (mapCanvas.width / rect.width);
-  const dy = (e.clientY - dragStart.y) * (mapCanvas.height / rect.height);
-  const degPerPx = 360 / (256 * 2 ** state.viewport.zoom);
-  state.viewport.centerLon = Math.max(-180, Math.min(180, dragStart.lon - dx * degPerPx));
-  state.viewport.centerLat = Math.max(-68, Math.min(72, dragStart.lat + dy * degPerPx * 0.72));
-  renderChartsOnly();
-});
-
-mapCanvas?.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  const delta = e.deltaY < 0 ? 0.35 : -0.35;
-  state.viewport.zoom = Math.max(1.1, Math.min(5.5, state.viewport.zoom + delta));
-  renderChartsOnly();
-}, { passive: false });
-
-mapCanvas?.addEventListener('mousemove', (e) => {
-  if (dragging) {
-    mapTooltip?.classList.add('hidden');
-    return;
+renderInstrumentsView(pageBen, (sampleId) => {
+  const found = state.build.allBuilds.find((b) => b.id === sampleId);
+  if (found) {
+    applyBuildToState(found);
+    render();
   }
-  const rect = mapCanvas.getBoundingClientRect();
-  const sx = (e.clientX - rect.left) * (mapCanvas.width / rect.width);
-  const sy = (e.clientY - rect.top) * (mapCanvas.height / rect.height);
-
-  let nearest = null;
-  let bestDist = 11;
-  for (const h of state.mapHits) {
-    const d = Math.hypot(h.x - sx, h.y - sy);
-    if (d < bestDist) {
-      bestDist = d;
-      nearest = h;
-    }
-  }
-
-  if (nearest) {
-    if (state.hoveredId !== nearest.id) {
-      state.hoveredId = nearest.id;
-      renderChartsOnly();
-    }
-    if (mapTooltip) {
-      mapTooltip.innerHTML = `<strong>${nearest.commonName}</strong><br/><em>${nearest.scientificName}</em><br/>${nearest.biome}<br/>${nearest.lat.toFixed(2)}°, ${nearest.lon.toFixed(2)}° • CITES: ${nearest.cites}`;
-      mapTooltip.style.left = `${Math.min(rect.width - 210, e.clientX - rect.left + 12)}px`;
-      mapTooltip.style.top = `${Math.max(8, e.clientY - rect.top - 12)}px`;
-      mapTooltip.classList.remove('hidden');
-    }
-  } else {
-    if (state.hoveredId !== null) {
-      state.hoveredId = null;
-      renderChartsOnly();
-    }
-    mapTooltip?.classList.add('hidden');
-  }
+  setActivePage('ecology');
 });
 
-mapCanvas?.addEventListener('click', (e) => {
-  const rect = mapCanvas.getBoundingClientRect();
-  const sx = (e.clientX - rect.left) * (mapCanvas.width / rect.width);
-  const sy = (e.clientY - rect.top) * (mapCanvas.height / rect.height);
-  for (const h of state.mapHits) {
-    if (Math.hypot(h.x - sx, h.y - sy) <= 11) {
-      state.selectedId = h.id;
-      render();
-      break;
-    }
-  }
-});
-
-ashbyCanvas?.addEventListener('mousemove', (e) => {
-  const rect = ashbyCanvas.getBoundingClientRect();
-  const sx = (e.clientX - rect.left) * (ashbyCanvas.width / rect.width);
-  const sy = (e.clientY - rect.top) * (ashbyCanvas.height / rect.height);
-
-  let nearest = null;
-  let bestDist = 14;
-  for (const h of state.ashbyHits) {
-    const d = Math.hypot(h.x - sx, h.y - sy);
-    if (d < bestDist) {
-      bestDist = d;
-      nearest = h;
-    }
-  }
-
-  if (nearest) {
-    if (state.hoveredId !== nearest.id) {
-      state.hoveredId = nearest.id;
-      renderChartsOnly();
-    }
-    if (ashbyTooltip) {
-      ashbyTooltip.innerHTML = `<strong>${nearest.commonName}</strong><br/>&rho;: ${nearest.density} kg/m³ • c: ${nearest.metrics.soundSpeedMs.toFixed(0)} m/s<br/>R: ${nearest.metrics.radiationRatio.toFixed(2)} • Z: ${nearest.metrics.impedanceMrayl.toFixed(2)} MRayl`;
-      ashbyTooltip.style.left = `${Math.min(rect.width - 210, e.clientX - rect.left + 12)}px`;
-      ashbyTooltip.style.top = `${Math.max(8, e.clientY - rect.top - 12)}px`;
-      ashbyTooltip.classList.remove('hidden');
-    }
-  } else {
-    if (state.hoveredId !== null) {
-      state.hoveredId = null;
-      renderChartsOnly();
-    }
-    ashbyTooltip?.classList.add('hidden');
-  }
-});
-
-ashbyCanvas?.addEventListener('mouseleave', () => {
-  ashbyTooltip?.classList.add('hidden');
-  if (state.hoveredId !== null) {
-    state.hoveredId = null;
-    renderChartsOnly();
-  }
-});
-
-ashbyCanvas?.addEventListener('click', (e) => {
-  const rect = ashbyCanvas.getBoundingClientRect();
-  const sx = (e.clientX - rect.left) * (ashbyCanvas.width / rect.width);
-  const sy = (e.clientY - rect.top) * (ashbyCanvas.height / rect.height);
-  for (const hit of state.ashbyHits) {
-    if (Math.hypot(hit.x - sx, hit.y - sy) <= 14) {
-      state.selectedId = hit.id;
-      render();
-      break;
-    }
-  }
-});
+navEco?.addEventListener('click', () => setActivePage('ecology'));
+navAco?.addEventListener('click', () => setActivePage('acoustic'));
+navBen?.addEventListener('click', () => setActivePage('bench'));
 
 async function init() {
   const res = await fetch('./data/processed/tonewoods.json');
   const json = await res.json();
-  state.allSpecies = json.species || [];
+  state.allSpecies = Array.isArray(json.species) ? json.species : [];
+  state.speciesById = new Map(state.allSpecies.map((s) => [s.id, s]));
   render();
 }
 

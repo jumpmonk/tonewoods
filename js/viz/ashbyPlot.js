@@ -4,14 +4,15 @@ const ROLE_COLORS = {
   soundboard: '#38bdf8',
   back_sides: '#f59e0b',
   neck: '#10b981',
-  fingerboard_bridge: '#c084fc'
+  fingerboard_bridge: '#c084fc',
+  purfling_rosette: '#f472b6'
 };
 
 function rectsOverlap(a, b) {
   return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
 }
 
-export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = null) {
+export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = null, buildIds = new Set()) {
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
   const h = canvas.height;
@@ -101,7 +102,7 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
   ctx.fillText('Speed of Sound c (m/s)', 0, 0);
   ctx.restore();
 
-  // 4. Compute Points & Prioritize Labels (Active + Landmark species when list is dense)
+  // 4. Compute Points & Prioritize Active + In-Build Species
   const points = speciesList.map((sp) => {
     const m = computeAcousticMetrics(sp.density_kg_m3, sp.youngs_modulus_gpa);
     return {
@@ -109,41 +110,60 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
       metrics: m,
       x: toX(sp.density_kg_m3),
       y: toY(m.soundSpeedMs),
-      isActive: sp.id === selectedId || sp.id === hoveredId
+      isActive: sp.id === selectedId || sp.id === hoveredId,
+      inBuild: buildIds.has(sp.id)
     };
   });
 
+  // Connect active build woods with a subtle dashed acoustic envelope
+  const buildPts = points.filter((p) => p.inBuild).sort((a, b) => a.x - b.x);
+  if (buildPts.length >= 2) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash(Array.of(4, 4));
+    ctx.beginPath();
+    buildPts.forEach((p, i) => {
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.stroke();
+    ctx.restore();
+  }
+
   const denseMode = points.length > 12;
   const labelCandidates = points
-    .filter((p) => p.isActive || !denseMode || p.sp.landmark)
+    .filter((p) => p.isActive || p.inBuild || !denseMode || p.sp.landmark)
     .sort((a, b) => {
       if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
+      if (a.inBuild !== b.inBuild) return a.inBuild ? -1 : 1;
       return a.y - b.y;
     });
 
-  const placedBoxes = points.map((p) => ({ x: p.x - 7, y: p.y - 7, w: 14, h: 14 }));
+  const placedBoxes = points.map((p) => ({ x: p.x - 8, y: p.y - 8, w: 16, h: 16 }));
   const labelPlacements = new Map();
 
   for (const p of labelCandidates) {
-    ctx.font = p.isActive ? 'bold 11px sans-serif' : '10px sans-serif';
-    const text = p.sp.common_name;
+    const bold = p.isActive || p.inBuild;
+    ctx.font = bold ? 'bold 11px sans-serif' : '10px sans-serif';
+    const text = p.inBuild ? `★ ${p.sp.common_name}` : p.sp.common_name;
     const textW = ctx.measureText(text).width;
-    const textH = 13;
+    const textH = 14;
 
     const offsets = [
-      { dx: 9, dy: 4 },
-      { dx: 9, dy: -8 },
-      { dx: -textW - 9, dy: 4 },
-      { dx: -textW - 9, dy: -8 },
-      { dx: -textW * 0.5, dy: -11 },
-      { dx: -textW * 0.5, dy: 16 },
-      { dx: 9, dy: 16 },
-      { dx: -textW - 9, dy: 16 }
+      { dx: 10, dy: 4 },
+      { dx: 10, dy: -9 },
+      { dx: -textW - 10, dy: 4 },
+      { dx: -textW - 10, dy: -9 },
+      { dx: -textW * 0.5, dy: -12 },
+      { dx: -textW * 0.5, dy: 17 },
+      { dx: 10, dy: 17 },
+      { dx: -textW - 10, dy: 17 }
     ];
 
     let chosen = null;
     for (const cand of offsets) {
-      const box = { x: p.x + cand.dx - 2, y: p.y + cand.dy - 10, w: textW + 4, h: textH };
+      const box = { x: p.x + cand.dx - 3, y: p.y + cand.dy - 10, w: textW + 6, h: textH };
       const inBounds =
         box.x >= pad.left + 2 &&
         box.x + box.w <= w - pad.right &&
@@ -156,9 +176,9 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
       }
     }
 
-    if (!chosen && p.isActive) chosen = offsets[0];
+    if (!chosen && bold) chosen = offsets[0];
     if (chosen) {
-      const finalBox = { x: p.x + chosen.dx - 2, y: p.y + chosen.dy - 10, w: textW + 4, h: textH };
+      const finalBox = { x: p.x + chosen.dx - 3, y: p.y + chosen.dy - 10, w: textW + 6, h: textH };
       placedBoxes.push(finalBox);
       labelPlacements.set(p.sp.id, { text, lx: p.x + chosen.dx, ly: p.y + chosen.dy, box: finalBox });
     }
@@ -168,7 +188,7 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
   for (const p of points) {
     const lbl = labelPlacements.get(p.sp.id);
     if (lbl && Math.hypot(lbl.lx - p.x, lbl.ly - p.y) > 16) {
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.strokeStyle = p.inBuild ? 'rgba(56, 189, 248, 0.55)' : 'rgba(148, 163, 184, 0.32)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
@@ -177,27 +197,50 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
     }
   }
 
+  const drawOrdered = [...points].sort((a, b) => {
+    const sa = (a.isActive ? 2 : 0) + (a.inBuild ? 1 : 0);
+    const sb = (b.isActive ? 2 : 0) + (b.inBuild ? 1 : 0);
+    return sa - sb;
+  });
+
   const hitTargets = [];
-  for (const p of points) {
+  for (const p of drawOrdered) {
+    const highlighted = p.isActive || p.inBuild;
+    ctx.save();
+    ctx.globalAlpha = highlighted ? 1.0 : 0.42;
+
+    if (p.inBuild) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 10.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.fill();
+    }
+
     ctx.fillStyle = ROLE_COLORS[p.sp.role] || '#38bdf8';
     ctx.beginPath();
-    ctx.arc(p.x, p.y, p.isActive ? 7.5 : 5.0, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, p.isActive ? 7.8 : p.inBuild ? 6.8 : 4.5, 0, Math.PI * 2);
     ctx.fill();
 
-    if (p.isActive) {
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.8;
+    if (highlighted) {
+      ctx.strokeStyle = p.isActive ? '#ffffff' : '#38bdf8';
+      ctx.lineWidth = p.isActive ? 2.0 : 1.5;
       ctx.stroke();
     }
 
     const lbl = labelPlacements.get(p.sp.id);
     if (lbl) {
-      ctx.font = p.isActive ? 'bold 11px sans-serif' : '10px sans-serif';
-      ctx.fillStyle = 'rgba(11, 16, 21, 0.84)';
+      ctx.font = highlighted ? 'bold 11px sans-serif' : '10px sans-serif';
+      ctx.fillStyle = p.inBuild ? 'rgba(15, 29, 44, 0.94)' : 'rgba(11, 16, 21, 0.80)';
       ctx.fillRect(lbl.box.x, lbl.box.y, lbl.box.w, lbl.box.h);
-      ctx.fillStyle = p.isActive ? '#ffffff' : '#cbd5e1';
+      if (p.inBuild) {
+        ctx.strokeStyle = p.isActive ? '#ffffff' : 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lbl.box.x, lbl.box.y, lbl.box.w, lbl.box.h);
+      }
+      ctx.fillStyle = p.isActive ? '#ffffff' : p.inBuild ? '#e0f2fe' : '#94a3b8';
       ctx.fillText(lbl.text, lbl.lx, lbl.ly);
     }
+    ctx.restore();
 
     hitTargets.push({
       id: p.sp.id,

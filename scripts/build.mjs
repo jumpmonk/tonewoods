@@ -29,6 +29,13 @@ fs.copyFileSync(
   path.join(distDir, 'data', 'processed', 'tonewoods.json')
 );
 
+if (fs.existsSync("assets")) {
+  fs.mkdirSync(path.join(distDir, "assets"), { recursive: true });
+  for (const f of fs.readdirSync("assets")) {
+    fs.copyFileSync(path.join("assets", f), path.join(distDir, "assets", f));
+  }
+}
+
 let html = fs.readFileSync('index.html', 'utf8');
 html = html.replace(
   /<script type="module" src="(?:\.\/)?js\/main\.js"><\/script>/,

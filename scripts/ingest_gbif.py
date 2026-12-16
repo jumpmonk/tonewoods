@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -65,8 +66,8 @@ def build_species_record(sp: TonewoodSpecies, use_live_gbif: bool = True) -> dic
                 gbif_count = live_count
                 coords = live_coords
                 source_mode = "gbif_live"
-        except Exception:
-            pass
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            source_mode = "seed_fallback"
 
     base = sp.to_dict()
     base["gbif_total_records"] = gbif_count
@@ -81,7 +82,7 @@ def run_ingestion(output_path: Path, use_live_gbif: bool = True) -> dict[str, ob
     records = [build_species_record(sp, use_live_gbif=use_live_gbif) for sp in CATALOG]
     bundle: dict[str, object] = {
         "schema_version": "1.0.0",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(tz=timezone.utc).isoformat(),
         "species_count": len(records),
         "species": records,
     }

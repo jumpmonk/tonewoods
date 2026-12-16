@@ -8,9 +8,16 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1>Global Tonewood &amp; Acoustic Ecology Atlas</h1>
-      <p class="subtitle">Biogeography, Orthotropic Wood Physics &amp; CITES Conservation</p>
+    <div class="brand-area">
+      <div>
+        <h1>Global Tonewood &amp; Acoustic Ecology Atlas</h1>
+        <p class="subtitle">Biogeography, Supply-Chain Carbon, CITES Governance &amp; Wood Physics</p>
+      </div>
+      <nav class="page-nav" aria-label="Primary Views">
+        <button type="button" id="navEcologyBtn" class="nav-pill active">1. Ecology &amp; Supply Chain</button>
+        <button type="button" id="navAcousticBtn" class="nav-pill">2. Acoustic Physics</button>
+        <button type="button" id="navBenchBtn" class="nav-pill">3. Bench &amp; Instruments</button>
+      </nav>
     </div>
     <div class="filters">
       <label>Region
@@ -24,6 +31,7 @@
           <option value="Eastern North America">Eastern North America</option>
           <option value="Europe &amp; Alps">Europe &amp; Alps</option>
           <option value="Pacific &amp; Oceania">Pacific &amp; Oceania</option>
+          <option value="Multi-Region / Uncertain">Uncertain / Multi-Region</option>
         </select>
       </label>
       <label>Instrument Role
@@ -33,6 +41,7 @@
           <option value="back_sides">Back &amp; Sides</option>
           <option value="neck">Neck</option>
           <option value="fingerboard_bridge">Fingerboard &amp; Bridge</option>
+          <option value="purfling_rosette">Purfling &amp; Rosette</option>
         </select>
       </label>
       <label>CITES Status
@@ -41,62 +50,82 @@
           <option value="None">Unlisted</option>
           <option value="Appendix II">Appendix II</option>
           <option value="Appendix I">Appendix I</option>
+          <option value="Precautionary (App. I/II)">Precautionary</option>
         </select>
       </label>
     </div>
   </header>
 
   <main class="workspace">
-    <section class="panel map-panel">
+    <!-- PAGE 1: ECOLOGY, SUPPLY CHAIN & CITES -->
+    <section id="pageEcology" class="panel primary-panel">
       <div class="panel-head">
-        <h2>Global Botanical Occurrences &amp; Biomes</h2>
+        <h2>Supply-Chain Geodesics, Biomes &amp; Botanical Occurrences</h2>
         <div class="map-controls">
-          <div class="seg-group" role="group" aria-label="Basemap Style">
+          <div class="seg-group">
             <button type="button" id="baseSatBtn" class="seg-btn active">Satellite</button>
             <button type="button" id="baseTopoBtn" class="seg-btn">Topo</button>
           </div>
           <label class="toggle-chip"><input type="checkbox" id="biomeToggle" checked /> Biomes</label>
-          <button type="button" id="resetMapBtn" class="mini-btn" title="Reset Map View">Reset View</button>
+          <label class="toggle-chip"><input type="checkbox" id="arcsToggle" checked /> Build Arcs</label>
+          <button type="button" id="resetMapBtn" class="mini-btn">Reset View</button>
           <span id="occCountBadge" class="badge">0 occurrences</span>
         </div>
       </div>
       <div class="canvas-wrap">
-        <canvas id="worldMapCanvas" width="840" height="440"></canvas>
+        <canvas id="worldMapCanvas" width="1040" height="520"></canvas>
         <div id="mapTooltip" class="chart-tooltip hidden"></div>
       </div>
+      <div class="legend-row">
+        <span class="leg-item"><i style="background:#38bdf8"></i>Soundboard / Unlisted Arc</span>
+        <span class="leg-item"><i style="background:#f59e0b"></i>Back &amp; Sides / App. II Arc</span>
+        <span class="leg-item"><i style="background:#ef4444"></i>App. I Ban</span>
+        <span class="muted" style="margin-left:auto;">Dashed arc = uncertain origin • Drag/Scroll map • Shift+Click sets workshop</span>
+      </div>
+      <div id="humanLedgerPanel" class="human-ledger"></div>
+      <div id="humanLedgerPanel" class="human-ledger"></div>
+    </section>
+
+    <!-- PAGE 2: ORTHOTROPIC WOOD ACOUSTICS -->
+    <section id="pageAcoustic" class="panel primary-panel hidden">
+      <div class="panel-head">
+        <h2>Ashby Acoustic Space (Density &rho; vs. Speed of Sound c)</h2>
+        <span class="badge">Iso-Radiation Ratio R = c / &rho; Contours</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="ashbyCanvas" width="1040" height="520"></canvas>
+        <div id="ashbyTooltip" class="chart-tooltip hidden"></div>
+      </div>
+      <div id="coupledBodyPanel" class="human-ledger"></div>
       <div class="legend-row">
         <span class="leg-item"><i style="background:#38bdf8"></i>Soundboard</span>
         <span class="leg-item"><i style="background:#f59e0b"></i>Back &amp; Sides</span>
         <span class="leg-item"><i style="background:#10b981"></i>Neck</span>
         <span class="leg-item"><i style="background:#c084fc"></i>Fingerboard &amp; Bridge</span>
-        <span class="muted" style="margin-left:auto;">Drag to pan • Scroll to zoom</span>
+        <span class="muted" style="margin-left:auto;">Click any species point to inspect stiffness, impedance &amp; plate thickness</span>
       </div>
     </section>
 
-    <section class="panel plot-panel">
-      <div class="panel-head">
-        <h2>Ashby Acoustic Space (&rho; vs. c)</h2>
-        <span class="badge">R = c / &rho; Contours</span>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="ashbyCanvas" width="560" height="440"></canvas>
-        <div id="ashbyTooltip" class="chart-tooltip hidden"></div>
-      </div>
-      <div class="legend-row">
-        <span class="muted">Hover or click any species point to inspect &amp; highlight range</span>
-      </div>
-    </section>
 
-    <aside class="panel detail-panel" id="speciesDetail">
-      <h2>Species &amp; Physics</h2>
-      <p class="muted">Select a species below or click any point on the map or Ashby plot.</p>
-      <div id="speciesList" class="species-list"></div>
-      <div id="selectedCard" class="selected-card"></div>
+    <!-- PAGE 3: BENCH & INSTRUMENTS SHOWCASE -->
+    <section id="pageBench" class="panel primary-panel hidden"></section>
+
+    <!-- SHARED SIDEBAR: SAVED BUILDS & SPECIES INSPECTOR -->
+    <aside class="panel detail-panel">
+      <div class="side-tabs">
+        <button type="button" id="tabBuildBtn" class="side-tab active">Guitar Build</button>
+        <button type="button" id="tabSpeciesBtn" class="side-tab">Species Inspector</button>
+      </div>
+      <div id="buildView"></div>
+      <div id="speciesView" class="hidden">
+        <div id="speciesList" class="species-list"></div>
+        <div id="selectedCard" class="selected-card"></div>
+      </div>
     </aside>
   </main>
 
   <footer class="citations">
-    Data Sources: GBIF Occurrence API • Esri World Imagery &amp; World Topographic Basemaps • USDA FPL <em>Wood Handbook</em> • Wegst (2006) <em>Wood for Sound</em>, Am. J. Bot. • CIRAD Tropix 7 • CITES Appendices.
+    Sources: GBIF Occurrence API • Esri World Imagery &amp; Topo • USDA FPL <em>Wood Handbook</em> • Wegst (2006) Am. J. Bot. • CIRAD Tropix 7 • DEFRA Freight Factors • CITES &amp; UNODC Rosewood Reports.
   </footer>
 
   <script type="module" src="js/main.js"></script>
