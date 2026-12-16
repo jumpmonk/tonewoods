@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Tonewood &amp; Acoustic Ecology Atlas</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Global Tonewood &amp; Acoustic Ecology Atlas</h1>
+      <p class="subtitle">Biogeography, Orthotropic Wood Physics &amp; CITES Conservation</p>
+    </div>
+    <div class="filters">
+      <label>Region
+        <select id="regionFilter">
+          <option value="all">All Regions</option>
+          <option value="Pacific Northwest">Pacific Northwest</option>
+          <option value="Amazon &amp; Neotropics">Amazon &amp; Neotropics</option>
+          <option value="West &amp; Central Africa">West &amp; Central Africa</option>
+          <option value="India &amp; South Asia">India &amp; South Asia</option>
+          <option value="Madagascar">Madagascar</option>
+          <option value="Eastern North America">Eastern North America</option>
+          <option value="Europe &amp; Alps">Europe &amp; Alps</option>
+          <option value="Pacific &amp; Oceania">Pacific &amp; Oceania</option>
+        </select>
+      </label>
+      <label>Instrument Role
+        <select id="roleFilter">
+          <option value="all">All Roles</option>
+          <option value="soundboard">Soundboard</option>
+          <option value="back_sides">Back &amp; Sides</option>
+          <option value="neck">Neck</option>
+          <option value="fingerboard_bridge">Fingerboard &amp; Bridge</option>
+        </select>
+      </label>
+      <label>CITES Status
+        <select id="citesFilter">
+          <option value="all">All Listings</option>
+          <option value="None">Unlisted</option>
+          <option value="Appendix II">Appendix II</option>
+          <option value="Appendix I">Appendix I</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <h2>Global Botanical Occurrences &amp; Biomes</h2>
+        <div class="map-controls">
+          <div class="seg-group" role="group" aria-label="Basemap Style">
+            <button type="button" id="baseSatBtn" class="seg-btn active">Satellite</button>
+            <button type="button" id="baseTopoBtn" class="seg-btn">Topo</button>
+          </div>
+          <label class="toggle-chip"><input type="checkbox" id="biomeToggle" checked /> Biomes</label>
+          <button type="button" id="resetMapBtn" class="mini-btn" title="Reset Map View">Reset View</button>
+          <span id="occCountBadge" class="badge">0 occurrences</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="worldMapCanvas" width="840" height="440"></canvas>
+        <div id="mapTooltip" class="chart-tooltip hidden"></div>
+      </div>
+      <div class="legend-row">
+        <span class="leg-item"><i style="background:#38bdf8"></i>Soundboard</span>
+        <span class="leg-item"><i style="background:#f59e0b"></i>Back &amp; Sides</span>
+        <span class="leg-item"><i style="background:#10b981"></i>Neck</span>
+        <span class="leg-item"><i style="background:#c084fc"></i>Fingerboard &amp; Bridge</span>
+        <span class="muted" style="margin-left:auto;">Drag to pan • Scroll to zoom</span>
+      </div>
+    </section>
+
+    <section class="panel plot-panel">
+      <div class="panel-head">
+        <h2>Ashby Acoustic Space (&rho; vs. c)</h2>
+        <span class="badge">R = c / &rho; Contours</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="ashbyCanvas" width="560" height="440"></canvas>
+        <div id="ashbyTooltip" class="chart-tooltip hidden"></div>
+      </div>
+      <div class="legend-row">
+        <span class="muted">Hover or click any species point to inspect &amp; highlight range</span>
+      </div>
+    </section>
+
+    <aside class="panel detail-panel" id="speciesDetail">
+      <h2>Species &amp; Physics</h2>
+      <p class="muted">Select a species below or click any point on the map or Ashby plot.</p>
+      <div id="speciesList" class="species-list"></div>
+      <div id="selectedCard" class="selected-card"></div>
+    </aside>
+  </main>
+
+  <footer class="citations">
+    Data Sources: GBIF Occurrence API • Esri World Imagery &amp; World Topographic Basemaps • USDA FPL <em>Wood Handbook</em> • Wegst (2006) <em>Wood for Sound</em>, Am. J. Bot. • CIRAD Tropix 7 • CITES Appendices.
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "tonewoods",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "python3 scripts/ingest_gbif.py",
+    "lint:js": "biome check js/ tests/",
+    "lint:py": "python3 -m ruff check scripts/ tests/",
+    "typecheck:py": "python3 -m mypy --strict scripts/ tests/",
+    "test:unit": "vitest run",
+    "test:py": "python3 -m pytest -q",
+    "test:e2e": "node tests/smoke.spec.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "npm run lint:js && npm run lint:py && npm run typecheck:py && npm run test:py && npm run test:unit",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "esbuild": "^0.24.0",
+    "playwright": "^1.66.0",
+    "vitest": "^4.1.12"
+  }
+}

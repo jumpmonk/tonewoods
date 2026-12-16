@@ -1,0 +1,75 @@
+name: CI & Deploy
+
+on:
+  push:
+    branches: [main, 'chore/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Physics & Smoke Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Node & Python dev tools
+        run: |
+          npm ci
+          python3 -m pip install --upgrade pip ruff mypy pytest
+
+      - name: JS Static Analysis (Biome)
+        run: npm run lint:js
+
+      - name: Python Lint & Strict Typecheck (Ruff + Mypy)
+        run: |
+          npm run lint:py
+          npm run typecheck:py
+
+      - name: Python Ingestion & Schema Tests (Pytest)
+        run: npm run test:py
+
+      - name: JS Acoustic Physics & Spatial Tests (Vitest)
+        run: npm run test:unit
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Headless Browser Smoke Test
+        run: npm run test:e2e
+
+      - name: Build Production Bundle
+        run: npm run build
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

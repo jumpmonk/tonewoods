@@ -1,0 +1,21 @@
+{
+  "files": {
+    "includes": ["js/**", "tests/**/*.js", "tests/**/*.mjs"]
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "error"
+      }
+    }
+  },
+  "formatter": {
+    "enabled": false
+  }
+}

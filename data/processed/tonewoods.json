@@ -1,0 +1,1211 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-16T21:38:16.472335+00:00",
+  "species_count": 28,
+  "species": [
+    {
+      "id": "sitka_spruce",
+      "common_name": "Sitka Spruce",
+      "scientific_name": "Picea sitchensis",
+      "gbif_taxon_key": 5284827,
+      "region": "Pacific Northwest",
+      "biome": "Temperate Coastal Rainforest",
+      "role": "soundboard",
+      "cites": "None",
+      "density_kg_m3": 400.0,
+      "youngs_modulus_gpa": 10.8,
+      "janka_n": 2270,
+      "radial_shrink_pct": 4.3,
+      "tangential_shrink_pct": 7.5,
+      "damping_tan_delta": 0.0068,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3a); Wegst (2006) Am. J. Bot.",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 45.68,
+          "lon": -121.3
+        },
+        {
+          "lat": 47.8,
+          "lon": -123.9
+        },
+        {
+          "lat": 55.34,
+          "lon": -131.64
+        },
+        {
+          "lat": 44.2,
+          "lon": -123.8
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5196.2,
+        "radiation_ratio": 12.99,
+        "impedance_mrayl": 2.08
+      }
+    },
+    {
+      "id": "engelmann_spruce",
+      "common_name": "Engelmann Spruce",
+      "scientific_name": "Picea engelmannii",
+      "gbif_taxon_key": 5284775,
+      "region": "Pacific Northwest",
+      "biome": "Subalpine Conifer Forest",
+      "role": "soundboard",
+      "cites": "None",
+      "density_kg_m3": 350.0,
+      "youngs_modulus_gpa": 8.9,
+      "janka_n": 1730,
+      "radial_shrink_pct": 3.8,
+      "tangential_shrink_pct": 7.1,
+      "damping_tan_delta": 0.0072,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3a)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 45.37,
+          "lon": -121.7
+        },
+        {
+          "lat": 48.5,
+          "lon": -120.4
+        },
+        {
+          "lat": 43.98,
+          "lon": -121.68
+        },
+        {
+          "lat": 50.1,
+          "lon": -117.8
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5042.7,
+        "radiation_ratio": 14.41,
+        "impedance_mrayl": 1.76
+      }
+    },
+    {
+      "id": "western_red_cedar",
+      "common_name": "Western Red Cedar",
+      "scientific_name": "Thuja plicata",
+      "gbif_taxon_key": 2684178,
+      "region": "Pacific Northwest",
+      "biome": "Temperate Coastal Rainforest",
+      "role": "soundboard",
+      "cites": "None",
+      "density_kg_m3": 340.0,
+      "youngs_modulus_gpa": 7.7,
+      "janka_n": 1560,
+      "radial_shrink_pct": 2.4,
+      "tangential_shrink_pct": 5.0,
+      "damping_tan_delta": 0.0082,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3a); Bucur (2006)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 45.52,
+          "lon": -122.1
+        },
+        {
+          "lat": 47.6,
+          "lon": -121.8
+        },
+        {
+          "lat": 49.3,
+          "lon": -123.1
+        },
+        {
+          "lat": 43.8,
+          "lon": -122.5
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4758.9,
+        "radiation_ratio": 14.0,
+        "impedance_mrayl": 1.62
+      }
+    },
+    {
+      "id": "adirondack_spruce",
+      "common_name": "Adirondack Red Spruce",
+      "scientific_name": "Picea rubens",
+      "gbif_taxon_key": 5284794,
+      "region": "Eastern North America",
+      "biome": "Appalachian Montane Boreal Forest",
+      "role": "soundboard",
+      "cites": "None",
+      "density_kg_m3": 415.0,
+      "youngs_modulus_gpa": 11.4,
+      "janka_n": 2180,
+      "radial_shrink_pct": 3.8,
+      "tangential_shrink_pct": 7.8,
+      "damping_tan_delta": 0.0065,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3a)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 44.11,
+          "lon": -73.92
+        },
+        {
+          "lat": 43.65,
+          "lon": -74.5
+        },
+        {
+          "lat": 35.56,
+          "lon": -83.5
+        },
+        {
+          "lat": 45.2,
+          "lon": -70.8
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5241.2,
+        "radiation_ratio": 12.63,
+        "impedance_mrayl": 2.18
+      }
+    },
+    {
+      "id": "european_spruce",
+      "common_name": "European Alpine Spruce",
+      "scientific_name": "Picea abies",
+      "gbif_taxon_key": 5284884,
+      "region": "Europe & Alps",
+      "biome": "Alpine Montane Conifer Forest",
+      "role": "soundboard",
+      "cites": "None",
+      "density_kg_m3": 390.0,
+      "youngs_modulus_gpa": 10.6,
+      "janka_n": 1850,
+      "radial_shrink_pct": 3.6,
+      "tangential_shrink_pct": 7.8,
+      "damping_tan_delta": 0.0064,
+      "landmark": true,
+      "source_citation": "Wegst (2006) Am. J. Bot.; Bucur (2006) Acoustics of Wood",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 46.3,
+          "lon": 11.6
+        },
+        {
+          "lat": 46.8,
+          "lon": 9.8
+        },
+        {
+          "lat": 47.45,
+          "lon": 13.1
+        },
+        {
+          "lat": 45.9,
+          "lon": 7.7
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5213.4,
+        "radiation_ratio": 13.37,
+        "impedance_mrayl": 2.03
+      }
+    },
+    {
+      "id": "coast_redwood",
+      "common_name": "Coast Redwood",
+      "scientific_name": "Sequoia sempervirens",
+      "gbif_taxon_key": 2684241,
+      "region": "Pacific Northwest",
+      "biome": "Coastal Fog Belt Forest",
+      "role": "soundboard",
+      "cites": "None",
+      "density_kg_m3": 380.0,
+      "youngs_modulus_gpa": 9.2,
+      "janka_n": 1870,
+      "radial_shrink_pct": 2.6,
+      "tangential_shrink_pct": 4.4,
+      "damping_tan_delta": 0.0078,
+      "landmark": false,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3a)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 41.21,
+          "lon": -124.0
+        },
+        {
+          "lat": 39.45,
+          "lon": -123.75
+        },
+        {
+          "lat": 37.17,
+          "lon": -122.22
+        },
+        {
+          "lat": 41.8,
+          "lon": -124.1
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4920.4,
+        "radiation_ratio": 12.95,
+        "impedance_mrayl": 1.87
+      }
+    },
+    {
+      "id": "port_orford_cedar",
+      "common_name": "Port Orford Cedar",
+      "scientific_name": "Chamaecyparis lawsoniana",
+      "gbif_taxon_key": 2683850,
+      "region": "Pacific Northwest",
+      "biome": "Klamath-Siskiyou Conifer Forest",
+      "role": "soundboard",
+      "cites": "None",
+      "density_kg_m3": 430.0,
+      "youngs_modulus_gpa": 11.9,
+      "janka_n": 2800,
+      "radial_shrink_pct": 4.6,
+      "tangential_shrink_pct": 6.9,
+      "damping_tan_delta": 0.007,
+      "landmark": false,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3a)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 42.74,
+          "lon": -124.49
+        },
+        {
+          "lat": 42.1,
+          "lon": -124.15
+        },
+        {
+          "lat": 41.6,
+          "lon": -123.9
+        },
+        {
+          "lat": 43.1,
+          "lon": -124.2
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5260.6,
+        "radiation_ratio": 12.23,
+        "impedance_mrayl": 2.26
+      }
+    },
+    {
+      "id": "bigleaf_maple",
+      "common_name": "Bigleaf Maple",
+      "scientific_name": "Acer macrophyllum",
+      "gbif_taxon_key": 3189863,
+      "region": "Pacific Northwest",
+      "biome": "Temperate Mixed Forest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 480.0,
+      "youngs_modulus_gpa": 10.0,
+      "janka_n": 3780,
+      "radial_shrink_pct": 3.7,
+      "tangential_shrink_pct": 7.1,
+      "damping_tan_delta": 0.0095,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 45.51,
+          "lon": -122.6
+        },
+        {
+          "lat": 44.05,
+          "lon": -123.09
+        },
+        {
+          "lat": 47.25,
+          "lon": -122.44
+        },
+        {
+          "lat": 42.2,
+          "lon": -122.7
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4564.4,
+        "radiation_ratio": 9.51,
+        "impedance_mrayl": 2.19
+      }
+    },
+    {
+      "id": "myrtlewood",
+      "common_name": "Oregon Myrtlewood",
+      "scientific_name": "Umbellularia californica",
+      "gbif_taxon_key": 3034025,
+      "region": "Pacific Northwest",
+      "biome": "Coastal Broadleaf Forest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 580.0,
+      "youngs_modulus_gpa": 10.4,
+      "janka_n": 5650,
+      "radial_shrink_pct": 2.9,
+      "tangential_shrink_pct": 8.1,
+      "damping_tan_delta": 0.0092,
+      "landmark": false,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 43.12,
+          "lon": -124.18
+        },
+        {
+          "lat": 42.4,
+          "lon": -124.3
+        },
+        {
+          "lat": 41.5,
+          "lon": -123.8
+        },
+        {
+          "lat": 44.0,
+          "lon": -123.9
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4234.5,
+        "radiation_ratio": 7.3,
+        "impedance_mrayl": 2.46
+      }
+    },
+    {
+      "id": "black_walnut",
+      "common_name": "American Black Walnut",
+      "scientific_name": "Juglans nigra",
+      "gbif_taxon_key": 3054368,
+      "region": "Eastern North America",
+      "biome": "Eastern Deciduous Forest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 560.0,
+      "youngs_modulus_gpa": 11.6,
+      "janka_n": 4490,
+      "radial_shrink_pct": 5.5,
+      "tangential_shrink_pct": 7.8,
+      "damping_tan_delta": 0.0086,
+      "landmark": false,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 38.9,
+          "lon": -86.5
+        },
+        {
+          "lat": 36.16,
+          "lon": -86.78
+        },
+        {
+          "lat": 40.4,
+          "lon": -82.9
+        },
+        {
+          "lat": 38.5,
+          "lon": -92.2
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4551.3,
+        "radiation_ratio": 8.13,
+        "impedance_mrayl": 2.55
+      }
+    },
+    {
+      "id": "black_cherry",
+      "common_name": "American Black Cherry",
+      "scientific_name": "Prunus serotina",
+      "gbif_taxon_key": 3021730,
+      "region": "Eastern North America",
+      "biome": "Allegheny Hardwood Forest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 530.0,
+      "youngs_modulus_gpa": 10.3,
+      "janka_n": 4230,
+      "radial_shrink_pct": 3.7,
+      "tangential_shrink_pct": 7.1,
+      "damping_tan_delta": 0.0089,
+      "landmark": false,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 41.8,
+          "lon": -78.6
+        },
+        {
+          "lat": 40.8,
+          "lon": -77.8
+        },
+        {
+          "lat": 42.4,
+          "lon": -76.5
+        },
+        {
+          "lat": 39.5,
+          "lon": -79.4
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4408.4,
+        "radiation_ratio": 8.32,
+        "impedance_mrayl": 2.34
+      }
+    },
+    {
+      "id": "hawaiian_koa",
+      "common_name": "Hawaiian Koa",
+      "scientific_name": "Acacia koa",
+      "gbif_taxon_key": 2978858,
+      "region": "Pacific & Oceania",
+      "biome": "Hawaiian Montane Cloud Forest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 610.0,
+      "youngs_modulus_gpa": 10.7,
+      "janka_n": 5180,
+      "radial_shrink_pct": 5.5,
+      "tangential_shrink_pct": 6.2,
+      "damping_tan_delta": 0.0085,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 19.7,
+          "lon": -155.4
+        },
+        {
+          "lat": 20.8,
+          "lon": -156.3
+        },
+        {
+          "lat": 22.05,
+          "lon": -159.5
+        },
+        {
+          "lat": 19.45,
+          "lon": -155.25
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4188.2,
+        "radiation_ratio": 6.87,
+        "impedance_mrayl": 2.55
+      }
+    },
+    {
+      "id": "tasmanian_blackwood",
+      "common_name": "Tasmanian Blackwood",
+      "scientific_name": "Acacia melanoxylon",
+      "gbif_taxon_key": 2979000,
+      "region": "Pacific & Oceania",
+      "biome": "Temperate Gondwana Rainforest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 600.0,
+      "youngs_modulus_gpa": 12.4,
+      "janka_n": 5160,
+      "radial_shrink_pct": 3.6,
+      "tangential_shrink_pct": 6.5,
+      "damping_tan_delta": 0.0081,
+      "landmark": false,
+      "source_citation": "CSIRO Australian Timber Database; Gore & Gilet Reference",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -41.5,
+          "lon": 145.8
+        },
+        {
+          "lat": -42.8,
+          "lon": 146.9
+        },
+        {
+          "lat": -38.7,
+          "lon": 143.6
+        },
+        {
+          "lat": -41.1,
+          "lon": 147.5
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4546.1,
+        "radiation_ratio": 7.58,
+        "impedance_mrayl": 2.73
+      }
+    },
+    {
+      "id": "honduran_mahogany",
+      "common_name": "Honduran Mahogany",
+      "scientific_name": "Swietenia macrophylla",
+      "gbif_taxon_key": 3190483,
+      "region": "Amazon & Neotropics",
+      "biome": "Neotropical Moist Broadleaf Forest",
+      "role": "neck",
+      "cites": "Appendix II",
+      "density_kg_m3": 540.0,
+      "youngs_modulus_gpa": 10.3,
+      "janka_n": 3740,
+      "radial_shrink_pct": 3.0,
+      "tangential_shrink_pct": 4.1,
+      "damping_tan_delta": 0.0088,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-4b); Wegst (2006)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -8.76,
+          "lon": -63.9
+        },
+        {
+          "lat": -12.6,
+          "lon": -69.2
+        },
+        {
+          "lat": 17.25,
+          "lon": -88.77
+        },
+        {
+          "lat": -3.46,
+          "lon": -62.21
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4367.4,
+        "radiation_ratio": 8.09,
+        "impedance_mrayl": 2.36
+      }
+    },
+    {
+      "id": "spanish_cedar",
+      "common_name": "Spanish Cedar",
+      "scientific_name": "Cedrela odorata",
+      "gbif_taxon_key": 3190512,
+      "region": "Amazon & Neotropics",
+      "biome": "Neotropical Seasonal Moist Forest",
+      "role": "neck",
+      "cites": "Appendix II",
+      "density_kg_m3": 440.0,
+      "youngs_modulus_gpa": 9.2,
+      "janka_n": 2670,
+      "radial_shrink_pct": 4.2,
+      "tangential_shrink_pct": 6.3,
+      "damping_tan_delta": 0.009,
+      "landmark": false,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -3.75,
+          "lon": -73.25
+        },
+        {
+          "lat": 10.4,
+          "lon": -84.0
+        },
+        {
+          "lat": -10.9,
+          "lon": -66.1
+        },
+        {
+          "lat": 16.9,
+          "lon": -89.9
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4572.6,
+        "radiation_ratio": 10.39,
+        "impedance_mrayl": 2.01
+      }
+    },
+    {
+      "id": "brazilian_rosewood",
+      "common_name": "Brazilian Rosewood",
+      "scientific_name": "Dalbergia nigra",
+      "gbif_taxon_key": 2968393,
+      "region": "Amazon & Neotropics",
+      "biome": "Atlantic Coastal Forest (Mata Atl\u00e2ntica)",
+      "role": "back_sides",
+      "cites": "Appendix I",
+      "density_kg_m3": 835.0,
+      "youngs_modulus_gpa": 13.9,
+      "janka_n": 12410,
+      "radial_shrink_pct": 2.9,
+      "tangential_shrink_pct": 4.6,
+      "damping_tan_delta": 0.0062,
+      "landmark": true,
+      "source_citation": "Wegst (2006) Am. J. Bot.; USDA FPL Wood Handbook",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -14.79,
+          "lon": -39.28
+        },
+        {
+          "lat": -19.92,
+          "lon": -43.94
+        },
+        {
+          "lat": -22.91,
+          "lon": -43.17
+        },
+        {
+          "lat": -16.45,
+          "lon": -39.06
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4080.0,
+        "radiation_ratio": 4.89,
+        "impedance_mrayl": 3.41
+      }
+    },
+    {
+      "id": "cocobolo",
+      "common_name": "Cocobolo",
+      "scientific_name": "Dalbergia retusa",
+      "gbif_taxon_key": 2968572,
+      "region": "Amazon & Neotropics",
+      "biome": "Mesoamerican Pacific Dry Forest",
+      "role": "back_sides",
+      "cites": "Appendix II",
+      "density_kg_m3": 990.0,
+      "youngs_modulus_gpa": 18.7,
+      "janka_n": 13260,
+      "radial_shrink_pct": 2.7,
+      "tangential_shrink_pct": 4.3,
+      "damping_tan_delta": 0.0058,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 9.95,
+          "lon": -84.8
+        },
+        {
+          "lat": 8.98,
+          "lon": -79.52
+        },
+        {
+          "lat": 11.9,
+          "lon": -85.95
+        },
+        {
+          "lat": 10.6,
+          "lon": -85.4
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4346.1,
+        "radiation_ratio": 4.39,
+        "impedance_mrayl": 4.3
+      }
+    },
+    {
+      "id": "ziricote",
+      "common_name": "Ziricote",
+      "scientific_name": "Cordia dodecandra",
+      "gbif_taxon_key": 2900908,
+      "region": "Amazon & Neotropics",
+      "biome": "Yucat\u00e1n Dry & Moist Forest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 810.0,
+      "youngs_modulus_gpa": 13.1,
+      "janka_n": 8760,
+      "radial_shrink_pct": 3.9,
+      "tangential_shrink_pct": 6.8,
+      "damping_tan_delta": 0.0066,
+      "landmark": false,
+      "source_citation": "CIRAD Tropix 7 Wood Technology Database",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 19.8,
+          "lon": -88.2
+        },
+        {
+          "lat": 17.5,
+          "lon": -88.5
+        },
+        {
+          "lat": 20.7,
+          "lon": -87.1
+        },
+        {
+          "lat": 18.6,
+          "lon": -89.4
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4021.5,
+        "radiation_ratio": 4.96,
+        "impedance_mrayl": 3.26
+      }
+    },
+    {
+      "id": "pau_ferro",
+      "common_name": "Pau Ferro (Morado)",
+      "scientific_name": "Machaerium scleroxylon",
+      "gbif_taxon_key": 2956632,
+      "region": "Amazon & Neotropics",
+      "biome": "Chiquitano Dry Forest & Cerrado",
+      "role": "fingerboard_bridge",
+      "cites": "None",
+      "density_kg_m3": 860.0,
+      "youngs_modulus_gpa": 13.8,
+      "janka_n": 8720,
+      "radial_shrink_pct": 3.3,
+      "tangential_shrink_pct": 6.1,
+      "damping_tan_delta": 0.0069,
+      "landmark": false,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -17.8,
+          "lon": -63.18
+        },
+        {
+          "lat": -16.2,
+          "lon": -61.5
+        },
+        {
+          "lat": -19.5,
+          "lon": -57.4
+        },
+        {
+          "lat": -15.6,
+          "lon": -56.1
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4005.8,
+        "radiation_ratio": 4.66,
+        "impedance_mrayl": 3.44
+      }
+    },
+    {
+      "id": "gaboon_ebony",
+      "common_name": "Gaboon Ebony",
+      "scientific_name": "Diospyros crassiflora",
+      "gbif_taxon_key": 3030184,
+      "region": "West & Central Africa",
+      "biome": "Congolian Lowland Rainforest",
+      "role": "fingerboard_bridge",
+      "cites": "None",
+      "density_kg_m3": 1030.0,
+      "youngs_modulus_gpa": 17.4,
+      "janka_n": 13700,
+      "radial_shrink_pct": 5.4,
+      "tangential_shrink_pct": 7.8,
+      "damping_tan_delta": 0.0074,
+      "landmark": true,
+      "source_citation": "CIRAD Tropix 7 Wood Technology Database; Wegst (2006)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 0.41,
+          "lon": 9.46
+        },
+        {
+          "lat": 3.85,
+          "lon": 11.5
+        },
+        {
+          "lat": -0.8,
+          "lon": 11.6
+        },
+        {
+          "lat": 5.96,
+          "lon": 10.15
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4110.1,
+        "radiation_ratio": 3.99,
+        "impedance_mrayl": 4.23
+      }
+    },
+    {
+      "id": "african_blackwood",
+      "common_name": "African Blackwood (Mpingo)",
+      "scientific_name": "Dalbergia melanoxylon",
+      "gbif_taxon_key": 2968436,
+      "region": "West & Central Africa",
+      "biome": "East African Miombo Woodland",
+      "role": "fingerboard_bridge",
+      "cites": "Appendix II",
+      "density_kg_m3": 1180.0,
+      "youngs_modulus_gpa": 20.6,
+      "janka_n": 16320,
+      "radial_shrink_pct": 2.8,
+      "tangential_shrink_pct": 4.5,
+      "damping_tan_delta": 0.0055,
+      "landmark": true,
+      "source_citation": "Wegst (2006) Am. J. Bot.; CIRAD Tropix 7",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -10.6,
+          "lon": 39.2
+        },
+        {
+          "lat": -6.8,
+          "lon": 37.6
+        },
+        {
+          "lat": -13.4,
+          "lon": 38.5
+        },
+        {
+          "lat": -8.9,
+          "lon": 36.1
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4178.2,
+        "radiation_ratio": 3.54,
+        "impedance_mrayl": 4.93
+      }
+    },
+    {
+      "id": "african_mahogany",
+      "common_name": "African Mahogany (Khaya)",
+      "scientific_name": "Khaya ivorensis",
+      "gbif_taxon_key": 3190497,
+      "region": "West & Central Africa",
+      "biome": "Guinean Moist Forest",
+      "role": "neck",
+      "cites": "Appendix II",
+      "density_kg_m3": 510.0,
+      "youngs_modulus_gpa": 9.7,
+      "janka_n": 3690,
+      "radial_shrink_pct": 3.5,
+      "tangential_shrink_pct": 5.8,
+      "damping_tan_delta": 0.0091,
+      "landmark": true,
+      "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 6.69,
+          "lon": -1.62
+        },
+        {
+          "lat": 5.36,
+          "lon": -4.0
+        },
+        {
+          "lat": 6.52,
+          "lon": 3.38
+        },
+        {
+          "lat": 4.85,
+          "lon": 7.05
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4361.1,
+        "radiation_ratio": 8.55,
+        "impedance_mrayl": 2.22
+      }
+    },
+    {
+      "id": "sapele",
+      "common_name": "Sapele",
+      "scientific_name": "Entandrophragma cylindricum",
+      "gbif_taxon_key": 3190545,
+      "region": "West & Central Africa",
+      "biome": "Guinean-Congolian Moist Forest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 640.0,
+      "youngs_modulus_gpa": 12.0,
+      "janka_n": 6280,
+      "radial_shrink_pct": 4.6,
+      "tangential_shrink_pct": 7.4,
+      "damping_tan_delta": 0.008,
+      "landmark": true,
+      "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 6.1,
+          "lon": -1.5
+        },
+        {
+          "lat": 3.5,
+          "lon": 11.8
+        },
+        {
+          "lat": 0.8,
+          "lon": 18.2
+        },
+        {
+          "lat": 5.8,
+          "lon": -5.2
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4330.1,
+        "radiation_ratio": 6.77,
+        "impedance_mrayl": 2.77
+      }
+    },
+    {
+      "id": "bubinga",
+      "common_name": "Bubinga",
+      "scientific_name": "Guibourtia demeusei",
+      "gbif_taxon_key": 2951404,
+      "region": "West & Central Africa",
+      "biome": "Congolian Swamp & Riverine Forest",
+      "role": "back_sides",
+      "cites": "Appendix II",
+      "density_kg_m3": 890.0,
+      "youngs_modulus_gpa": 17.1,
+      "janka_n": 10720,
+      "radial_shrink_pct": 5.8,
+      "tangential_shrink_pct": 8.4,
+      "damping_tan_delta": 0.0068,
+      "landmark": false,
+      "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -0.5,
+          "lon": 10.2
+        },
+        {
+          "lat": 1.8,
+          "lon": 14.5
+        },
+        {
+          "lat": -1.9,
+          "lon": 16.4
+        },
+        {
+          "lat": 2.9,
+          "lon": 11.1
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4383.3,
+        "radiation_ratio": 4.93,
+        "impedance_mrayl": 3.9
+      }
+    },
+    {
+      "id": "african_padauk",
+      "common_name": "African Padauk",
+      "scientific_name": "Pterocarpus soyauxii",
+      "gbif_taxon_key": 5349257,
+      "region": "West & Central Africa",
+      "biome": "Congolian Lowland Rainforest",
+      "role": "back_sides",
+      "cites": "None",
+      "density_kg_m3": 745.0,
+      "youngs_modulus_gpa": 11.7,
+      "janka_n": 8760,
+      "radial_shrink_pct": 3.3,
+      "tangential_shrink_pct": 5.2,
+      "damping_tan_delta": 0.0072,
+      "landmark": false,
+      "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook (Table 5-4b)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 0.4,
+          "lon": 10.1
+        },
+        {
+          "lat": 3.2,
+          "lon": 12.4
+        },
+        {
+          "lat": -1.2,
+          "lon": 13.8
+        },
+        {
+          "lat": 4.5,
+          "lon": 9.8
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3962.9,
+        "radiation_ratio": 5.32,
+        "impedance_mrayl": 2.95
+      }
+    },
+    {
+      "id": "east_indian_rosewood",
+      "common_name": "East Indian Rosewood",
+      "scientific_name": "Dalbergia latifolia",
+      "gbif_taxon_key": 2968452,
+      "region": "India & South Asia",
+      "biome": "Western Ghats Moist Deciduous Forest",
+      "role": "back_sides",
+      "cites": "Appendix II",
+      "density_kg_m3": 820.0,
+      "youngs_modulus_gpa": 12.6,
+      "janka_n": 10850,
+      "radial_shrink_pct": 2.7,
+      "tangential_shrink_pct": 5.8,
+      "damping_tan_delta": 0.0067,
+      "landmark": true,
+      "source_citation": "Indian Forest Research Institute; Wegst (2006) Am. J. Bot.",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 11.41,
+          "lon": 76.69
+        },
+        {
+          "lat": 10.08,
+          "lon": 77.06
+        },
+        {
+          "lat": 13.0,
+          "lon": 75.75
+        },
+        {
+          "lat": 15.3,
+          "lon": 74.5
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3919.9,
+        "radiation_ratio": 4.78,
+        "impedance_mrayl": 3.21
+      }
+    },
+    {
+      "id": "red_sanders",
+      "common_name": "Red Sanders",
+      "scientific_name": "Pterocarpus santalinus",
+      "gbif_taxon_key": 5349281,
+      "region": "India & South Asia",
+      "biome": "Eastern Ghats Dry Deciduous Forest",
+      "role": "back_sides",
+      "cites": "Appendix II",
+      "density_kg_m3": 1100.0,
+      "youngs_modulus_gpa": 16.8,
+      "janka_n": 14100,
+      "radial_shrink_pct": 3.1,
+      "tangential_shrink_pct": 4.9,
+      "damping_tan_delta": 0.0059,
+      "landmark": false,
+      "source_citation": "Indian Forest Research Institute; CITES Species+ Appendix II",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": 14.4,
+          "lon": 78.8
+        },
+        {
+          "lat": 13.65,
+          "lon": 79.4
+        },
+        {
+          "lat": 15.1,
+          "lon": 78.5
+        },
+        {
+          "lat": 14.0,
+          "lon": 79.1
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3908.0,
+        "radiation_ratio": 3.55,
+        "impedance_mrayl": 4.3
+      }
+    },
+    {
+      "id": "madagascar_rosewood",
+      "common_name": "Madagascar Rosewood",
+      "scientific_name": "Dalbergia baronii",
+      "gbif_taxon_key": 2968635,
+      "region": "Madagascar",
+      "biome": "Malagasy Lowland Rainforest",
+      "role": "back_sides",
+      "cites": "Appendix II",
+      "density_kg_m3": 860.0,
+      "youngs_modulus_gpa": 14.5,
+      "janka_n": 12100,
+      "radial_shrink_pct": 3.1,
+      "tangential_shrink_pct": 5.4,
+      "damping_tan_delta": 0.0064,
+      "landmark": true,
+      "source_citation": "CIRAD Tropix 7; CITES Rosewood Trade Report (2024)",
+      "gbif_total_records": 4,
+      "occurrences": [
+        {
+          "lat": -15.7,
+          "lon": 49.95
+        },
+        {
+          "lat": -18.91,
+          "lon": 48.42
+        },
+        {
+          "lat": -21.25,
+          "lon": 47.42
+        },
+        {
+          "lat": -14.88,
+          "lon": 50.28
+        }
+      ],
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4106.1,
+        "radiation_ratio": 4.77,
+        "impedance_mrayl": 3.53
+      }
+    }
+  ]
+}
