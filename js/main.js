@@ -1,3 +1,5 @@
+import { renderClimateEpochsView } from './viz/climateEpochsView.js';
+import { fetchOriginForestWeather } from './domain/forestWeather.js';
 import { getCitesTooltip } from './domain/citesInfo.js';
 import { computeAcousticMetrics, relativePlateThickness } from './domain/acoustics.js';
 import { filterSpecies } from './domain/spatial.js';
@@ -23,6 +25,7 @@ const firstBuild = initialBuilds[0];
 const state = {
   allSpecies: [],
   econData: null,
+  climateYear: 2026,
   zView: { mode: 'asymmetry', yawDeg: -18, pitchDeg: 52 },
   speciesById: new Map(),
   selectedId: firstBuild.woods.top,
@@ -149,7 +152,39 @@ function renderDetail(filtered) {
     <p class="muted">Equal-freq thickness vs. Sitka: <strong>${relThick.toFixed(2)}x</strong> • Janka: ${active.janka_n?.toLocaleString() ?? '—'} N</p>
     <p class="muted">Humidity Shrinkage (Width / Around): ${active.radial_shrink_pct ?? '—'}% / ${active.tangential_shrink_pct ?? '—'}%</p>
     <p class="muted" style="margin-top:4px;">${active.governance_note}</p>
+    <div id="liveCanopyBox" class="canopy-box">
+      <div class="build-slot-top"><span>Live Forest Canopy Telemetry</span><span class="muted">Loading Open-Meteo...</span></div>
+    </div>
   `;
+
+  const pt = active.occurrences?.[0];
+  if (pt) {
+    const reqId = active.id;
+    fetchOriginForestWeather(pt.lat, pt.lon)
+      .then((w) => {
+        if (state.selectedId !== reqId) return;
+        const box = document.getElementById('liveCanopyBox');
+        if (!box) return;
+        const soilStr = w.soilMoisture != null ? `${(w.soilMoisture * 100).toFixed(0)}%` : '—';
+        box.innerHTML = `
+          <div class="build-slot-top">
+            <span>Live Origin Canopy (${w.lat.toFixed(1)}°, ${w.lon.toFixed(1)}°)</span>
+            <span class="badge">VPD ${w.vpdKpa.toFixed(2)} kPa</span>
+          </div>
+          <div class="canopy-metrics">
+            <span>Temp: <strong>${w.tempC.toFixed(1)}°C</strong></span>
+            <span>RH: <strong>${w.rhPct.toFixed(0)}%</strong></span>
+            <span>Topsoil: <strong>${soilStr}</strong></span>
+          </div>
+          <div class="flag-item ${w.stress.cssClass}" style="margin:4px 0 0;">
+            <strong>${w.stress.level} Drought Pressure:</strong> ${w.stress.summary}
+          </div>`;
+      })
+      .catch(() => {
+        const box = document.getElementById('liveCanopyBox');
+        if (box) box.innerHTML = '<span class="muted">Live Open-Meteo canopy telemetry unavailable offline.</span>';
+      });
+  }
 }
 
 const getFiltered = () => filterSpecies(state.allSpecies, { region: state.region, role: state.role, cites: state.cites });
@@ -256,6 +291,7 @@ function render() {
     state.speciesById.get('sitka_spruce'),
     state.speciesById.get('east_indian_rosewood')
   );
+  if (!pageClim?.classList.contains('hidden')) renderClimate();
   renderDetail(getFiltered());
   renderChartsOnly();
 }
@@ -311,9 +347,11 @@ bindCanvasInteractions(els, state, render, renderChartsOnly, (lat, lon) => {
 
 const navEco = document.getElementById('navEcologyBtn');
 const navAco = document.getElementById('navAcousticBtn');
+const navClim = document.getElementById('navClimateBtn');
 const navEco3 = document.getElementById('navEconBtn');
 const navBen = document.getElementById('navBenchBtn');
 const navInf = document.getElementById('navInfoBtn');
+const pageClim = document.getElementById('pageClimate');
 const pageEco3 = document.getElementById('pageEconomics');
 const pageEco = document.getElementById('pageEcology');
 const pageAco = document.getElementById('pageAcoustic');
@@ -322,17 +360,20 @@ const pageInf = document.getElementById('pageInfo');
 
 function setActivePage(page) {
   navEco?.classList.toggle('active', page === 'ecology');
+  navClim?.classList.toggle('active', page === 'climate');
   navAco?.classList.toggle('active', page === 'acoustic');
   navEco3?.classList.toggle('active', page === 'economics');
   navBen?.classList.toggle('active', page === 'bench');
   navInf?.classList.toggle('active', page === 'info');
   pageEco?.classList.toggle('hidden', page !== 'ecology');
+  pageClim?.classList.toggle('hidden', page !== 'climate');
   pageAco?.classList.toggle('hidden', page !== 'acoustic');
   pageEco3?.classList.toggle('hidden', page !== 'economics');
   pageBen?.classList.toggle('hidden', page !== 'bench');
   pageInf?.classList.toggle('hidden', page !== 'info');
   document.getElementById('topFiltersBar')?.classList.toggle('hidden', page !== 'ecology' && page !== 'acoustic');
   if (page === 'info') renderInfoView(pageInf);
+  if (page === 'climate') renderClimate();
   if (page === 'economics') renderEcon();
   if (page === 'ecology' || page === 'acoustic') renderChartsOnly();
 }
@@ -355,6 +396,49 @@ function renderEcon() {
   });
 }
 
+let climateAnimId = null;
+function stopClimateAnim() {
+  if (climateAnimId !== null) {
+    cancelAnimationFrame(climateAnimId);
+    climateAnimId = null;
+  }
+}
+
+function renderClimate() {
+  renderClimateEpochsView(pageClim, state.climateYear, getAnalysis(), (yr) => {
+    stopClimateAnim();
+    state.climateYear = yr;
+    renderClimate();
+  });
+}
+
+function startClimateSweep() {
+  stopClimateAnim();
+  const startYr = 1685;
+  const endYr = 2026;
+  const durationMs = 3000;
+  const t0 = performance.now();
+  state.climateYear = startYr;
+  renderClimate();
+
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / durationMs);
+    const eased = 1 - (1 - p) ** 2;
+    state.climateYear = Math.round(startYr + (endYr - startYr) * eased);
+    renderClimate();
+    if (p < 1) {
+      climateAnimId = requestAnimationFrame(step);
+    } else {
+      climateAnimId = null;
+    }
+  };
+  climateAnimId = requestAnimationFrame(step);
+}
+
+navClim?.addEventListener('click', () => {
+  setActivePage('climate');
+  startClimateSweep();
+});
 navEco3?.addEventListener('click', () => setActivePage('economics'));
 navBen?.addEventListener('click', () => setActivePage('bench'));
 navInf?.addEventListener('click', () => setActivePage('info'));

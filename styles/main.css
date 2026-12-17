@@ -1107,3 +1107,53 @@ canvas {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
   pointer-events: none;
 }
+
+.canopy-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.canopy-metrics {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.71rem;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+
+.canopy-metrics strong {
+  color: var(--text);
+}
+
+.species-btn {
+  align-items: center;
+}
+
+.species-btn > span:last-child {
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 48%;
+}
+
+.epoch-scrubber {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.epoch-scrubber input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
