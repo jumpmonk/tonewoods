@@ -140,17 +140,19 @@ export function renderBenchPerspective(canvas, buildAnalysis, workshop) {
     ctx.lineWidth = 1;
     ctx.strokeRect(x - 10, baseY - towerH, 20, towerH);
 
-    // Label card above tower
+    // Stagger odd/even horizon labels so adjacent 95-100yr towers never collide
+    const lift = idx % 2 === 1 ? 26 : 0;
+    const lblY = Math.max(38, baseY - towerH - 16 - lift);
     ctx.textAlign = 'center';
     ctx.font = 'bold 10px sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(`${item.label}: ${item.species.common_name}`, x, baseY - towerH - 16);
+    ctx.fillText(`${item.label}: ${item.species.common_name}`, x, lblY);
     ctx.font = '9px sans-serif';
     ctx.fillStyle = '#cbd5e1';
     ctx.fillText(
       `${item.species.region} • ${item.effectiveRotation} yr debt • ${item.minPartCo2.toFixed(2)} kg CO₂`,
       x,
-      baseY - towerH - 5
+      lblY + 11
     );
     ctx.restore();
   });
