@@ -47,7 +47,7 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
     };
   });
 
-  drawAshbyOverlays(ctx, points, toX, toY, { showHulls, showClimateDrift, climateYear });
+  drawAshbyOverlays(ctx, points, toX, toY, { showHulls, showClimateDrift, climateYear, bounds: { left: pad.left, top: pad.top, right: w - pad.right, bottom: h - pad.bottom } });
 
   const buildPts = points.filter((p) => p.inBuild).sort((a, b) => a.x - b.x);
   if (buildPts.length >= 2) {

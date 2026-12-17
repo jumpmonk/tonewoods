@@ -52,7 +52,7 @@ select {
 .workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr 315px;
   gap: 12px;
   padding: 12px;
 }
@@ -980,7 +980,7 @@ canvas {
 }
 
 /* Independent desktop scrolling for left lens pane and right build/species sidebar */
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   body {
     height: 100vh;
     overflow: hidden;
@@ -989,7 +989,7 @@ canvas {
   .workspace {
     flex: 1;
     min-height: 0;
-    grid-template-columns: 1fr 340px;
+    grid-template-columns: 1fr 315px;
     align-items: stretch;
     overflow: hidden;
   }
@@ -1258,4 +1258,13 @@ canvas {
 
 .inst-media img {
   object-position: center 35%;
+}
+
+/* Compact 2-column build slot grid on iPad portrait (700px - 899px) */
+@media (min-width: 700px) and (max-width: 899px) {
+  .build-slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+  }
 }

@@ -104,6 +104,13 @@ function drawHull(ctx, hullPts, fill, stroke, label, alignRight = false) {
 }
 
 export function drawAshbyOverlays(ctx, points, toX, toY, opts) {
+  ctx.save();
+  if (opts.bounds) {
+    const { left, top, right, bottom } = opts.bounds;
+    ctx.beginPath();
+    ctx.rect(left, top, right - left, bottom - top);
+    ctx.clip();
+  }
   if (opts.showHulls) {
     const tropPts = points.filter((p) => classifyHardwoodOrigin(p.sp) === 'tropical');
     const tempPts = points.filter((p) => classifyHardwoodOrigin(p.sp) === 'temperate');
@@ -146,4 +153,5 @@ export function drawAshbyOverlays(ctx, points, toX, toY, opts) {
       ctx.restore();
     }
   }
+  ctx.restore();
 }

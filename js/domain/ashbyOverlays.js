@@ -7,8 +7,11 @@ const TROPICAL_REGIONS = new Set([
   'Madagascar'
 ]);
 
+const SOFTWOOD_GENERA = /^(Picea|Thuja|Sequoia|Sequoiadendron|Abies|Pinus|Tsuga|Pseudotsuga|Calocedrus|Chamaecyparis|Callitropsis|Cupressus|Juniperus|Cryptomeria)\b/i;
+
 export function classifyHardwoodOrigin(sp) {
   if (sp.role === 'soundboard' || sp.is_abstraction) return null;
+  if (SOFTWOOD_GENERA.test(sp.scientific_name || '')) return null;
   return TROPICAL_REGIONS.has(sp.region) ? 'tropical' : 'temperate';
 }
 
