@@ -19,10 +19,17 @@ function classifyBand(item, workshop) {
 
 export function renderBenchPerspective(canvas, buildAnalysis, workshop) {
   if (!canvas) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(640, Math.round(rect.width || 1040));
+  const h = Math.max(320, Math.round(rect.height || 440));
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
   const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-
+  ctx.save();
+  ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, w, h);
 
   // Sky / Distant Planetary Atmosphere (top 36%)
@@ -226,4 +233,5 @@ export function renderBenchPerspective(canvas, buildAnalysis, workshop) {
       ctx.restore();
     });
   }
+  ctx.restore();
 }
