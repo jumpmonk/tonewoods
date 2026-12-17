@@ -10,6 +10,8 @@ const CITES_ARC_COLORS = {
 
 function drawPolyline(ctx, pts, viewport, w, h, dashed = false, segmentsOut = null) {
   if (!pts || pts.length < 2) return;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
   ctx.beginPath();
   let prevLon = null;
   let prevScr = null;

@@ -23,8 +23,8 @@ function distToSeg(px, py, x1, y1, x2, y2) {
 
 function findNearestArc(canvas, e, arcHits, maxDist = 8) {
   const rect = canvas.getBoundingClientRect();
-  const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
-  const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+  const sx = (e.clientX - rect.left) * ((canvas.id === 'worldMapCanvas' ? 1040 : canvas.width) / rect.width);
+  const sy = (e.clientY - rect.top) * ((canvas.id === 'worldMapCanvas' ? 440 : canvas.height) / rect.height);
   let nearest = null;
   let best = maxDist;
   for (const arc of arcHits || []) {
@@ -64,8 +64,8 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
     if (!dragging) return;
     movedPx = Math.max(movedPx, Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y));
     const rect = mapCanvas.getBoundingClientRect();
-    const dx = (e.clientX - dragStart.x) * (mapCanvas.width / rect.width);
-    const dy = (e.clientY - dragStart.y) * (mapCanvas.height / rect.height);
+    const dx = (e.clientX - dragStart.x) * (1040 / rect.width);
+    const dy = (e.clientY - dragStart.y) * (440 / rect.height);
     const degPerPx = 360 / (256 * 2 ** state.viewport.zoom);
     state.viewport.centerLon = Math.max(-180, Math.min(180, dragStart.lon - dx * degPerPx));
     state.viewport.centerLat = Math.max(-68, Math.min(72, dragStart.lat + dy * degPerPx * 0.72));
@@ -76,9 +76,9 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
     if (movedPx > 5) return;
     if (state.build.pickingShopOnMap || e.shiftKey) {
       const rect = mapCanvas.getBoundingClientRect();
-      const sx = (e.clientX - rect.left) * (mapCanvas.width / rect.width);
-      const sy = (e.clientY - rect.top) * (mapCanvas.height / rect.height);
-      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, mapCanvas.width, mapCanvas.height);
+      const sx = (e.clientX - rect.left) * (1040 / rect.width);
+      const sy = (e.clientY - rect.top) * (440 / rect.height);
+      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, 1040, 440);
       onSelectWorkshopCoords?.(Number(lat.toFixed(3)), Number(lon.toFixed(3)));
     }
   });
@@ -121,8 +121,8 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
     movedPx = Math.max(movedPx, Math.hypot(t.clientX - dragStart.x, t.clientY - dragStart.y));
     if (movedPx > 6) e.preventDefault();
     const rect = mapCanvas.getBoundingClientRect();
-    const dx = (t.clientX - dragStart.x) * (mapCanvas.width / rect.width);
-    const dy = (t.clientY - dragStart.y) * (mapCanvas.height / rect.height);
+    const dx = (t.clientX - dragStart.x) * (1040 / rect.width);
+    const dy = (t.clientY - dragStart.y) * (440 / rect.height);
     const degPerPx = 360 / (256 * 2 ** state.viewport.zoom);
     state.viewport.centerLon = Math.max(-180, Math.min(180, dragStart.lon - dx * degPerPx));
     state.viewport.centerLat = Math.max(-68, Math.min(72, dragStart.lat + dy * degPerPx * 0.72));
@@ -133,8 +133,8 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
 
   const findNearest = (canvas, e, hits, maxDist) => {
     const rect = canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const sx = (e.clientX - rect.left) * ((canvas.id === 'worldMapCanvas' ? 1040 : canvas.width) / rect.width);
+    const sy = (e.clientY - rect.top) * ((canvas.id === 'worldMapCanvas' ? 440 : canvas.height) / rect.height);
     let nearest = null;
     let best = maxDist;
     for (const h of hits) {
@@ -151,9 +151,9 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
     if (dragging) return mapTooltip?.classList.add('hidden');
     if (state.build.pickingShopOnMap && mapTooltip) {
       const rect = mapCanvas.getBoundingClientRect();
-      const sx = (e.clientX - rect.left) * (mapCanvas.width / rect.width);
-      const sy = (e.clientY - rect.top) * (mapCanvas.height / rect.height);
-      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, mapCanvas.width, mapCanvas.height);
+      const sx = (e.clientX - rect.left) * (1040 / rect.width);
+      const sy = (e.clientY - rect.top) * (440 / rect.height);
+      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, 1040, 440);
       mapTooltip.innerHTML = `<strong>Set Custom Workshop</strong><br/>${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
       mapTooltip.style.left = `${Math.min(rect.width - 180, e.clientX - rect.left + 12)}px`;
       mapTooltip.style.top = `${Math.max(8, e.clientY - rect.top - 12)}px`;
@@ -208,7 +208,7 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
         const rect2 = mapCanvas.getBoundingClientRect();
         const sx2 = (e.clientX - rect2.left) * (mapCanvas.width / rect2.width);
         const sy2 = (e.clientY - rect2.top) * (mapCanvas.height / rect2.height);
-        const { lon, lat } = screenToLonLat(sx2, sy2, state.viewport, mapCanvas.width, mapCanvas.height);
+        const { lon, lat } = screenToLonLat(sx2, sy2, state.viewport, 1040, 440);
         const hitBiome = REGIONAL_BIOMES.find((b) => pointInPoly(lon, lat, b.polygon));
         if (hitBiome) {
           mapTooltip.innerHTML = `<strong>${hitBiome.name}</strong><br/><span class="muted">${hitBiome.region}</span><br/>${hitBiome.climate}`;

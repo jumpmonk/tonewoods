@@ -126,12 +126,48 @@ function renderDetail(filtered) {
   const active = listed.find((s) => s.id === state.selectedId) || listed[0] || null;
   if (active) state.selectedId = active.id;
 
+  const ROLE_ORDER = ['soundboard', 'back_sides', 'neck', 'fingerboard_bridge', 'purfling_rosette'];
+  const ROLE_TITLES = {
+    soundboard: 'Soundboards & Bracing',
+    back_sides: 'Back & Sides',
+    neck: 'Necks',
+    fingerboard_bridge: 'Fingerboard & Bridge',
+    purfling_rosette: 'Purfling & Rosette'
+  };
+  const ROLE_SHORT = {
+    soundboard: 'Top',
+    back_sides: 'Back/Sides',
+    neck: 'Neck',
+    fingerboard_bridge: 'Fretboard/Bridge',
+    purfling_rosette: 'Purfling'
+  };
+
+  const displayList =
+    state.speciesSort === 'default'
+      ? [...listed].sort((a, b) => {
+          const ra = ROLE_ORDER.indexOf(a.role);
+          const rb = ROLE_ORDER.indexOf(b.role);
+          if (ra !== rb) return ra - rb;
+          return a.common_name.localeCompare(b.common_name);
+        })
+      : listed;
+
   els.speciesList.innerHTML = '';
-  for (const sp of listed) {
+  let lastRoleHeader = null;
+  for (const sp of displayList) {
+    if (state.speciesSort === 'default' && sp.role !== lastRoleHeader) {
+      lastRoleHeader = sp.role;
+      const hdr = document.createElement('div');
+      hdr.className = 'species-group-hdr';
+      hdr.textContent = ROLE_TITLES[sp.role] || sp.role;
+      els.speciesList.appendChild(hdr);
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `species-btn ${sp.id === state.selectedId ? 'active' : ''}`.trim();
     const m = computeAcousticMetrics(sp.density_kg_m3, sp.youngs_modulus_gpa);
+    const extraRoles = (sp.compatible_roles || [sp.role]).filter((r) => r !== sp.role).map((r) => ROLE_SHORT[r] || r);
+    const crossTag = extraRoles.length ? ` • +${extraRoles.join('/')}` : '';
     const subTag = state.speciesSort.startsWith('density')
       ? `${sp.density_kg_m3} kg/m³`
       : state.speciesSort === 'speed_desc'
@@ -142,7 +178,7 @@ function renderDetail(filtered) {
             ? `${(sp.janka_n || 0).toLocaleString()} N`
             : state.speciesSort === 'rotation_asc'
               ? `${sp.rotation_years} yrs`
-              : sp.region;
+              : `${sp.region}${crossTag}`;
     btn.innerHTML = `<span>${sp.common_name}</span><span class="muted">${subTag}</span>`;
     btn.addEventListener('click', () => { triggerSpeciesSpotlight(sp.id); render(); });
     els.speciesList.appendChild(btn);

@@ -1,3 +1,4 @@
+import { syncCanvasToDisplay } from './canvasDpr.js';
 import {
   CLIMATE_EPOCHS,
   LUTHERIE_PIVOTS,
@@ -20,9 +21,10 @@ function stressColor(stress) {
 
 function drawEpochMap(canvas, epoch, activeRegions) {
   if (!canvas) return;
+  const { w, h, dpr } = syncCanvasToDisplay(canvas, 310 / 1040, 1280);
   const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
+  ctx.save();
+  ctx.scale(dpr, dpr);
 
   ctx.fillStyle = '#091119';
   ctx.fillRect(0, 0, w, h);
@@ -54,10 +56,11 @@ function drawEpochMap(canvas, epoch, activeRegions) {
       else ctx.lineTo(p.x, p.y);
     });
     ctx.closePath();
-    ctx.fillStyle = '#17222e';
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = '#192634';
     ctx.fill();
-    ctx.strokeStyle = '#2d3f52';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#3b526b';
+    ctx.lineWidth = 1.15;
     ctx.stroke();
   }
 
@@ -105,6 +108,7 @@ function drawEpochMap(canvas, epoch, activeRegions) {
     }
     ctx.fillText(label, Math.max(6, lx), ly);
   }
+  ctx.restore();
 }
 
 function renderSparklineSvg(regionName, selectedYear, currentStress) {

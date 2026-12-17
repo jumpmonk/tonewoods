@@ -158,8 +158,8 @@ BATCH2_D: list[Species] = [
         source_citation="USDA FPL Wood Handbook (Table 5-3b)",
     ),
     Species(
-        id="pau_ferro",
-        common_name="Pau Ferro (Morado)",
+        id="brazilian_ironwood",
+        common_name="Brazilian Ironwood (Pau Ferro)",
         scientific_name="Libidibia ferrea",
         gbif_taxon_key=2958918,
         region="Amazon & Neotropics",

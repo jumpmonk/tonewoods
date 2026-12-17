@@ -21,3 +21,44 @@ CATALOG: list[Species] = (
     + BATCH2_D
     + ABSTRACTION_SPECIES
 )
+
+MULTI_ROLE_OVERRIDES: dict[str, list[str]] = {
+    "honduran_mahogany": ["neck", "back_sides"],
+    "african_mahogany": ["neck", "back_sides"],
+    "sapele": ["back_sides", "neck"],
+    "spanish_cedar": ["neck", "back_sides"],
+    "black_walnut": ["back_sides", "neck"],
+    "bigleaf_maple": ["back_sides", "neck"],
+    "eastern_hard_maple": ["neck", "back_sides"],
+    "east_indian_rosewood": ["back_sides", "fingerboard_bridge"],
+    "honduran_rosewood": ["back_sides", "fingerboard_bridge"],
+    "cocobolo": ["back_sides", "fingerboard_bridge"],
+    "bocote": ["back_sides", "fingerboard_bridge"],
+    "padauk": ["back_sides", "fingerboard_bridge"],
+    "bubinga": ["back_sides", "fingerboard_bridge"],
+    "purpleheart": ["back_sides", "fingerboard_bridge", "neck"],
+    "wenge": ["fingerboard_bridge", "neck", "back_sides"],
+    "gaboon_ebony": ["fingerboard_bridge", "purfling_rosette"],
+    "macassar_ebony": ["fingerboard_bridge", "back_sides"],
+    "western_red_cedar": ["soundboard", "neck"],
+    "alaskan_yellow_cedar": ["soundboard", "neck"],
+    "port_orford_cedar": ["soundboard", "neck"],
+}
+
+
+def _dedupe_catalog(items: list[Species]) -> list[Species]:
+    seen: set[str] = set()
+    unique: list[Species] = []
+    for sp in items:
+        if sp.id in seen:
+            continue
+        seen.add(sp.id)
+        unique.append(sp)
+    return unique
+
+
+def get_compatible_roles(sp: Species) -> list[str]:
+    return MULTI_ROLE_OVERRIDES.get(sp.id, [sp.role])
+
+
+CATALOG = _dedupe_catalog(CATALOG)

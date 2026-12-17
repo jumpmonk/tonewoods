@@ -1,3 +1,4 @@
+import { syncCanvasToDisplay } from './canvasDpr.js';
 const CITES_COLORS = {
   None: '#38bdf8',
   'Appendix II': '#f59e0b',
@@ -19,14 +20,7 @@ function classifyBand(item, workshop) {
 
 export function renderBenchPerspective(canvas, buildAnalysis, workshop) {
   if (!canvas) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const rect = canvas.getBoundingClientRect();
-  const w = Math.max(640, Math.round(rect.width || 1040));
-  const h = Math.max(320, Math.round(rect.height || 440));
-  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-  }
+  const { w, h, dpr } = syncCanvasToDisplay(canvas, 440 / 1040, 1280);
   const ctx = canvas.getContext('2d');
   ctx.save();
   ctx.scale(dpr, dpr);

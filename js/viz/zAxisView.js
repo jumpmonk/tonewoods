@@ -73,8 +73,8 @@ export function renderEconomicsView(container, econData, viewState, onUpdate) {
 
   canvas?.addEventListener('mousemove', (e) => {
     const rect = canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const sx = (e.clientX - rect.left);
+    const sy = (e.clientY - rect.top);
     let nearest = null;
     let best = 13;
     for (const h of hitTargets) {

@@ -33,7 +33,16 @@
       "damping_tan_delta": 0.0068,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3a); Wegst (2006)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5196.2,
+        "radiation_ratio": 12.99,
+        "impedance_mrayl": 2.08
+      },
       "occurrences": [
         {
           "lat": 45.68,
@@ -51,13 +60,7 @@
           "lat": 44.2,
           "lon": -123.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5196.2,
-        "radiation_ratio": 12.99,
-        "impedance_mrayl": 2.08
-      }
+      ]
     },
     {
       "id": "engelmann_spruce",
@@ -89,7 +92,16 @@
       "damping_tan_delta": 0.0072,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3a)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5042.7,
+        "radiation_ratio": 14.41,
+        "impedance_mrayl": 1.76
+      },
       "occurrences": [
         {
           "lat": 45.37,
@@ -107,13 +119,7 @@
           "lat": 50.1,
           "lon": -117.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5042.7,
-        "radiation_ratio": 14.41,
-        "impedance_mrayl": 1.76
-      }
+      ]
     },
     {
       "id": "western_red_cedar",
@@ -145,7 +151,17 @@
       "damping_tan_delta": 0.0082,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3a); Bucur (2006)",
+      "compatible_roles": [
+        "soundboard",
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4758.9,
+        "radiation_ratio": 14.0,
+        "impedance_mrayl": 1.62
+      },
       "occurrences": [
         {
           "lat": 45.52,
@@ -163,13 +179,7 @@
           "lat": 43.8,
           "lon": -122.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4758.9,
-        "radiation_ratio": 14.0,
-        "impedance_mrayl": 1.62
-      }
+      ]
     },
     {
       "id": "mottled_redwood",
@@ -201,7 +211,16 @@
       "damping_tan_delta": 0.0076,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3a)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4941.2,
+        "radiation_ratio": 12.83,
+        "impedance_mrayl": 1.9
+      },
       "occurrences": [
         {
           "lat": 41.21,
@@ -219,13 +238,7 @@
           "lat": 41.8,
           "lon": -124.1
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4941.2,
-        "radiation_ratio": 12.83,
-        "impedance_mrayl": 1.9
-      }
+      ]
     },
     {
       "id": "carpathian_spruce",
@@ -257,7 +270,16 @@
       "damping_tan_delta": 0.0063,
       "landmark": true,
       "source_citation": "Wegst (2006) Am. J. Bot.; Bucur (2006) Acoustics of Wood",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5277.1,
+        "radiation_ratio": 13.36,
+        "impedance_mrayl": 2.08
+      },
       "occurrences": [
         {
           "lat": 47.55,
@@ -275,13 +297,7 @@
           "lat": 46.8,
           "lon": 25.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5277.1,
-        "radiation_ratio": 13.36,
-        "impedance_mrayl": 2.08
-      }
+      ]
     },
     {
       "id": "adirondack_spruce",
@@ -313,7 +329,16 @@
       "damping_tan_delta": 0.0065,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3a)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5241.2,
+        "radiation_ratio": 12.63,
+        "impedance_mrayl": 2.18
+      },
       "occurrences": [
         {
           "lat": 44.11,
@@ -331,13 +356,7 @@
           "lat": 45.2,
           "lon": -70.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5241.2,
-        "radiation_ratio": 12.63,
-        "impedance_mrayl": 2.18
-      }
+      ]
     },
     {
       "id": "bigleaf_maple",
@@ -369,7 +388,17 @@
       "damping_tan_delta": 0.0095,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "back_sides",
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4564.4,
+        "radiation_ratio": 9.51,
+        "impedance_mrayl": 2.19
+      },
       "occurrences": [
         {
           "lat": 45.51,
@@ -387,13 +416,7 @@
           "lat": 42.2,
           "lon": -122.7
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4564.4,
-        "radiation_ratio": 9.51,
-        "impedance_mrayl": 2.19
-      }
+      ]
     },
     {
       "id": "flamed_oregon_myrtle",
@@ -425,7 +448,16 @@
       "damping_tan_delta": 0.0092,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4234.5,
+        "radiation_ratio": 7.3,
+        "impedance_mrayl": 2.46
+      },
       "occurrences": [
         {
           "lat": 43.12,
@@ -443,13 +475,7 @@
           "lat": 44.0,
           "lon": -123.9
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4234.5,
-        "radiation_ratio": 7.3,
-        "impedance_mrayl": 2.46
-      }
+      ]
     },
     {
       "id": "hawaiian_koa",
@@ -481,7 +507,16 @@
       "damping_tan_delta": 0.0085,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4188.2,
+        "radiation_ratio": 6.87,
+        "impedance_mrayl": 2.55
+      },
       "occurrences": [
         {
           "lat": 19.7,
@@ -499,13 +534,7 @@
           "lat": 19.45,
           "lon": -155.25
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4188.2,
-        "radiation_ratio": 6.87,
-        "impedance_mrayl": 2.55
-      }
+      ]
     },
     {
       "id": "black_walnut",
@@ -537,7 +566,17 @@
       "damping_tan_delta": 0.0086,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "back_sides",
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4551.3,
+        "radiation_ratio": 8.13,
+        "impedance_mrayl": 2.55
+      },
       "occurrences": [
         {
           "lat": 38.9,
@@ -555,13 +594,7 @@
           "lat": 38.5,
           "lon": -92.2
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4551.3,
-        "radiation_ratio": 8.13,
-        "impedance_mrayl": 2.55
-      }
+      ]
     },
     {
       "id": "paulownia",
@@ -593,7 +626,16 @@
       "damping_tan_delta": 0.0085,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Rows 6-7); WorldTree Agroforestry",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4097.9,
+        "radiation_ratio": 15.46,
+        "impedance_mrayl": 1.09
+      },
       "occurrences": [
         {
           "lat": 35.9,
@@ -611,13 +653,7 @@
           "lat": 31.55,
           "lon": 113.95
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4097.9,
-        "radiation_ratio": 15.46,
-        "impedance_mrayl": 1.09
-      }
+      ]
     },
     {
       "id": "giant_sequoia",
@@ -649,7 +685,16 @@
       "damping_tan_delta": 0.0079,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Rows 8, 16); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4439.6,
+        "radiation_ratio": 12.87,
+        "impedance_mrayl": 1.53
+      },
       "occurrences": [
         {
           "lat": 36.56,
@@ -667,13 +712,7 @@
           "lat": 38.45,
           "lon": -120.29
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4439.6,
-        "radiation_ratio": 12.87,
-        "impedance_mrayl": 1.53
-      }
+      ]
     },
     {
       "id": "sugi_cedar",
@@ -705,7 +744,16 @@
       "damping_tan_delta": 0.0078,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 12)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4609.8,
+        "radiation_ratio": 12.8,
+        "impedance_mrayl": 1.66
+      },
       "occurrences": [
         {
           "lat": 35.01,
@@ -723,13 +771,7 @@
           "lat": 33.15,
           "lon": 130.75
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4609.8,
-        "radiation_ratio": 12.8,
-        "impedance_mrayl": 1.66
-      }
+      ]
     },
     {
       "id": "northern_white_cedar",
@@ -761,7 +803,16 @@
       "damping_tan_delta": 0.0083,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 11); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3971.3,
+        "radiation_ratio": 11.35,
+        "impedance_mrayl": 1.39
+      },
       "occurrences": [
         {
           "lat": 45.6,
@@ -779,13 +830,7 @@
           "lat": 48.55,
           "lon": -79.35
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 3971.3,
-        "radiation_ratio": 11.35,
-        "impedance_mrayl": 1.39
-      }
+      ]
     },
     {
       "id": "lutz_spruce",
@@ -817,7 +862,16 @@
       "damping_tan_delta": 0.0064,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Row 33)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5823.3,
+        "radiation_ratio": 14.41,
+        "impedance_mrayl": 2.35
+      },
       "occurrences": [
         {
           "lat": 58.3,
@@ -835,13 +889,7 @@
           "lat": 54.87,
           "lon": -128.95
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5823.3,
-        "radiation_ratio": 14.41,
-        "impedance_mrayl": 2.35
-      }
+      ]
     },
     {
       "id": "swiss_alpine_spruce",
@@ -873,7 +921,16 @@
       "damping_tan_delta": 0.0061,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Row 42); Wegst (2006)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5307.2,
+        "radiation_ratio": 12.64,
+        "impedance_mrayl": 2.23
+      },
       "occurrences": [
         {
           "lat": 46.55,
@@ -891,13 +948,7 @@
           "lat": 47.61,
           "lon": 11.04
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5307.2,
-        "radiation_ratio": 12.64,
-        "impedance_mrayl": 2.23
-      }
+      ]
     },
     {
       "id": "port_orford_cedar",
@@ -929,7 +980,17 @@
       "damping_tan_delta": 0.0071,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Row 66); USDA FPL",
+      "compatible_roles": [
+        "soundboard",
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5016.1,
+        "radiation_ratio": 10.79,
+        "impedance_mrayl": 2.33
+      },
       "occurrences": [
         {
           "lat": 42.75,
@@ -947,13 +1008,7 @@
           "lat": 43.45,
           "lon": -124.45
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5016.1,
-        "radiation_ratio": 10.79,
-        "impedance_mrayl": 2.33
-      }
+      ]
     },
     {
       "id": "alaskan_yellow_cedar",
@@ -985,7 +1040,17 @@
       "damping_tan_delta": 0.0075,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 76); USDA FPL",
+      "compatible_roles": [
+        "soundboard",
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4447.2,
+        "radiation_ratio": 8.98,
+        "impedance_mrayl": 2.2
+      },
       "occurrences": [
         {
           "lat": 57.05,
@@ -1003,13 +1068,7 @@
           "lat": 49.15,
           "lon": -122.15
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4447.2,
-        "radiation_ratio": 8.98,
-        "impedance_mrayl": 2.2
-      }
+      ]
     },
     {
       "id": "douglas_fir",
@@ -1041,7 +1100,16 @@
       "damping_tan_delta": 0.0073,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 81); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4885.0,
+        "radiation_ratio": 9.58,
+        "impedance_mrayl": 2.49
+      },
       "occurrences": [
         {
           "lat": 45.52,
@@ -1059,13 +1127,7 @@
           "lat": 47.95,
           "lon": -122.68
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4885.0,
-        "radiation_ratio": 9.58,
-        "impedance_mrayl": 2.49
-      }
+      ]
     },
     {
       "id": "basswood",
@@ -1097,7 +1159,16 @@
       "damping_tan_delta": 0.0094,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 38); USDA FPL",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4926.0,
+        "radiation_ratio": 11.87,
+        "impedance_mrayl": 2.04
+      },
       "occurrences": [
         {
           "lat": 43.07,
@@ -1115,13 +1186,7 @@
           "lat": 45.3,
           "lon": -93.44
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4926.0,
-        "radiation_ratio": 11.87,
-        "impedance_mrayl": 2.04
-      }
+      ]
     },
     {
       "id": "balsa",
@@ -1153,7 +1218,16 @@
       "damping_tan_delta": 0.011,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Row 5); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4973.3,
+        "radiation_ratio": 33.16,
+        "impedance_mrayl": 0.75
+      },
       "occurrences": [
         {
           "lat": -1.8,
@@ -1171,13 +1245,7 @@
           "lat": 10.4,
           "lon": -84.0
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4973.3,
-        "radiation_ratio": 33.16,
-        "impedance_mrayl": 0.75
-      }
+      ]
     },
     {
       "id": "balsam_poplar",
@@ -1209,7 +1277,16 @@
       "damping_tan_delta": 0.0091,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 14); USDA FPL",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4529.2,
+        "radiation_ratio": 12.24,
+        "impedance_mrayl": 1.68
+      },
       "occurrences": [
         {
           "lat": 53.5,
@@ -1227,13 +1304,7 @@
           "lat": 45.4,
           "lon": -75.7
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4529.2,
-        "radiation_ratio": 12.24,
-        "impedance_mrayl": 1.68
-      }
+      ]
     },
     {
       "id": "batai_falcata",
@@ -1265,7 +1336,16 @@
       "damping_tan_delta": 0.0086,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 15); CIRAD Tropix 7",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4592.7,
+        "radiation_ratio": 12.25,
+        "impedance_mrayl": 1.72
+      },
       "occurrences": [
         {
           "lat": -6.9,
@@ -1283,13 +1363,7 @@
           "lat": -2.5,
           "lon": 140.7
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4592.7,
-        "radiation_ratio": 12.25,
-        "impedance_mrayl": 1.72
-      }
+      ]
     },
     {
       "id": "obeche",
@@ -1321,7 +1395,16 @@
       "damping_tan_delta": 0.0095,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 18); CIRAD Tropix 7",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4116.7,
+        "radiation_ratio": 10.83,
+        "impedance_mrayl": 1.56
+      },
       "occurrences": [
         {
           "lat": 6.7,
@@ -1339,13 +1422,7 @@
           "lat": 5.8,
           "lon": -5.3
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4116.7,
-        "radiation_ratio": 10.83,
-        "impedance_mrayl": 1.56
-      }
+      ]
     },
     {
       "id": "atlantic_white_cedar",
@@ -1377,7 +1454,16 @@
       "damping_tan_delta": 0.0084,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 19); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4107.1,
+        "radiation_ratio": 10.81,
+        "impedance_mrayl": 1.56
+      },
       "occurrences": [
         {
           "lat": 39.8,
@@ -1395,13 +1481,7 @@
           "lat": 41.9,
           "lon": -70.7
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4107.1,
-        "radiation_ratio": 10.81,
-        "impedance_mrayl": 1.56
-      }
+      ]
     },
     {
       "id": "incense_cedar",
@@ -1433,7 +1513,16 @@
       "damping_tan_delta": 0.0081,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 25); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4315.5,
+        "radiation_ratio": 11.21,
+        "impedance_mrayl": 1.66
+      },
       "occurrences": [
         {
           "lat": 42.3,
@@ -1451,13 +1540,7 @@
           "lat": 40.6,
           "lon": -122.4
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4315.5,
-        "radiation_ratio": 11.21,
-        "impedance_mrayl": 1.66
-      }
+      ]
     },
     {
       "id": "eastern_white_pine",
@@ -1489,7 +1572,16 @@
       "damping_tan_delta": 0.0079,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 27); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4623.3,
+        "radiation_ratio": 11.56,
+        "impedance_mrayl": 1.85
+      },
       "occurrences": [
         {
           "lat": 44.3,
@@ -1507,13 +1599,7 @@
           "lat": 45.2,
           "lon": -69.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4623.3,
-        "radiation_ratio": 11.56,
-        "impedance_mrayl": 1.85
-      }
+      ]
     },
     {
       "id": "sugar_pine",
@@ -1545,7 +1631,16 @@
       "damping_tan_delta": 0.008,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 28); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4530.5,
+        "radiation_ratio": 11.33,
+        "impedance_mrayl": 1.81
+      },
       "occurrences": [
         {
           "lat": 42.9,
@@ -1563,13 +1658,7 @@
           "lat": 37.5,
           "lon": -119.6
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4530.5,
-        "radiation_ratio": 11.33,
-        "impedance_mrayl": 1.81
-      }
+      ]
     },
     {
       "id": "western_juniper",
@@ -1601,7 +1690,16 @@
       "damping_tan_delta": 0.0092,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Rows 32, 54); OSU Klamath",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3173.0,
+        "radiation_ratio": 7.21,
+        "impedance_mrayl": 1.4
+      },
       "occurrences": [
         {
           "lat": 44.1,
@@ -1619,13 +1717,7 @@
           "lat": 44.8,
           "lon": -120.1
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 3173.0,
-        "radiation_ratio": 7.21,
-        "impedance_mrayl": 1.4
-      }
+      ]
     },
     {
       "id": "noble_fir",
@@ -1657,7 +1749,16 @@
       "damping_tan_delta": 0.007,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 36); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5188.0,
+        "radiation_ratio": 12.5,
+        "impedance_mrayl": 2.15
+      },
       "occurrences": [
         {
           "lat": 45.4,
@@ -1675,13 +1776,7 @@
           "lat": 47.4,
           "lon": -121.4
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5188.0,
-        "radiation_ratio": 12.5,
-        "impedance_mrayl": 2.15
-      }
+      ]
     },
     {
       "id": "white_spruce",
@@ -1713,7 +1808,16 @@
       "damping_tan_delta": 0.0073,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 44); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4619.7,
+        "radiation_ratio": 10.87,
+        "impedance_mrayl": 1.96
+      },
       "occurrences": [
         {
           "lat": 48.4,
@@ -1731,13 +1835,7 @@
           "lat": 55.2,
           "lon": -118.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4619.7,
-        "radiation_ratio": 10.87,
-        "impedance_mrayl": 1.96
-      }
+      ]
     },
     {
       "id": "okoume",
@@ -1769,7 +1867,16 @@
       "damping_tan_delta": 0.0088,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 45); CIRAD Tropix 7",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4438.2,
+        "radiation_ratio": 10.32,
+        "impedance_mrayl": 1.91
+      },
       "occurrences": [
         {
           "lat": -0.7,
@@ -1787,13 +1894,7 @@
           "lat": 1.8,
           "lon": 10.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4438.2,
-        "radiation_ratio": 10.32,
-        "impedance_mrayl": 1.91
-      }
+      ]
     },
     {
       "id": "pacific_silver_fir",
@@ -1825,7 +1926,16 @@
       "damping_tan_delta": 0.0069,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 46); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5161.8,
+        "radiation_ratio": 11.87,
+        "impedance_mrayl": 2.25
+      },
       "occurrences": [
         {
           "lat": 47.8,
@@ -1843,13 +1953,7 @@
           "lat": 46.8,
           "lon": -121.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5161.8,
-        "radiation_ratio": 11.87,
-        "impedance_mrayl": 2.25
-      }
+      ]
     },
     {
       "id": "western_white_pine",
@@ -1881,7 +1985,16 @@
       "damping_tan_delta": 0.0074,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 49); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4811.4,
+        "radiation_ratio": 11.06,
+        "impedance_mrayl": 2.09
+      },
       "occurrences": [
         {
           "lat": 47.7,
@@ -1899,13 +2012,7 @@
           "lat": 44.2,
           "lon": -115.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4811.4,
-        "radiation_ratio": 11.06,
-        "impedance_mrayl": 2.09
-      }
+      ]
     },
     {
       "id": "yellow_poplar",
@@ -1937,7 +2044,16 @@
       "damping_tan_delta": 0.0087,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 64); USDA FPL",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4894.5,
+        "radiation_ratio": 10.76,
+        "impedance_mrayl": 2.23
+      },
       "occurrences": [
         {
           "lat": 35.6,
@@ -1955,13 +2071,7 @@
           "lat": 36.2,
           "lon": -81.7
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4894.5,
-        "radiation_ratio": 10.76,
-        "impedance_mrayl": 2.23
-      }
+      ]
     },
     {
       "id": "western_hemlock",
@@ -1993,7 +2103,16 @@
       "damping_tan_delta": 0.0072,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 67); USDA FPL",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4916.5,
+        "radiation_ratio": 10.57,
+        "impedance_mrayl": 2.29
+      },
       "occurrences": [
         {
           "lat": 47.5,
@@ -2011,13 +2130,7 @@
           "lat": 55.3,
           "lon": -131.6
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4916.5,
-        "radiation_ratio": 10.57,
-        "impedance_mrayl": 2.29
-      }
+      ]
     },
     {
       "id": "light_red_meranti",
@@ -2049,7 +2162,16 @@
       "damping_tan_delta": 0.0085,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 72); CIRAD Tropix 7",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4871.3,
+        "radiation_ratio": 10.15,
+        "impedance_mrayl": 2.34
+      },
       "occurrences": [
         {
           "lat": 1.5,
@@ -2067,13 +2189,7 @@
           "lat": -0.5,
           "lon": 101.4
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4871.3,
-        "radiation_ratio": 10.15,
-        "impedance_mrayl": 2.34
-      }
+      ]
     },
     {
       "id": "american_chestnut",
@@ -2105,7 +2221,16 @@
       "damping_tan_delta": 0.0089,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Row 73); USDA FPL",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4203.2,
+        "radiation_ratio": 8.76,
+        "impedance_mrayl": 2.02
+      },
       "occurrences": [
         {
           "lat": 35.8,
@@ -2123,13 +2248,7 @@
           "lat": 37.2,
           "lon": -80.4
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4203.2,
-        "radiation_ratio": 8.76,
-        "impedance_mrayl": 2.02
-      }
+      ]
     },
     {
       "id": "australian_red_cedar",
@@ -2161,7 +2280,16 @@
       "damping_tan_delta": 0.0086,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 75); CIRAD Tropix 7",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4360.1,
+        "radiation_ratio": 8.99,
+        "impedance_mrayl": 2.11
+      },
       "occurrences": [
         {
           "lat": -28.6,
@@ -2179,13 +2307,7 @@
           "lat": 30.3,
           "lon": 78.0
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4360.1,
-        "radiation_ratio": 8.99,
-        "impedance_mrayl": 2.11
-      }
+      ]
     },
     {
       "id": "sassafras",
@@ -2217,7 +2339,16 @@
       "damping_tan_delta": 0.0088,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 77); USDA FPL",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3949.2,
+        "radiation_ratio": 7.98,
+        "impedance_mrayl": 1.95
+      },
       "occurrences": [
         {
           "lat": 38.9,
@@ -2235,13 +2366,7 @@
           "lat": 37.5,
           "lon": -79.0
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 3949.2,
-        "radiation_ratio": 7.98,
-        "impedance_mrayl": 1.95
-      }
+      ]
     },
     {
       "id": "honduran_mahogany",
@@ -2273,7 +2398,17 @@
       "damping_tan_delta": 0.0088,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-4b); Wegst (2006)",
+      "compatible_roles": [
+        "neck",
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4367.4,
+        "radiation_ratio": 8.09,
+        "impedance_mrayl": 2.36
+      },
       "occurrences": [
         {
           "lat": -8.76,
@@ -2291,13 +2426,7 @@
           "lat": -3.46,
           "lon": -62.21
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4367.4,
-        "radiation_ratio": 8.09,
-        "impedance_mrayl": 2.36
-      }
+      ]
     },
     {
       "id": "brazilian_rosewood",
@@ -2329,7 +2458,16 @@
       "damping_tan_delta": 0.0062,
       "landmark": true,
       "source_citation": "Wegst (2006) Am. J. Bot.; CITES Species+",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4080.0,
+        "radiation_ratio": 4.89,
+        "impedance_mrayl": 3.41
+      },
       "occurrences": [
         {
           "lat": -14.79,
@@ -2347,13 +2485,67 @@
           "lat": -16.45,
           "lon": -39.06
         }
+      ]
+    },
+    {
+      "id": "honduran_rosewood",
+      "common_name": "Honduran Rosewood",
+      "scientific_name": "Dalbergia stevensonii",
+      "gbif_taxon_key": 2968455,
+      "region": "Amazon & Neotropics",
+      "biome": "Belizean & Mesoamerican Moist Forest",
+      "role": "back_sides",
+      "cites": "Appendix II",
+      "cites_note": "App. II (Annotation #15: finished instruments <=10kg exempt; raw sets need permits).",
+      "governance_risk": "High",
+      "governance_note": "Endemic to Belize/Guatemala/S. Mexico; heavy illegal logging pressure in Toledo District.",
+      "rotation_years": 100,
+      "is_abstraction": false,
+      "density_kg_m3": 960.0,
+      "density_range": [
+        890.0,
+        1030.0
       ],
+      "youngs_modulus_gpa": 18.3,
+      "modulus_range": [
+        16.4,
+        20.2
+      ],
+      "janka_n": 12850,
+      "radial_shrink_pct": 3.2,
+      "tangential_shrink_pct": 5.8,
+      "damping_tan_delta": 0.0061,
+      "landmark": true,
+      "source_citation": "USDA FPL Wood Handbook (Table 5-4b); Wegst (2006) Am. J. Bot.",
+      "compatible_roles": [
+        "back_sides",
+        "fingerboard_bridge"
+      ],
+      "gbif_total_records": 4,
       "occurrence_source": "seed_fallback",
       "acoustics": {
-        "sound_speed_ms": 4080.0,
-        "radiation_ratio": 4.89,
-        "impedance_mrayl": 3.41
-      }
+        "sound_speed_ms": 4366.1,
+        "radiation_ratio": 4.55,
+        "impedance_mrayl": 4.19
+      },
+      "occurrences": [
+        {
+          "lat": 16.8,
+          "lon": -88.75
+        },
+        {
+          "lat": 16.25,
+          "lon": -89.05
+        },
+        {
+          "lat": 17.15,
+          "lon": -88.65
+        },
+        {
+          "lat": 15.85,
+          "lon": -89.2
+        }
+      ]
     },
     {
       "id": "cocobolo",
@@ -2385,7 +2577,17 @@
       "damping_tan_delta": 0.0058,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "compatible_roles": [
+        "back_sides",
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4346.1,
+        "radiation_ratio": 4.39,
+        "impedance_mrayl": 4.3
+      },
       "occurrences": [
         {
           "lat": 9.95,
@@ -2403,13 +2605,7 @@
           "lat": 10.6,
           "lon": -85.4
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4346.1,
-        "radiation_ratio": 4.39,
-        "impedance_mrayl": 4.3
-      }
+      ]
     },
     {
       "id": "pau_ferro",
@@ -2441,31 +2637,34 @@
       "damping_tan_delta": 0.0069,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4005.8,
+        "radiation_ratio": 4.66,
+        "impedance_mrayl": 3.44
+      },
       "occurrences": [
         {
           "lat": -17.8,
-          "lon": -63.18
+          "lon": -63.2
         },
         {
           "lat": -16.2,
           "lon": -61.5
         },
         {
-          "lat": -19.5,
-          "lon": -57.4
+          "lat": -14.5,
+          "lon": -40.8
         },
         {
-          "lat": -15.6,
-          "lon": -56.1
+          "lat": -19.0,
+          "lon": -57.6
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4005.8,
-        "radiation_ratio": 4.66,
-        "impedance_mrayl": 3.44
-      }
+      ]
     },
     {
       "id": "gaboon_ebony",
@@ -2497,7 +2696,17 @@
       "damping_tan_delta": 0.0074,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7; Wegst (2006) Am. J. Bot.",
+      "compatible_roles": [
+        "fingerboard_bridge",
+        "purfling_rosette"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4110.1,
+        "radiation_ratio": 3.99,
+        "impedance_mrayl": 4.23
+      },
       "occurrences": [
         {
           "lat": 0.41,
@@ -2515,13 +2724,7 @@
           "lat": 5.96,
           "lon": 10.15
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4110.1,
-        "radiation_ratio": 3.99,
-        "impedance_mrayl": 4.23
-      }
+      ]
     },
     {
       "id": "doussie",
@@ -2553,7 +2756,16 @@
       "damping_tan_delta": 0.0065,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7 Wood Technology Database; CITES CoP19",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4305.4,
+        "radiation_ratio": 5.25,
+        "impedance_mrayl": 3.53
+      },
       "occurrences": [
         {
           "lat": 3.2,
@@ -2571,13 +2783,7 @@
           "lat": -1.5,
           "lon": 12.6
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4305.4,
-        "radiation_ratio": 5.25,
-        "impedance_mrayl": 3.53
-      }
+      ]
     },
     {
       "id": "african_mahogany",
@@ -2609,7 +2815,17 @@
       "damping_tan_delta": 0.0091,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook (Table 5-4b)",
+      "compatible_roles": [
+        "neck",
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4361.1,
+        "radiation_ratio": 8.55,
+        "impedance_mrayl": 2.22
+      },
       "occurrences": [
         {
           "lat": 6.69,
@@ -2627,13 +2843,7 @@
           "lat": 4.85,
           "lon": 7.05
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4361.1,
-        "radiation_ratio": 8.55,
-        "impedance_mrayl": 2.22
-      }
+      ]
     },
     {
       "id": "sapele",
@@ -2665,31 +2875,35 @@
       "damping_tan_delta": 0.008,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook (Table 5-4b)",
-      "gbif_total_records": 4,
-      "occurrences": [
-        {
-          "lat": 6.1,
-          "lon": -1.5
-        },
-        {
-          "lat": 3.5,
-          "lon": 11.8
-        },
-        {
-          "lat": 0.8,
-          "lon": 18.2
-        },
-        {
-          "lat": 5.8,
-          "lon": -5.2
-        }
+      "compatible_roles": [
+        "back_sides",
+        "neck"
       ],
+      "gbif_total_records": 4,
       "occurrence_source": "seed_fallback",
       "acoustics": {
         "sound_speed_ms": 4330.1,
         "radiation_ratio": 6.77,
         "impedance_mrayl": 2.77
-      }
+      },
+      "occurrences": [
+        {
+          "lat": 3.9,
+          "lon": 11.5
+        },
+        {
+          "lat": 1.6,
+          "lon": 14.2
+        },
+        {
+          "lat": 6.7,
+          "lon": -1.6
+        },
+        {
+          "lat": -1.5,
+          "lon": 12.8
+        }
+      ]
     },
     {
       "id": "east_indian_rosewood",
@@ -2721,7 +2935,17 @@
       "damping_tan_delta": 0.0067,
       "landmark": true,
       "source_citation": "Indian Forest Research Institute; Wegst (2006) Am. J. Bot.",
+      "compatible_roles": [
+        "back_sides",
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3919.9,
+        "radiation_ratio": 4.78,
+        "impedance_mrayl": 3.21
+      },
       "occurrences": [
         {
           "lat": 11.41,
@@ -2739,13 +2963,7 @@
           "lat": 15.3,
           "lon": 74.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 3919.9,
-        "radiation_ratio": 4.78,
-        "impedance_mrayl": 3.21
-      }
+      ]
     },
     {
       "id": "madagascar_rosewood",
@@ -2777,7 +2995,16 @@
       "damping_tan_delta": 0.0064,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7; CITES Rosewood Trade Report (2024)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4106.1,
+        "radiation_ratio": 4.77,
+        "impedance_mrayl": 3.53
+      },
       "occurrences": [
         {
           "lat": -15.7,
@@ -2795,13 +3022,7 @@
           "lat": -14.88,
           "lon": 50.28
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4106.1,
-        "radiation_ratio": 4.77,
-        "impedance_mrayl": 3.53
-      }
+      ]
     },
     {
       "id": "red_alder",
@@ -2833,7 +3054,16 @@
       "damping_tan_delta": 0.0096,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 58); USDA FPL",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4599.5,
+        "radiation_ratio": 10.22,
+        "impedance_mrayl": 2.07
+      },
       "occurrences": [
         {
           "lat": 45.6,
@@ -2851,13 +3081,7 @@
           "lat": 44.45,
           "lon": -123.75
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4599.5,
-        "radiation_ratio": 10.22,
-        "impedance_mrayl": 2.07
-      }
+      ]
     },
     {
       "id": "butternut",
@@ -2889,7 +3113,16 @@
       "damping_tan_delta": 0.0093,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 51); USDA FPL",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4325.8,
+        "radiation_ratio": 9.94,
+        "impedance_mrayl": 1.88
+      },
       "occurrences": [
         {
           "lat": 44.26,
@@ -2907,13 +3140,7 @@
           "lat": 39.85,
           "lon": -82.35
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4325.8,
-        "radiation_ratio": 9.94,
-        "impedance_mrayl": 1.88
-      }
+      ]
     },
     {
       "id": "spanish_cedar",
@@ -2945,7 +3172,17 @@
       "damping_tan_delta": 0.0089,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Row 70); CITES Species+",
+      "compatible_roles": [
+        "neck",
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4405.0,
+        "radiation_ratio": 9.37,
+        "impedance_mrayl": 2.07
+      },
       "occurrences": [
         {
           "lat": -12.5,
@@ -2963,13 +3200,7 @@
           "lat": 10.65,
           "lon": -84.55
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4405.0,
-        "radiation_ratio": 9.37,
-        "impedance_mrayl": 2.07
-      }
+      ]
     },
     {
       "id": "mediterranean_cypress",
@@ -3001,7 +3232,16 @@
       "damping_tan_delta": 0.0098,
       "landmark": true,
       "source_citation": "Wood Properties V1 Sheet (Row 100); Wegst (2006)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3141.5,
+        "radiation_ratio": 5.87,
+        "impedance_mrayl": 1.68
+      },
       "occurrences": [
         {
           "lat": 37.18,
@@ -3019,13 +3259,7 @@
           "lat": 44.12,
           "lon": 10.9
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 3141.5,
-        "radiation_ratio": 5.87,
-        "impedance_mrayl": 1.68
-      }
+      ]
     },
     {
       "id": "tasmanian_blackwood",
@@ -3057,7 +3291,16 @@
       "damping_tan_delta": 0.0084,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7; Australian Forestry Wood Data",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4305.4,
+        "radiation_ratio": 7.0,
+        "impedance_mrayl": 2.65
+      },
       "occurrences": [
         {
           "lat": -41.45,
@@ -3075,13 +3318,7 @@
           "lat": -37.46,
           "lon": 144.61
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4305.4,
-        "radiation_ratio": 7.0,
-        "impedance_mrayl": 2.65
-      }
+      ]
     },
     {
       "id": "hard_maple",
@@ -3113,7 +3350,16 @@
       "damping_tan_delta": 0.0086,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4472.1,
+        "radiation_ratio": 7.1,
+        "impedance_mrayl": 2.82
+      },
       "occurrences": [
         {
           "lat": 44.5,
@@ -3131,13 +3377,7 @@
           "lat": 42.65,
           "lon": -75.75
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4472.1,
-        "radiation_ratio": 7.1,
-        "impedance_mrayl": 2.82
-      }
+      ]
     },
     {
       "id": "african_padauk",
@@ -3169,7 +3409,16 @@
       "damping_tan_delta": 0.0072,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7; CITES CoP19",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3962.9,
+        "radiation_ratio": 5.32,
+        "impedance_mrayl": 2.95
+      },
       "occurrences": [
         {
           "lat": 0.5,
@@ -3187,13 +3436,7 @@
           "lat": -0.85,
           "lon": 14.15
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 3962.9,
-        "radiation_ratio": 5.32,
-        "impedance_mrayl": 2.95
-      }
+      ]
     },
     {
       "id": "bubinga",
@@ -3225,7 +3468,17 @@
       "damping_tan_delta": 0.0066,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7; CITES Species+",
+      "compatible_roles": [
+        "back_sides",
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4383.3,
+        "radiation_ratio": 4.93,
+        "impedance_mrayl": 3.9
+      },
       "occurrences": [
         {
           "lat": 0.2,
@@ -3243,13 +3496,7 @@
           "lat": 2.75,
           "lon": 11.55
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4383.3,
-        "radiation_ratio": 4.93,
-        "impedance_mrayl": 3.9
-      }
+      ]
     },
     {
       "id": "ziricote",
@@ -3281,7 +3528,16 @@
       "damping_tan_delta": 0.0066,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4021.5,
+        "radiation_ratio": 4.96,
+        "impedance_mrayl": 3.26
+      },
       "occurrences": [
         {
           "lat": 19.58,
@@ -3299,13 +3555,7 @@
           "lat": 18.85,
           "lon": -89.75
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4021.5,
-        "radiation_ratio": 4.96,
-        "impedance_mrayl": 3.26
-      }
+      ]
     },
     {
       "id": "katalox",
@@ -3337,7 +3587,16 @@
       "damping_tan_delta": 0.007,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook; FSC Mexico Community Forestry",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4242.6,
+        "radiation_ratio": 4.04,
+        "impedance_mrayl": 4.45
+      },
       "occurrences": [
         {
           "lat": 19.3,
@@ -3355,13 +3614,7 @@
           "lat": 18.45,
           "lon": -88.85
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4242.6,
-        "radiation_ratio": 4.04,
-        "impedance_mrayl": 4.45
-      }
+      ]
     },
     {
       "id": "idigbo",
@@ -3393,7 +3646,16 @@
       "damping_tan_delta": 0.0084,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 87); CIRAD Tropix 7",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4391.9,
+        "radiation_ratio": 8.45,
+        "impedance_mrayl": 2.28
+      },
       "occurrences": [
         {
           "lat": 6.5,
@@ -3411,13 +3673,7 @@
           "lat": 6.4,
           "lon": 3.4
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4391.9,
-        "radiation_ratio": 8.45,
-        "impedance_mrayl": 2.28
-      }
+      ]
     },
     {
       "id": "european_alder",
@@ -3449,7 +3705,16 @@
       "damping_tan_delta": 0.0091,
       "landmark": false,
       "source_citation": "Wood Properties V1 Sheet (Row 99); CIRAD Tropix 7",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4536.5,
+        "radiation_ratio": 8.48,
+        "impedance_mrayl": 2.43
+      },
       "occurrences": [
         {
           "lat": 52.2,
@@ -3467,13 +3732,7 @@
           "lat": 59.3,
           "lon": 18.1
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4536.5,
-        "radiation_ratio": 8.48,
-        "impedance_mrayl": 2.43
-      }
+      ]
     },
     {
       "id": "american_cherry",
@@ -3505,7 +3764,16 @@
       "damping_tan_delta": 0.0085,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4288.7,
+        "radiation_ratio": 7.66,
+        "impedance_mrayl": 2.4
+      },
       "occurrences": [
         {
           "lat": 41.8,
@@ -3523,13 +3791,7 @@
           "lat": 43.2,
           "lon": -73.6
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4288.7,
-        "radiation_ratio": 7.66,
-        "impedance_mrayl": 2.4
-      }
+      ]
     },
     {
       "id": "limba_korina",
@@ -3561,7 +3823,16 @@
       "damping_tan_delta": 0.0083,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4410.2,
+        "radiation_ratio": 8.09,
+        "impedance_mrayl": 2.4
+      },
       "occurrences": [
         {
           "lat": 4.2,
@@ -3579,69 +3850,7 @@
           "lat": 0.4,
           "lon": 9.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4410.2,
-        "radiation_ratio": 8.09,
-        "impedance_mrayl": 2.4
-      }
-    },
-    {
-      "id": "sapele",
-      "common_name": "Sapele",
-      "scientific_name": "Entandrophragma cylindricum",
-      "gbif_taxon_key": 3190497,
-      "region": "West & Central Africa",
-      "biome": "Congolian Tropical Rainforest",
-      "role": "back_sides",
-      "cites": "None",
-      "cites_note": "Unlisted on CITES; IUCN Vulnerable.",
-      "governance_risk": "Moderate",
-      "governance_note": "Primary sustainable FSC-certified substitute for Honduran Mahogany.",
-      "rotation_years": 65,
-      "is_abstraction": false,
-      "density_kg_m3": 640.0,
-      "density_range": [
-        590.0,
-        690.0
-      ],
-      "youngs_modulus_gpa": 12.04,
-      "modulus_range": [
-        10.8,
-        13.3
-      ],
-      "janka_n": 6280,
-      "radial_shrink_pct": 4.6,
-      "tangential_shrink_pct": 7.4,
-      "damping_tan_delta": 0.0079,
-      "landmark": true,
-      "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook",
-      "gbif_total_records": 4,
-      "occurrences": [
-        {
-          "lat": 3.9,
-          "lon": 11.5
-        },
-        {
-          "lat": 1.6,
-          "lon": 14.2
-        },
-        {
-          "lat": 6.7,
-          "lon": -1.6
-        },
-        {
-          "lat": -1.5,
-          "lon": 12.8
-        }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4337.3,
-        "radiation_ratio": 6.78,
-        "impedance_mrayl": 2.78
-      }
+      ]
     },
     {
       "id": "european_walnut",
@@ -3673,7 +3882,16 @@
       "damping_tan_delta": 0.0081,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7; California Orchard Salvage",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4265.8,
+        "radiation_ratio": 6.99,
+        "impedance_mrayl": 2.6
+      },
       "occurrences": [
         {
           "lat": 38.5,
@@ -3691,13 +3909,7 @@
           "lat": 39.7,
           "lon": -121.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4265.8,
-        "radiation_ratio": 6.99,
-        "impedance_mrayl": 2.6
-      }
+      ]
     },
     {
       "id": "yellow_birch",
@@ -3729,7 +3941,16 @@
       "damping_tan_delta": 0.0082,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4582.6,
+        "radiation_ratio": 6.94,
+        "impedance_mrayl": 3.02
+      },
       "occurrences": [
         {
           "lat": 45.5,
@@ -3747,13 +3968,7 @@
           "lat": 47.5,
           "lon": -84.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4582.6,
-        "radiation_ratio": 6.94,
-        "impedance_mrayl": 3.02
-      }
+      ]
     },
     {
       "id": "white_ash",
@@ -3785,7 +4000,16 @@
       "damping_tan_delta": 0.0084,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4296.7,
+        "radiation_ratio": 6.61,
+        "impedance_mrayl": 2.79
+      },
       "occurrences": [
         {
           "lat": 42.3,
@@ -3803,13 +4027,7 @@
           "lat": 43.0,
           "lon": -78.9
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4296.7,
-        "radiation_ratio": 6.61,
-        "impedance_mrayl": 2.79
-      }
+      ]
     },
     {
       "id": "teak",
@@ -3841,7 +4059,16 @@
       "damping_tan_delta": 0.0078,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7; UNODC / US Sanctions Advisory",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4329.9,
+        "radiation_ratio": 6.61,
+        "impedance_mrayl": 2.84
+      },
       "occurrences": [
         {
           "lat": 10.0,
@@ -3859,13 +4086,7 @@
           "lat": 15.4,
           "lon": 75.1
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4329.9,
-        "radiation_ratio": 6.61,
-        "impedance_mrayl": 2.84
-      }
+      ]
     },
     {
       "id": "ovangkol",
@@ -3897,7 +4118,16 @@
       "damping_tan_delta": 0.007,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7; CITES Species+",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4312.6,
+        "radiation_ratio": 5.49,
+        "impedance_mrayl": 3.39
+      },
       "occurrences": [
         {
           "lat": 5.8,
@@ -3915,13 +4145,7 @@
           "lat": 3.9,
           "lon": 11.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4312.6,
-        "radiation_ratio": 5.49,
-        "impedance_mrayl": 3.39
-      }
+      ]
     },
     {
       "id": "bocote",
@@ -3953,7 +4177,17 @@
       "damping_tan_delta": 0.0068,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook",
+      "compatible_roles": [
+        "back_sides",
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4033.0,
+        "radiation_ratio": 4.86,
+        "impedance_mrayl": 3.35
+      },
       "occurrences": [
         {
           "lat": 19.2,
@@ -3971,13 +4205,7 @@
           "lat": 14.6,
           "lon": -90.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4033.0,
-        "radiation_ratio": 4.86,
-        "impedance_mrayl": 3.35
-      }
+      ]
     },
     {
       "id": "wenge",
@@ -4009,7 +4237,18 @@
       "damping_tan_delta": 0.0069,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7; IUCN Red List",
+      "compatible_roles": [
+        "fingerboard_bridge",
+        "neck",
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4496.5,
+        "radiation_ratio": 5.17,
+        "impedance_mrayl": 3.91
+      },
       "occurrences": [
         {
           "lat": -1.5,
@@ -4027,13 +4266,7 @@
           "lat": 2.2,
           "lon": 11.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4496.5,
-        "radiation_ratio": 5.17,
-        "impedance_mrayl": 3.91
-      }
+      ]
     },
     {
       "id": "osage_orange",
@@ -4065,7 +4298,16 @@
       "damping_tan_delta": 0.0067,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4089.6,
+        "radiation_ratio": 4.78,
+        "impedance_mrayl": 3.5
+      },
       "occurrences": [
         {
           "lat": 35.2,
@@ -4083,13 +4325,7 @@
           "lat": 38.6,
           "lon": -90.2
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4089.6,
-        "radiation_ratio": 4.78,
-        "impedance_mrayl": 3.5
-      }
+      ]
     },
     {
       "id": "purpleheart",
@@ -4121,7 +4357,18 @@
       "damping_tan_delta": 0.0068,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7; USDA FPL Wood Handbook",
+      "compatible_roles": [
+        "back_sides",
+        "fingerboard_bridge",
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4395.2,
+        "radiation_ratio": 4.99,
+        "impedance_mrayl": 3.87
+      },
       "occurrences": [
         {
           "lat": 5.8,
@@ -4139,13 +4386,7 @@
           "lat": 4.9,
           "lon": -52.3
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4395.2,
-        "radiation_ratio": 4.99,
-        "impedance_mrayl": 3.87
-      }
+      ]
     },
     {
       "id": "goncalo_alves",
@@ -4177,7 +4418,16 @@
       "damping_tan_delta": 0.0067,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook (Table 5-4b)",
+      "compatible_roles": [
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4091.3,
+        "radiation_ratio": 4.45,
+        "impedance_mrayl": 3.76
+      },
       "occurrences": [
         {
           "lat": 17.2,
@@ -4195,13 +4445,7 @@
           "lat": 10.4,
           "lon": -84.0
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4091.3,
-        "radiation_ratio": 4.45,
-        "impedance_mrayl": 3.76
-      }
+      ]
     },
     {
       "id": "persimmon",
@@ -4233,7 +4477,16 @@
       "damping_tan_delta": 0.0074,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook (Table 5-3b)",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4074.2,
+        "radiation_ratio": 4.88,
+        "impedance_mrayl": 3.4
+      },
       "occurrences": [
         {
           "lat": 35.9,
@@ -4251,17 +4504,11 @@
           "lat": 33.7,
           "lon": -84.4
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4074.2,
-        "radiation_ratio": 4.88,
-        "impedance_mrayl": 3.4
-      }
+      ]
     },
     {
-      "id": "pau_ferro",
-      "common_name": "Pau Ferro (Morado)",
+      "id": "brazilian_ironwood",
+      "common_name": "Brazilian Ironwood (Pau Ferro)",
       "scientific_name": "Libidibia ferrea",
       "gbif_taxon_key": 2958918,
       "region": "Amazon & Neotropics",
@@ -4289,7 +4536,16 @@
       "damping_tan_delta": 0.0068,
       "landmark": true,
       "source_citation": "USDA FPL Wood Handbook; FSC Bolivia",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4136.4,
+        "radiation_ratio": 4.78,
+        "impedance_mrayl": 3.58
+      },
       "occurrences": [
         {
           "lat": -17.8,
@@ -4307,13 +4563,7 @@
           "lat": -19.0,
           "lon": -57.6
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4136.4,
-        "radiation_ratio": 4.78,
-        "impedance_mrayl": 3.58
-      }
+      ]
     },
     {
       "id": "bloodwood",
@@ -4345,7 +4595,16 @@
       "damping_tan_delta": 0.0065,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4527.1,
+        "radiation_ratio": 4.48,
+        "impedance_mrayl": 4.57
+      },
       "occurrences": [
         {
           "lat": 5.8,
@@ -4363,13 +4622,7 @@
           "lat": 4.9,
           "lon": -52.3
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4527.1,
-        "radiation_ratio": 4.48,
-        "impedance_mrayl": 4.57
-      }
+      ]
     },
     {
       "id": "macassar_ebony",
@@ -4401,7 +4654,17 @@
       "damping_tan_delta": 0.0067,
       "landmark": false,
       "source_citation": "CIRAD Tropix 7; IUCN Red List",
+      "compatible_roles": [
+        "fingerboard_bridge",
+        "back_sides"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4004.6,
+        "radiation_ratio": 3.69,
+        "impedance_mrayl": 4.34
+      },
       "occurrences": [
         {
           "lat": -1.4,
@@ -4419,13 +4682,7 @@
           "lat": 0.5,
           "lon": 123.1
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4004.6,
-        "radiation_ratio": 3.69,
-        "impedance_mrayl": 4.34
-      }
+      ]
     },
     {
       "id": "african_blackwood",
@@ -4457,7 +4714,16 @@
       "damping_tan_delta": 0.0063,
       "landmark": true,
       "source_citation": "CIRAD Tropix 7; CITES Species+; MCDI Tanzania",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 3894.8,
+        "radiation_ratio": 3.3,
+        "impedance_mrayl": 4.6
+      },
       "occurrences": [
         {
           "lat": -9.0,
@@ -4475,17 +4741,11 @@
           "lat": -12.5,
           "lon": 36.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 3894.8,
-        "radiation_ratio": 3.3,
-        "impedance_mrayl": 4.6
-      }
+      ]
     },
     {
       "id": "pear_unspecified",
-      "common_name": "Pear (Pyrus spp.)",
+      "common_name": "Pear (Orchard / European)",
       "scientific_name": "Pyrus communis / Pyrus spp.",
       "gbif_taxon_key": 5362573,
       "region": "Multi-Region / Uncertain",
@@ -4513,7 +4773,16 @@
       "damping_tan_delta": 0.0084,
       "landmark": true,
       "source_citation": "EN 350 / CIRAD Tropix; European & PNW Orchard Timber Averages",
+      "compatible_roles": [
+        "purfling_rosette"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4014.4,
+        "radiation_ratio": 5.78,
+        "impedance_mrayl": 2.79
+      },
       "occurrences": [
         {
           "lat": 46.8,
@@ -4531,13 +4800,7 @@
           "lat": 46.6,
           "lon": -120.5
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4014.4,
-        "radiation_ratio": 5.78,
-        "impedance_mrayl": 2.79
-      }
+      ]
     },
     {
       "id": "mahogany_unspecified",
@@ -4569,7 +4832,16 @@
       "damping_tan_delta": 0.0088,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook; CITES Meliaceae Identification Guide",
+      "compatible_roles": [
+        "neck"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4366.4,
+        "radiation_ratio": 8.16,
+        "impedance_mrayl": 2.34
+      },
       "occurrences": [
         {
           "lat": -8.76,
@@ -4587,13 +4859,7 @@
           "lat": 3.5,
           "lon": 11.8
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4366.4,
-        "radiation_ratio": 8.16,
-        "impedance_mrayl": 2.34
-      }
+      ]
     },
     {
       "id": "rosewood_unspecified",
@@ -4625,7 +4891,16 @@
       "damping_tan_delta": 0.0064,
       "landmark": false,
       "source_citation": "CITES Rosewood Trade Report (2024); Wegst (2006)",
+      "compatible_roles": [
+        "fingerboard_bridge"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 4063.5,
+        "radiation_ratio": 4.72,
+        "impedance_mrayl": 3.49
+      },
       "occurrences": [
         {
           "lat": 11.41,
@@ -4643,13 +4918,7 @@
           "lat": -15.7,
           "lon": 49.95
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 4063.5,
-        "radiation_ratio": 4.72,
-        "impedance_mrayl": 3.49
-      }
+      ]
     },
     {
       "id": "spruce_unspecified",
@@ -4681,7 +4950,16 @@
       "damping_tan_delta": 0.0067,
       "landmark": false,
       "source_citation": "USDA FPL Wood Handbook; Wegst (2006)",
+      "compatible_roles": [
+        "soundboard"
+      ],
       "gbif_total_records": 4,
+      "occurrence_source": "seed_fallback",
+      "acoustics": {
+        "sound_speed_ms": 5164.0,
+        "radiation_ratio": 13.24,
+        "impedance_mrayl": 2.01
+      },
       "occurrences": [
         {
           "lat": 45.68,
@@ -4699,13 +4977,7 @@
           "lat": 47.55,
           "lon": 25.35
         }
-      ],
-      "occurrence_source": "seed_fallback",
-      "acoustics": {
-        "sound_speed_ms": 5164.0,
-        "radiation_ratio": 13.24,
-        "impedance_mrayl": 2.01
-      }
+      ]
     }
   ]
 }

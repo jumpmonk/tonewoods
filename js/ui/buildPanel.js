@@ -2,6 +2,17 @@ import { getCitesTooltip } from '../domain/citesInfo.js';
 import { BUILD_SLOTS } from '../domain/buildAnalysis.js';
 import { WORKSHOP_PRESETS } from '../domain/workshops.js';
 
+const SLOT_TARGET_ROLE = {
+  top: 'soundboard',
+  bracing: 'soundboard',
+  backSides: 'back_sides',
+  neck: 'neck',
+  fingerboard: 'fingerboard_bridge',
+  bridge: 'fingerboard_bridge',
+  binding: 'fingerboard_bridge',
+  purfling: 'purfling_rosette'
+};
+
 function fmtRange(minVal, maxVal, digits = 2, suffix = '') {
   if (Math.abs(maxVal - minVal) < 0.05) return `${minVal.toFixed(digits)}${suffix}`;
   return `${minVal.toFixed(digits)}–${maxVal.toFixed(digits)}${suffix}`;
@@ -23,14 +34,15 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
 
   const slotRowsHtml = BUILD_SLOTS.map((slot) => {
     const noneOpt = `<option value="none" ${!selection[slot.key] || selection[slot.key] === 'none' ? 'selected' : ''}>None</option>`;
+    const targetRole = SLOT_TARGET_ROLE[slot.key];
+    const sorted = [...allSpecies].sort((a, b) => a.common_name.localeCompare(b.common_name));
+    const primary = sorted.filter((sp) => (sp.compatible_roles || [sp.role]).includes(targetRole));
+    const secondary = sorted.filter((sp) => !(sp.compatible_roles || [sp.role]).includes(targetRole));
+    const toOpt = (sp) => `<option value="${sp.id}" ${selection[slot.key] === sp.id ? 'selected' : ''}>${sp.common_name}</option>`;
     const opts =
       noneOpt +
-      allSpecies
-        .map(
-          (sp) =>
-            `<option value="${sp.id}" ${selection[slot.key] === sp.id ? 'selected' : ''}>${sp.common_name}</option>`
-        )
-        .join('');
+      `<optgroup label="Primary &amp; Compatible (${slot.label})">${primary.map(toOpt).join('')}</optgroup>` +
+      `<optgroup label="Other Tonewoods (A–Z)">${secondary.map(toOpt).join('')}</optgroup>`;
     const checked = salvaged[slot.key] ? 'checked' : '';
     return `
       <div class="build-slot">

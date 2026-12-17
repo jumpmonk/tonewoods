@@ -7,6 +7,7 @@ export const SAMPLE_BUILDS = [
     name: 'Sample 1: Mottled Redwood / Myrtle',
     woods: {
       top: 'mottled_redwood',
+      bracing: 'sitka_spruce',
       backSides: 'flamed_oregon_myrtle',
       neck: 'honduran_mahogany',
       fingerboard: 'gaboon_ebony',
@@ -16,12 +17,13 @@ export const SAMPLE_BUILDS = [
     },
     salvaged: {
       top: true,
+      bracing: false,
       backSides: false,
       neck: false,
       fingerboard: false,
       bridge: false,
       binding: false,
-      purfling: true
+      purfling: false
     },
     freight: 'sea',
     provenance: 'vetted',
@@ -33,6 +35,7 @@ export const SAMPLE_BUILDS = [
     name: 'Sample 2: Carpathian / EIR / Doussié',
     woods: {
       top: 'carpathian_spruce',
+      bracing: 'sitka_spruce',
       backSides: 'east_indian_rosewood',
       neck: 'honduran_mahogany',
       fingerboard: 'gaboon_ebony',
@@ -42,12 +45,13 @@ export const SAMPLE_BUILDS = [
     },
     salvaged: {
       top: false,
+      bracing: false,
       backSides: false,
       neck: false,
       fingerboard: false,
       bridge: false,
       binding: false,
-      purfling: true
+      purfling: false
     },
     freight: 'sea',
     provenance: 'vetted',
@@ -65,6 +69,10 @@ function migrateBuildRecord(b) {
     s.bridge = Boolean(s.fretboardBridge);
     delete w.fretboardBridge;
     delete s.fretboardBridge;
+  }
+  if (!w.bracing) {
+    w.bracing = 'sitka_spruce';
+    s.bracing = false;
   }
   if (!w.binding) {
     w.binding = 'none';

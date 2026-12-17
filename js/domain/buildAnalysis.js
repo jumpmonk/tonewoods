@@ -5,6 +5,7 @@ export const WORKSHOP_PORTLAND = { name: 'Portland, OR', lat: 45.5152, lon: -122
 
 export const BUILD_SLOTS = [
   { key: 'top', label: 'Soundboard', rawBilletKg: 0.72 },
+  { key: 'bracing', label: 'Bracing', rawBilletKg: 0.22 },
   { key: 'backSides', label: 'Back & Sides', rawBilletKg: 2.45 },
   { key: 'neck', label: 'Neck', rawBilletKg: 1.85 },
   { key: 'fingerboard', label: 'Fingerboard', rawBilletKg: 0.42 },
@@ -90,10 +91,10 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
 
     const effectiveRotation = isSalvaged ? 0 : sp.rotation_years;
 
-    if ((CITES_SEVERITY[sp.cites] || 0) > 0) {
+    if ((CITES_SEVERITY[sp.cites] || 0) > 0 && !isSalvaged && !citesFlags.some((f) => f.species.id === sp.id)) {
       citesFlags.push({ slot: slot.label, species: sp });
     }
-    if (sp.governance_risk === 'High') {
+    if (sp.governance_risk === 'High' && !isSalvaged && !highGovFlags.some((f) => f.species.id === sp.id)) {
       highGovFlags.push({ slot: slot.label, species: sp });
     }
 

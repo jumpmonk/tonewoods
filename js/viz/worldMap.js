@@ -1,3 +1,4 @@
+import { syncCanvasToDisplay } from './canvasDpr.js';
 import { renderSupplyChainArcs } from "./buildArcs.js";
 import { REGIONAL_BIOMES } from '../domain/biomes.js';
 import { lonLatToWorldNorm, worldNormToScreen } from '../domain/spatial.js';
@@ -51,9 +52,10 @@ export function renderWorldMap(canvas, speciesList, options) {
     onTileLoad = null
   } = options || {};
 
+  const { w, h, dpr } = syncCanvasToDisplay(canvas, 440 / 1040, 1280);
   const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
+  ctx.save();
+  ctx.scale(dpr, dpr);
 
   ctx.fillStyle = basemap === 'topo' ? '#d8e2e8' : '#09131d';
   ctx.fillRect(0, 0, w, h);
@@ -176,5 +178,6 @@ export function renderWorldMap(canvas, speciesList, options) {
     const inBuild = spotSp && buildAnalysis.items?.some((it) => it.species.id === spotSp.id);
     arcHits = renderSupplyChainArcs(ctx, buildAnalysis, workshop, viewport, w, h, hoveredArcKey, inBuild ? null : spotSp);
   }
+  ctx.restore();
   return { totalPlotted, hitTargets, arcHits };
 }

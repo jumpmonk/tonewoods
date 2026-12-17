@@ -1191,3 +1191,18 @@ canvas {
   padding-top: 4px;
   padding-bottom: 4px;
 }
+
+.species-group-hdr {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 4px 3px;
+  border-bottom: 1px solid var(--border);
+  pointer-events: none;
+}

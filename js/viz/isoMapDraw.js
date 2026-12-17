@@ -1,3 +1,4 @@
+import { syncCanvasToDisplay } from './canvasDpr.js';
 import { REGIONAL_BIOMES } from '../domain/biomes.js';
 import { CONTINENT_POLYGONS } from '../domain/worldCoastlines.js';
 import { projectIsoPoint } from '../domain/zAxisMath.js';
@@ -25,10 +26,12 @@ function drawPrism(ctx, basePt, topPt, widthPx, topColor, sideColor, highlight) 
 
 export function drawIsoMap(canvas, countries, viewState) {
   if (!canvas) return [];
+  const { w, h, dpr } = syncCanvasToDisplay(canvas, 385 / 1040, 1280);
   const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-  const view = { ...viewState, cx: w * 0.5, cy: h * 0.53 };
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  const widthRatio = w / 1040;
+  const view = { ...viewState, scale: (viewState.scale || 2.25) * widthRatio, cx: w * 0.5, cy: h * 0.53 };
 
   ctx.fillStyle = '#080d13';
   ctx.fillRect(0, 0, w, h);
@@ -152,5 +155,6 @@ export function drawIsoMap(canvas, countries, viewState) {
     hitTargets.push({ country: c, topX: topPt.x, topY: topPt.y, botX: botPt.x, botY: botPt.y });
   }
 
+  ctx.restore();
   return hitTargets;
 }
