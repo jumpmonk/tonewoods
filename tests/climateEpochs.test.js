@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CLIMATE_EPOCHS, getEpochByYear, getRegionSeries } from '../js/domain/climateEpochs.js';
+import { CLIMATE_EPOCHS, getActiveLutheriePivot, getEpochByYear, getRegionSeries } from '../js/domain/climateEpochs.js';
 
 describe('Historical Climate Epochs & Drought Pressure Model', () => {
   it('interpolates linearly across every year from 1685 to 2026', () => {
@@ -15,5 +15,11 @@ describe('Historical Climate Epochs & Drought Pressure Model', () => {
     const eu = getRegionSeries('Europe & Alps');
     expect(eu[0].tempDelta).toBeLessThan(0);
     expect(eu[eu.length - 1].tempDelta).toBeGreaterThan(1.5);
+  });
+
+  it('matches historical lutherie milestones to the active timeline year', () => {
+    expect(getActiveLutheriePivot(1705).year).toBe(1700);
+    expect(getActiveLutheriePivot(1940).year).toBe(1934);
+    expect(getActiveLutheriePivot(2025).year).toBe(2017);
   });
 });

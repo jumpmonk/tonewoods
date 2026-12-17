@@ -1,6 +1,6 @@
-import { CLIMATE_EPOCHS } from './climateEpochsData.js';
+import { CLIMATE_EPOCHS, LUTHERIE_PIVOTS } from './climateEpochsData.js';
 
-export { CLIMATE_EPOCHS };
+export { CLIMATE_EPOCHS, LUTHERIE_PIVOTS };
 
 export const REGION_COORDS = {
   'Pacific Northwest': { lat: 45.5, lon: -122.6, short: 'PNW' },
@@ -12,6 +12,15 @@ export const REGION_COORDS = {
   'India & South Asia': { lat: 13.5, lon: 76.5, short: 'India & S. Asia' },
   'Pacific & Oceania': { lat: -22.0, lon: 148.0, short: 'Pacific/Oceania' }
 };
+
+export function getActiveLutheriePivot(year) {
+  const y = Number(year) || 2026;
+  let active = LUTHERIE_PIVOTS[0];
+  for (const p of LUTHERIE_PIVOTS) {
+    if (y >= p.year - 12) active = p;
+  }
+  return active;
+}
 
 export function getEpochByYear(year) {
   const y = Math.max(1685, Math.min(2026, Number(year) || 2026));

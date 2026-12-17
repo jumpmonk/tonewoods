@@ -99,3 +99,42 @@ CLIMATE_EPOCHS.push(
     }
   }
 );
+
+export const LUTHERIE_PIVOTS = [
+  {
+    year: 1700,
+    shortLabel: '1700 Cremona',
+    title: '1700 — Cremonese Violin Standardization (Stradivari / Guarneri)',
+    detail: 'Peak Little Ice Age (Maunder Minimum) yields ultra-dense, narrow-ringed Alpine spruce, establishing the acoustic benchmark for carved spruce tops.'
+  },
+  {
+    year: 1859,
+    shortLabel: '1859 Torres',
+    title: '1859 — Torres Fan-Braced Classical Guitar',
+    detail: 'Antonio de Torres thins European spruce soundboards (~2.0–2.5 mm) over Spanish cypress and Brazilian rosewood, proving bracing architecture unlocks projection from light plates.'
+  },
+  {
+    year: 1934,
+    shortLabel: '1934 Dreadnought',
+    title: '1934 — Dreadnought & Scalloped X-Brace Standardization',
+    detail: 'Industrial steel-string production locks in Sitka spruce, Brazilian rosewood, and Honduran mahogany, scaling global demand for old-growth timber.'
+  },
+  {
+    year: 1969,
+    shortLabel: '1969 EIR Pivot',
+    title: '1969–1992 — Brazilian to East Indian Rosewood Transition',
+    detail: 'Depletion of Brazil’s Mata Atlântica drives builders to adopt East Indian rosewood ahead of the 1992 CITES Appendix I commercial ban.'
+  },
+  {
+    year: 1998,
+    shortLabel: '1998 Falcate/Lattice',
+    title: '1995–2015 — Lattice, Double-Top & Falcate/Radial Bracing',
+    detail: 'Builders engineer carbon-reinforced falcate braces, Nomex/balsa cores, and radial bracing to extract consistent stiffness from lighter or variable modern tops.'
+  },
+  {
+    year: 2017,
+    shortLabel: '2017 Salvage Era',
+    title: '2017–2026 — Urban/Fire Salvage, Torrefaction & Domestic Hardwoods',
+    detail: 'Following genus-wide CITES rosewood listings and Western heat domes, luthiers turn to kiln-torrefied spruce, salvaged redwood/myrtle, and certified local woods.'
+  }
+];

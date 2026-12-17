@@ -1,11 +1,15 @@
 import {
   CLIMATE_EPOCHS,
+  LUTHERIE_PIVOTS,
   REGION_COORDS,
+  getActiveLutheriePivot,
   getEpochByYear,
   getRegionSeries
 } from '../domain/climateEpochs.js';
 import { equirectangularProject } from '../domain/spatial.js';
 import { CONTINENT_POLYGONS } from '../domain/worldCoastlines.js';
+
+let showLutherieOverlay = true;
 
 function stressColor(stress) {
   if (stress >= 80) return '#ef4444';
@@ -88,7 +92,18 @@ function drawEpochMap(canvas, epoch, activeRegions) {
     const label = `${inBuild ? '★ ' : ''}${meta.short}: ${info.stress}/100 (${sign}${info.vpdDelta.toFixed(2)} kPa)`;
     ctx.font = inBuild ? 'bold 10px sans-serif' : '9px sans-serif';
     ctx.fillStyle = inBuild ? '#ffffff' : '#cbd5e1';
-    ctx.fillText(label, pt.x + 8, pt.y + 3);
+    const textW = ctx.measureText(label).width;
+    let lx = pt.x + 8;
+    let ly = pt.y + 3;
+    if (regName === 'Pacific Northwest') {
+      lx = pt.x - textW - 8;
+      ly = pt.y - 4;
+    } else if (regName === 'Eastern North America') {
+      ly = pt.y + 11;
+    } else if (lx + textW > w - 8) {
+      lx = pt.x - textW - 8;
+    }
+    ctx.fillText(label, Math.max(6, lx), ly);
   }
 }
 
@@ -131,6 +146,12 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
       (ep) => `<button type="button" class="seg-btn" data-epoch-yr="${ep.year}">${ep.year}</button>`
     ).join('');
 
+    const pivotTicks = LUTHERIE_PIVOTS.map((p, idx) => {
+      const pct = Math.min(97.5, Math.max(2.5, ((p.year - 1685) / (2026 - 1685)) * 100));
+      const row2 = idx === 4 ? ' pivot-tick-low' : '';
+      return `<button type="button" class="pivot-tick${row2}" data-pivot-yr="${p.year}" style="left:${pct.toFixed(1)}%;" title="${p.title}">${p.year}</button>`;
+    }).join('');
+
     container.innerHTML = `
       <div class="panel-head" style="align-items:flex-start;flex-wrap:nowrap;gap:12px;">
         <div style="flex:1;min-width:0;">
@@ -138,14 +159,21 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
           <p id="epochSubtitle" class="muted" style="min-height:2.5em;"></p>
         </div>
         <div class="map-controls" style="flex-shrink:0;">
+          <label class="toggle-chip"><input type="checkbox" id="lutheriePivotsToggle" checked /> Lutherie Pivots</label>
           <div class="seg-group">${epochBtns}</div>
         </div>
       </div>
 
-      <div class="epoch-scrubber">
-        <span class="muted">1685 (Little Ice Age)</span>
-        <input type="range" id="epochRangeSlider" min="1685" max="2026" step="1" value="${selectedYear}" />
-        <span id="epochYearBadge" class="badge" style="min-width:52px;text-align:center;">${selectedYear}</span>
+      <div class="epoch-scrubber-wrap">
+        <div class="epoch-scrubber">
+          <span class="muted">1685</span>
+          <div class="slider-track-box">
+            <input type="range" id="epochRangeSlider" min="1685" max="2026" step="1" value="${selectedYear}" />
+            <div id="pivotTicksTrack" class="pivot-ticks-track">${pivotTicks}</div>
+          </div>
+          <span id="epochYearBadge" class="badge" style="min-width:52px;text-align:center;">${selectedYear}</span>
+        </div>
+        <div id="lutheriePivotCallout" class="pivot-callout"></div>
       </div>
 
       <div class="canvas-wrap">
@@ -163,9 +191,9 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
       <div id="epochCardsGrid" class="sub-grid" style="margin-top:4px;"></div>
     `;
 
-    container.querySelectorAll('[data-epoch-yr]').forEach((btn) => {
+    container.querySelectorAll('[data-epoch-yr], [data-pivot-yr]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const yr = Number(btn.dataset.epochYr);
+        const yr = Number(btn.dataset.epochYr || btn.dataset.pivotYr);
         const slider = container.querySelector('#epochRangeSlider');
         if (slider) slider.value = String(yr);
         onSelectYear(yr);
@@ -174,6 +202,10 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
 
     container.querySelector('#epochRangeSlider')?.addEventListener('input', (e) => {
       onSelectYear(Number(e.target.value));
+    });
+    container.querySelector('#lutheriePivotsToggle')?.addEventListener('change', (e) => {
+      showLutherieOverlay = Boolean(e.target.checked);
+      onSelectYear(Number(container.querySelector('#epochRangeSlider')?.value || selectedYear));
     });
   }
 
@@ -187,8 +219,22 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
   const sliderEl = container.querySelector('#epochRangeSlider');
   if (sliderEl && Number(sliderEl.value) !== epoch.year) sliderEl.value = String(epoch.year);
 
-  container.querySelectorAll('[data-epoch-yr]').forEach((btn) => {
-    btn.classList.toggle('active', Number(btn.dataset.epochYr) === epoch.nearestEpochYear);
+  container.querySelectorAll('[data-epoch-yr], [data-pivot-yr]').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.epochYr || btn.dataset.pivotYr) === epoch.nearestEpochYear);
+  });
+
+  const activePivot = getActiveLutheriePivot(epoch.year);
+  const ticksEl = container.querySelector('#pivotTicksTrack');
+  const calloutEl = container.querySelector('#lutheriePivotCallout');
+  if (ticksEl) ticksEl.classList.toggle('hidden', !showLutherieOverlay);
+  if (calloutEl) {
+    calloutEl.classList.toggle('hidden', !showLutherieOverlay);
+    if (showLutherieOverlay && activePivot) {
+      calloutEl.innerHTML = `<strong>Lutherie Design &amp; Material Pivot • ${activePivot.title}:</strong> <span>${activePivot.detail}</span>`;
+    }
+  }
+  container.querySelectorAll('[data-pivot-yr]').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.pivotYr) === activePivot?.year);
   });
 
   drawEpochMap(container.querySelector('#epochMapCanvas'), epoch, activeRegions);

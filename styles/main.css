@@ -1157,3 +1157,22 @@ canvas {
   accent-color: var(--accent);
   cursor: pointer;
 }
+
+.epoch-scrubber-wrap { display: flex; flex-direction: column; gap: 6px; }
+.slider-track-box { position: relative; display: flex; flex-direction: column; gap: 3px; }
+.pivot-ticks-track { position: relative; height: 18px; }
+.pivot-tick {
+  position: absolute; transform: translateX(-50%); background: transparent; border: none;
+  border-top: 2px solid var(--amber); color: var(--muted); font-size: 0.63rem;
+  font-weight: 600; padding: 2px 3px 0; cursor: pointer; white-space: nowrap;
+}
+.pivot-tick:hover, .pivot-tick.active { color: var(--amber); border-top-color: #ffffff; }
+.pivot-callout {
+  background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.42);
+  border-left: 3px solid var(--amber); border-radius: 5px; padding: 6px 10px;
+  font-size: 0.74rem; line-height: 1.38; color: var(--text);
+}
+.pivot-callout strong { color: var(--amber); }
+
+.pivot-ticks-track { height: 26px; }
+.pivot-tick-low { top: 13px; border-top-style: dashed; }
