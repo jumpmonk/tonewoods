@@ -1,4 +1,4 @@
-# Global Tonewood & Acoustic Ecology Atlas
+# The Cost of Sound: Global Tonewood Atlas
 
 [![CI & Deploy](https://github.com)](https://github.com)
 

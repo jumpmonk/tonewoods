@@ -22,7 +22,7 @@ export function renderWelcomeBanner(container, onNavigate, onDismiss) {
     <div class="welcome-backdrop" id="welcomeBackdrop">
       <div class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
         <div class="welcome-modal-head">
-          <span class="lens-tag" style="padding:0">Interactive Systems Atlas</span>
+          <span class="lens-tag" style="padding:0">The Cost of Sound &bull; Global Tonewood Atlas</span>
           <button type="button" class="mini-btn" id="dismissWelcomeBtn" title="Close overview">Enter Atlas &times;</button>
         </div>
         <h2 id="welcomeTitle">Every wooden instrument connects global forest politics with the physics of sound.</h2>
