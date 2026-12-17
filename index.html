@@ -8,72 +8,17 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-area">
+    <div class="brand-area" style="width:100%;justify-content:space-between;align-items:center;">
       <div>
         <h1>The Cost of Sound: Global Tonewood Atlas</h1>
         <p class="subtitle">Connecting Global Forest Politics with Acoustic Wood Physics</p>
       </div>
-      <nav class="lens-nav" aria-label="Primary Lenses">
-        <div class="lens-group">
-          <span class="lens-tag">Macro</span>
-          <button type="button" id="navEcologyBtn" class="nav-pill active">Supply Chain &amp; Biomes</button>
-          <button type="button" id="navClimateBtn" class="nav-pill">Climate Epochs</button>
-          <button type="button" id="navEconBtn" class="nav-pill">Global Asymmetry &amp; History</button>
-        </div>
-        <div class="lens-group">
-          <span class="lens-tag">Micro</span>
-          <button type="button" id="navAcousticBtn" class="nav-pill">Wood Physics &amp; Graduation</button>
-        </div>
-        <div class="lens-group">
-          <span class="lens-tag">Synthesis</span>
-          <button type="button" id="navBenchBtn" class="nav-pill">Bench Case Studies</button>
-        </div>
-        <div class="lens-group">
-          <span class="lens-tag">Reference</span>
-          <button type="button" id="navInfoBtn" class="nav-pill">CITES &amp; Data Sources</button>
-          <button type="button" id="openIntroBtn" class="nav-pill" title="Show project overview">Overview</button>
-        </div>
-      </nav>
-    </div>
-    <div id="topFiltersBar" class="filters">
-      <label>Region
-        <select id="regionFilter">
-          <option value="all">All Regions</option>
-          <option value="Pacific Northwest">Pacific Northwest</option>
-          <option value="Amazon &amp; Neotropics">Amazon &amp; Neotropics</option>
-          <option value="West &amp; Central Africa">West &amp; Central Africa</option>
-          <option value="India &amp; South Asia">India &amp; South Asia</option>
-          <option value="Madagascar">Madagascar</option>
-          <option value="Eastern North America">Eastern North America</option>
-          <option value="Europe &amp; Alps">Europe &amp; Alps</option>
-          <option value="Pacific &amp; Oceania">Pacific &amp; Oceania</option>
-          <option value="Multi-Region / Uncertain">Uncertain / Multi-Region</option>
-        </select>
-      </label>
-      <label>Instrument Role
-        <select id="roleFilter">
-          <option value="all">All Roles</option>
-          <option value="soundboard">Soundboard</option>
-          <option value="back_sides">Back &amp; Sides</option>
-          <option value="neck">Neck</option>
-          <option value="fingerboard_bridge">Fingerboard &amp; Bridge</option>
-          <option value="purfling_rosette">Purfling &amp; Rosette</option>
-        </select>
-      </label>
-      <label data-tip="Convention on International Trade in Endangered Species: Appendix I = commercial ban; Appendix II = export permits required for raw lumber (finished instruments <=10kg exempt)">CITES Status
-        <select id="citesFilter">
-          <option value="all">All Listings</option>
-          <option value="None">Unlisted</option>
-          <option value="Appendix II">Appendix II</option>
-          <option value="Appendix I">Appendix I</option>
-          <option value="Precautionary (App. I/II)">Precautionary</option>
-        </select>
-      </label>
-    </div>
+      <button type="button" id="openIntroBtn" class="nav-pill">Overview</button>    </div>
   </header>
 
   <div id="welcomeBannerSlot" class="welcome-slot hidden"></div>
 
+  <div id="activeBuildRibbon" class="build-ribbon"></div>
   <main class="workspace">
     <!-- PAGE 1: ECOLOGY, SUPPLY CHAIN & CITES -->
     <section id="pageEcology" class="panel primary-panel">
@@ -97,6 +42,35 @@
         </div>
       </div>
       <div class="canvas-wrap">
+        <div id="topFiltersBar" class="map-floating-filters" aria-label="Species Map Filters">
+          <select id="regionFilter" aria-label="Region">
+            <option value="all">All Regions</option>
+            <option value="Pacific Northwest">Pacific Northwest</option>
+            <option value="Amazon &amp; Neotropics">Amazon &amp; Neotropics</option>
+            <option value="West &amp; Central Africa">West &amp; Central Africa</option>
+            <option value="India &amp; South Asia">India &amp; South Asia</option>
+            <option value="Madagascar">Madagascar</option>
+            <option value="Eastern North America">Eastern North America</option>
+            <option value="Europe &amp; Alps">Europe &amp; Alps</option>
+            <option value="Pacific &amp; Oceania">Pacific &amp; Oceania</option>
+            <option value="Multi-Region / Uncertain">Uncertain / Multi-Region</option>
+          </select>
+          <select id="roleFilter" aria-label="Instrument Role">
+            <option value="all">All Roles</option>
+            <option value="soundboard">Soundboard</option>
+            <option value="back_sides">Back &amp; Sides</option>
+            <option value="neck">Neck</option>
+            <option value="fingerboard_bridge">Fingerboard &amp; Bridge</option>
+            <option value="purfling_rosette">Purfling &amp; Rosette</option>
+          </select>
+          <select id="citesFilter" aria-label="CITES Status">
+            <option value="all">All Listings</option>
+            <option value="None">Unlisted</option>
+            <option value="Appendix II">Appendix II</option>
+            <option value="Appendix I">Appendix I</option>
+            <option value="Precautionary (App. I/II)">Precautionary</option>
+          </select>
+        </div>
         <canvas id="worldMapCanvas" width="1040" height="520"></canvas>
         <div id="mapTooltip" class="chart-tooltip hidden"></div>
       </div>
@@ -155,7 +129,7 @@
     <section id="pageInfo" class="panel primary-panel hidden"></section>
 
     <!-- SHARED SIDEBAR: SAVED BUILDS & SPECIES INSPECTOR -->
-    <aside class="panel detail-panel">
+    <aside id="detailSidebar" class="panel detail-panel">
       <div class="side-tabs">
         <button type="button" id="tabBuildBtn" class="side-tab active">Guitar Build</button>
         <button type="button" id="tabSpeciesBtn" class="side-tab">Species Inspector</button>
@@ -181,6 +155,8 @@
     </aside>
   </main>
 
+  <div id="nextChapterSlot" class="next-chapter-wrap"></div>
+  <div id="mobileBuildBar" class="mobile-build-bar"></div>
   <footer class="citations">
     Sources: GBIF Occurrence API • Esri World Imagery &amp; Topo • USDA FPL <em>Wood Handbook</em> • Wegst (2006) Am. J. Bot. • CIRAD Tropix 7 • DEFRA Freight Factors • CITES &amp; UNODC Rosewood Reports.
   </footer>

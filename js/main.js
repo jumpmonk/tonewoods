@@ -280,11 +280,87 @@ function renderChartsOnly() {
   if (acBadge) acBadge.textContent = String(state.climateYear);
 }
 
+let pulseTimer = null;
+function pulseMainPanels(note = '') {
+  state.build.pulseNote = note;
+  document.querySelectorAll('.primary-panel').forEach((el) => {
+    el.classList.remove('impact-pulse');
+    void el.offsetWidth;
+    el.classList.add('impact-pulse');
+  });
+  clearTimeout(pulseTimer);
+  pulseTimer = setTimeout(() => {
+    state.build.pulseNote = '';
+    renderBuildContextBars(getAnalysis());
+  }, 1800);
+}
+
+function renderBuildContextBars(analysis) {
+  const ribbon = document.getElementById('activeBuildRibbon');
+  const mobBar = document.getElementById('mobileBuildBar');
+  const topSp = state.speciesById.get(state.build.selection.top);
+  const backSp = state.speciesById.get(state.build.selection.backSides);
+  const topLabel = topSp ? `${topSp.common_name}${state.build.salvaged.top ? ' (Salvaged)' : ''}` : 'Custom Top';
+  const backLabel = backSp ? `${backSp.common_name}${state.build.salvaged.backSides ? ' (Salvaged)' : ''}` : 'Custom Back';
+  const co2Str = `${analysis.minShipCo2.toFixed(2)}–${analysis.maxShipCo2.toFixed(2)} kg CO₂e`;
+  const pulseHtml = state.build.pulseNote
+    ? `<span class="pulse-pill">${state.build.pulseNote}</span>`
+    : '<button type="button" id="ribbonFocusBuildBtn" class="mini-btn ribbon-hint">Live-linked to Guitar Build panel &rarr;</button>';
+
+  if (ribbon) {
+    ribbon.innerHTML = `
+      <div class="ribbon-left">
+        <span class="ribbon-tag">Active Build</span>
+        <strong>${topLabel} / ${backLabel}</strong>
+        <span class="ribbon-metrics">&bull; ${co2Str} &bull; ${analysis.maxRotation} yr regrowth &bull; ${analysis.targetTopMm.toFixed(2)} mm top</span>
+      </div>
+      <div class="ribbon-right">
+        ${pulseHtml}
+        <button type="button" id="ribbonEditBuildBtn" class="mini-btn mobile-only-btn">Edit Build &darr;</button>
+      </div>
+    `;
+    const focusBuildPanel = () => {
+      document.getElementById('tabBuildBtn')?.click();
+      const sidebar = document.getElementById('detailSidebar');
+      if (sidebar) {
+        sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        sidebar.classList.remove('sidebar-highlight');
+        void sidebar.offsetWidth;
+        sidebar.classList.add('sidebar-highlight');
+      }
+    };
+    ribbon.querySelector('#ribbonEditBuildBtn')?.addEventListener('click', focusBuildPanel);
+    ribbon.querySelector('#ribbonFocusBuildBtn')?.addEventListener('click', focusBuildPanel);
+  }
+
+  if (mobBar) {
+    mobBar.innerHTML = `
+      <div class="mob-bar-info">
+        <strong>${topSp?.common_name || 'Custom'} / ${backSp?.common_name || 'Build'}</strong>
+        <span>${co2Str} &bull; ${analysis.maxRotation} yr debt</span>
+      </div>
+      <div class="mob-bar-actions">
+        <button type="button" id="mobJumpMapBtn" class="mini-btn">Map &uarr;</button>
+        <button type="button" id="mobJumpBuildBtn" class="mini-btn active-pick">Edit Build &darr;</button>
+      </div>
+    `;
+    mobBar.querySelector('#mobJumpMapBtn')?.addEventListener('click', () => {
+      document.querySelector('.workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    mobBar.querySelector('#mobJumpBuildBtn')?.addEventListener('click', () => {
+      document.getElementById('tabBuildBtn')?.click();
+      document.getElementById('detailSidebar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+}
+
 function render() {
-  renderBuildPanel(els.buildView, state.allSpecies, state.build, getAnalysis(), {
+  const currentAnalysis = getAnalysis();
+  renderBuildContextBars(currentAnalysis);
+  renderBuildPanel(els.buildView, state.allSpecies, state.build, currentAnalysis, {
     onSelectBuild: (id) => {
       const found = state.build.allBuilds.find((b) => b.id === id);
-      if (found) { applyBuildToState(found); render(); }
+      if (found) { applyBuildToState(found); pulseMainPanels(`Loaded ${found.name}`); render(); }
     },
     onNameInput: (val) => { state.build.buildName = val; },
     onSaveBuild: () => {
@@ -308,10 +384,10 @@ function render() {
       applyBuildToState(SAMPLE_BUILDS[0]);
       render();
     },
-    onSlotChange: (slot, id) => { state.build.selection[slot] = id; if (id !== 'none') state.selectedId = id; render(); },
-    onSalvageChange: (slot, val) => { state.build.salvaged[slot] = val; render(); },
-    onFreightChange: (mode) => { state.build.freight = mode; render(); },
-    onProvenanceChange: (prov) => { state.build.provenance = prov; render(); },
+    onSlotChange: (slot, id) => { state.build.selection[slot] = id; if (id !== 'none') state.selectedId = id; pulseMainPanels('Updated wood selection'); render(); },
+    onSalvageChange: (slot, val) => { state.build.salvaged[slot] = val; pulseMainPanels(val ? 'Marked salvaged (0 yr debt)' : 'Marked newly harvested'); render(); },
+    onFreightChange: (mode) => { state.build.freight = mode; pulseMainPanels(`Switched to ${mode.toUpperCase()} freight`); render(); },
+    onProvenanceChange: (prov) => { state.build.provenance = prov; pulseMainPanels(`Provenance: ${prov}`); render(); },
     onWorkshopPreset: (presetId) => {
       const found = WORKSHOP_PRESETS.find((w) => w.id === presetId) || WORKSHOP_PRESETS[0];
       state.build.workshop = { presetId: found.id, name: found.name, lat: found.lat, lon: found.lon };
@@ -385,12 +461,14 @@ document.getElementById('projMapBtn')?.addEventListener('click', () => {
   state.supplyProjection = 'map';
   document.getElementById('projMapBtn')?.classList.add('active');
   document.getElementById('projBenchBtn')?.classList.remove('active');
+  document.getElementById('topFiltersBar')?.classList.remove('hidden');
   renderChartsOnly();
 });
 document.getElementById('projBenchBtn')?.addEventListener('click', () => {
   state.supplyProjection = 'bench';
   document.getElementById('projBenchBtn')?.classList.add('active');
   document.getElementById('projMapBtn')?.classList.remove('active');
+  document.getElementById('topFiltersBar')?.classList.add('hidden');
   renderChartsOnly();
 });
 document.getElementById('zoomInMapBtn')?.addEventListener('click', () => { state.viewport.zoom = Math.min(5.5, state.viewport.zoom + 0.45); renderChartsOnly(); });
@@ -454,6 +532,102 @@ const pageAco = document.getElementById('pageAcoustic');
 const pageBen = document.getElementById('pageBench');
 const pageInf = document.getElementById('pageInfo');
 
+const CHAPTER_ORDER = [
+  {
+    id: 'ecology',
+    num: 1,
+    lens: 'Macro',
+    title: 'Supply Chain & Biomes',
+    teaser: 'Global port routing, Builder’s Bench perspective, and ecological toll ledger.'
+  },
+  {
+    id: 'climate',
+    num: 2,
+    lens: 'Macro',
+    title: 'Climate Epochs (1685–2026)',
+    teaser: '340 years of Little Ice Age cooling, industrial logging, and drought stress.'
+  },
+  {
+    id: 'economics',
+    num: 3,
+    lens: 'Macro',
+    title: 'Global Asymmetry & History',
+    teaser: 'Certified forest ownership vs. CITES extraction and 300-year lutherie pricing.'
+  },
+  {
+    id: 'acoustic',
+    num: 4,
+    lens: 'Micro',
+    title: 'Wood Physics & Graduation',
+    teaser: 'Weight vs. wave-speed acoustic map, climate drift vectors, and plate thickness.'
+  },
+  {
+    id: 'bench',
+    num: 5,
+    lens: 'Synthesis',
+    title: 'Bench Case Studies & Substitutions',
+    teaser: 'Real Portland guitar builds and lower-impact acoustic-twin substitutions.'
+  },
+  {
+    id: 'info',
+    num: 6,
+    lens: 'Reference',
+    title: 'CITES Treaties & Data Sources',
+    teaser: 'Appendix I/II legal thresholds, GBIF methodology, and wood physics citations.'
+  }
+];
+
+function renderNextChapterBar(page) {
+  const slot = document.getElementById('nextChapterSlot');
+  if (!slot) return;
+  const idx = Math.max(0, CHAPTER_ORDER.findIndex((c) => c.id === page));
+  const cur = CHAPTER_ORDER[idx];
+  const prev = CHAPTER_ORDER[(idx - 1 + CHAPTER_ORDER.length) % CHAPTER_ORDER.length];
+  const next = CHAPTER_ORDER[(idx + 1) % CHAPTER_ORDER.length];
+
+  const optionsHtml = CHAPTER_ORDER.map(
+    (c) => `<option value="${c.id}" ${c.id === cur.id ? 'selected' : ''}>${c.num}/6 • ${c.lens}: ${c.title}</option>`
+  ).join('');
+
+  slot.innerHTML = `
+    <div class="next-chapter-card compact-story-bar">
+      <button type="button" class="nav-pill story-nav-btn" data-jump-page="${prev.id}" title="Previous: ${prev.title}">
+        &larr; ${prev.title}
+      </button>
+      <div class="story-center">
+        <select id="bottomChapterSelect" class="story-select" aria-label="Jump to Chapter">
+          ${optionsHtml}
+        </select>
+        <span class="story-teaser">${cur.teaser}</span>
+      </div>
+      <button type="button" class="nav-pill active story-nav-btn" data-jump-page="${next.id}" title="Next: ${next.title}">
+        Next: ${next.title} &rarr;
+      </button>
+    </div>
+  `;
+
+  slot.querySelector('#bottomChapterSelect')?.addEventListener('change', (e) => {
+    const target = e.target.value;
+    setActivePage(target);
+    if (target === 'climate') startClimateSweep();
+    if (target === 'acoustic' && state.showClimateDrift) startClimateSweep();
+    document.querySelector('.primary-panel:not(.hidden)')?.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-jump-page]');
+  if (!btn) return;
+  const target = btn.getAttribute('data-jump-page');
+  if (!target) return;
+  setActivePage(target);
+  if (target === 'climate') startClimateSweep();
+  if (target === 'acoustic' && state.showClimateDrift) startClimateSweep();
+  document.querySelector('.primary-panel:not(.hidden)')?.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 function setActivePage(page) {
   navEco?.classList.toggle('active', page === 'ecology');
   navClim?.classList.toggle('active', page === 'climate');
@@ -461,13 +635,15 @@ function setActivePage(page) {
   navEco3?.classList.toggle('active', page === 'economics');
   navBen?.classList.toggle('active', page === 'bench');
   navInf?.classList.toggle('active', page === 'info');
+  const mobSel = document.getElementById('mobilePageSelect');
+  if (mobSel && mobSel.value !== page) mobSel.value = page;
+  renderNextChapterBar(page);
   pageEco?.classList.toggle('hidden', page !== 'ecology');
   pageClim?.classList.toggle('hidden', page !== 'climate');
   pageAco?.classList.toggle('hidden', page !== 'acoustic');
   pageEco3?.classList.toggle('hidden', page !== 'economics');
   pageBen?.classList.toggle('hidden', page !== 'bench');
   pageInf?.classList.toggle('hidden', page !== 'info');
-  document.getElementById('topFiltersBar')?.classList.toggle('hidden', page !== 'ecology' && page !== 'acoustic');
   if (page === 'info') renderInfoView(pageInf);
   if (page === 'climate') renderClimate();
   if (page === 'economics') renderEcon();
@@ -542,6 +718,11 @@ navClim?.addEventListener('click', () => {
 navEco3?.addEventListener('click', () => setActivePage('economics'));
 navBen?.addEventListener('click', () => setActivePage('bench'));
 navInf?.addEventListener('click', () => setActivePage('info'));
+document.getElementById('mobilePageSelect')?.addEventListener('change', (e) => setActivePage(e.target.value));
+document.getElementById('mobileIntroBtn')?.addEventListener('click', () => {
+  setWelcomeDismissed(false);
+  syncWelcome();
+});
 
 const welcomeSlot = document.getElementById('welcomeBannerSlot');
 const syncWelcome = () => renderWelcomeBanner(welcomeSlot, setActivePage, syncWelcome);
@@ -560,4 +741,23 @@ async function init() {
   render();
 }
 
+function updateTopbarNavMode() {
+  const topbar = document.querySelector('.topbar');
+  const titleEl = topbar?.querySelector('h1');
+  const navEl = topbar?.querySelector('.lens-nav');
+  if (!topbar || !titleEl || !navEl) return;
+  if (window.innerWidth < 900) {
+    topbar.classList.add('compact-nav');
+    return;
+  }
+  topbar.classList.remove('compact-nav');
+  const needed = titleEl.offsetWidth + navEl.scrollWidth + 36;
+  if (needed > topbar.clientWidth) {
+    topbar.classList.add('compact-nav');
+  }
+}
+updateTopbarNavMode();
+window.addEventListener('resize', updateTopbarNavMode);
+
+renderNextChapterBar('ecology');
 init();

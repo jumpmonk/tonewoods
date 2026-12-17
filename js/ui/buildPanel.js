@@ -70,7 +70,11 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
 
   container.innerHTML = `
     <div class="build-slot">
-      <div class="build-slot-top"><span>Saved &amp; Sample Builds</span><span class="muted">${allBuilds.length} total</span></div>
+      <div class="build-live-hint">
+      <span>Live Model: changes update maps, routes &amp; wood physics</span>
+      <button type="button" id="jumpToMapBtn" class="mini-btn mobile-only-btn">View Map &uarr;</button>
+    </div>
+    <div class="build-slot-top"><span>Saved &amp; Sample Builds</span><span class="muted">${allBuilds.length} total</span></div>
       <select id="savedBuildSelect">${savedOpts}</select>
       <div class="save-bar">
         <input type="text" id="buildNameInp" value="${buildName.replace(/"/g, '&quot;')}" placeholder="Name your build..." />
@@ -135,6 +139,9 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
     ${govBadges}
   `;
 
+  container.querySelector('#jumpToMapBtn')?.addEventListener('click', () => {
+    document.querySelector('.workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   container.querySelector('#savedBuildSelect')?.addEventListener('change', (e) => callbacks.onSelectBuild(e.target.value));
   container.querySelector('#buildNameInp')?.addEventListener('input', (e) => callbacks.onNameInput(e.target.value));
   container.querySelector('#saveBuildBtn')?.addEventListener('click', () => callbacks.onSaveBuild());

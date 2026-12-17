@@ -67,7 +67,7 @@ export function renderHumanCostPanel(container, buildAnalysis) {
       </div>
 
       <div class="ledger-card">
-        <div class="card-kicker">3. How Timber Pressure Shifts Worldwide (CITES Bans)</div>
+        <div class="card-kicker">3. How Timber Pressure Shifts Worldwide &bull; <button type="button" class="inline-lens-link" data-jump-page="climate">1685–2026 Climate Timeline &rarr;</button></div>
         <div class="tl-strip">${timelineHtml}</div>
         <div class="notes-stack">${notesHtml}</div>
       </div>
