@@ -1,3 +1,4 @@
+import { getCitesTooltip } from './domain/citesInfo.js';
 import { computeAcousticMetrics, relativePlateThickness } from './domain/acoustics.js';
 import { filterSpecies } from './domain/spatial.js';
 import { analyzeGuitarBuild } from './domain/buildAnalysis.js';
@@ -138,7 +139,7 @@ function renderDetail(filtered) {
 
   els.selectedCard.innerHTML = `
     <strong>${active.common_name}</strong> (<em>${active.scientific_name}</em>)<br/>
-    <span class="muted">${active.biome} • CITES: ${active.cites}</span>
+    <span class="muted">${active.biome} • <span style="text-decoration:underline dotted;cursor:help;" data-tip="${getCitesTooltip(active.cites)}">CITES: ${active.cites}</span></span>
     <div class="metric-grid">
       <div class="metric-box"><span>Density (&rho;)</span><strong>${active.density_kg_m3} kg/m³</strong></div>
       <div class="metric-box"><span>Sound Speed (c)</span><strong>${m.soundSpeedMs.toFixed(0)} m/s</strong></div>
@@ -274,7 +275,27 @@ const satBtn = document.getElementById('baseSatBtn');
 const topoBtn = document.getElementById('baseTopoBtn');
 satBtn?.addEventListener('click', () => { state.basemap = 'satellite'; satBtn.classList.add('active'); topoBtn?.classList.remove('active'); renderChartsOnly(); });
 topoBtn?.addEventListener('click', () => { state.basemap = 'topo'; topoBtn.classList.add('active'); satBtn?.classList.remove('active'); renderChartsOnly(); });
+document.getElementById('zoomInMapBtn')?.addEventListener('click', () => { state.viewport.zoom = Math.min(5.5, state.viewport.zoom + 0.45); renderChartsOnly(); });
+document.getElementById('zoomOutMapBtn')?.addEventListener('click', () => { state.viewport.zoom = Math.max(1.1, state.viewport.zoom - 0.45); renderChartsOnly(); });
 document.getElementById('resetMapBtn')?.addEventListener('click', () => { state.viewport = { ...DEFAULT_VIEWPORT }; renderChartsOnly(); });
+document.getElementById('fitBuildMapBtn')?.addEventListener('click', () => {
+  const analysis = getAnalysis();
+  const shop = resolveWorkshop(state.build.workshop);
+  const pts = [{ lat: shop.lat, lon: shop.lon }];
+  for (const item of analysis.items) {
+    for (const p of item.points || []) pts.push(p);
+  }
+  const lats = pts.map((p) => p.lat);
+  const lons = pts.map((p) => p.lon);
+  const minLat = Math.min(...lats);
+  const maxLat = Math.max(...lats);
+  const minLon = Math.min(...lons);
+  const maxLon = Math.max(...lons);
+  const span = Math.max(25, maxLon - minLon, (maxLat - minLat) * 1.6);
+  const zoom = Math.max(1.35, Math.min(4.2, Math.log2(320 / span)));
+  state.viewport = { centerLon: (minLon + maxLon) * 0.5, centerLat: (minLat + maxLat) * 0.5, zoom };
+  renderChartsOnly();
+});
 
 const tabBuild = document.getElementById('tabBuildBtn');
 const tabSpec = document.getElementById('tabSpeciesBtn');
@@ -310,6 +331,7 @@ function setActivePage(page) {
   pageEco3?.classList.toggle('hidden', page !== 'economics');
   pageBen?.classList.toggle('hidden', page !== 'bench');
   pageInf?.classList.toggle('hidden', page !== 'info');
+  document.getElementById('topFiltersBar')?.classList.toggle('hidden', page !== 'ecology' && page !== 'acoustic');
   if (page === 'info') renderInfoView(pageInf);
   if (page === 'economics') renderEcon();
   if (page === 'ecology' || page === 'acoustic') renderChartsOnly();

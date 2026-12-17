@@ -69,4 +69,11 @@ export function renderWelcomeBanner(container, onNavigate, onDismiss) {
   container.querySelector('#welcomeBackdrop')?.addEventListener('click', (e) => {
     if (e.target.id === 'welcomeBackdrop') closeOverlay();
   });
+  const onKey = (e) => {
+    if (e.key === 'Escape' && overlayOpen) {
+      window.removeEventListener('keydown', onKey);
+      closeOverlay();
+    }
+  };
+  window.addEventListener('keydown', onKey);
 }

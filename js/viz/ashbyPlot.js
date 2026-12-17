@@ -61,7 +61,7 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
     ctx.restore();
   }
 
-  const denseMode = false;
+  const denseMode = points.length > 16;
   const labelCandidates = points
     .filter((p) => p.isActive || p.inBuild || !denseMode || p.sp.landmark)
     .sort((a, b) => (a.isActive !== b.isActive ? (a.isActive ? -1 : 1) : a.inBuild !== b.inBuild ? (a.inBuild ? -1 : 1) : a.y - b.y));
@@ -109,7 +109,7 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
   for (const p of ordered) {
     const hi = p.isActive || p.inBuild;
     ctx.save();
-    ctx.globalAlpha = hi ? 1.0 : 0.72;
+    ctx.globalAlpha = hi ? 1.0 : 0.58;
     if (p.inBuild) {
       ctx.beginPath();
       ctx.arc(p.x, p.y, 10.5, 0, Math.PI * 2);

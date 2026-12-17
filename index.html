@@ -34,7 +34,7 @@
         </div>
       </nav>
     </div>
-    <div class="filters">
+    <div id="topFiltersBar" class="filters">
       <label>Region
         <select id="regionFilter">
           <option value="all">All Regions</option>
@@ -59,7 +59,7 @@
           <option value="purfling_rosette">Purfling &amp; Rosette</option>
         </select>
       </label>
-      <label>CITES Status
+      <label data-tip="Convention on International Trade in Endangered Species: Appendix I = commercial ban; Appendix II = export permits required for raw lumber (finished instruments <=10kg exempt)">CITES Status
         <select id="citesFilter">
           <option value="all">All Listings</option>
           <option value="None">Unlisted</option>
@@ -85,6 +85,8 @@
           </div>
           <label class="toggle-chip"><input type="checkbox" id="biomeToggle" checked /> Biomes</label>
           <label class="toggle-chip"><input type="checkbox" id="arcsToggle" checked /> Build Arcs</label>
+          <div class="seg-group"><button type="button" id="zoomInMapBtn" class="seg-btn" title="Zoom in">+</button><button type="button" id="zoomOutMapBtn" class="seg-btn" title="Zoom out">&minus;</button></div>
+          <button type="button" id="fitBuildMapBtn" class="mini-btn" title="Zoom to active build origins">Fit Build</button>
           <button type="button" id="resetMapBtn" class="mini-btn">Reset View</button>
           <span id="occCountBadge" class="badge">0 occurrences</span>
         </div>
@@ -97,7 +99,7 @@
         <span class="leg-item"><i style="background:#38bdf8"></i>Soundboard / Unlisted Arc</span>
         <span class="leg-item"><i style="background:#f59e0b"></i>Back &amp; Sides / App. II Arc</span>
         <span class="leg-item"><i style="background:#ef4444"></i>App. I Ban</span>
-        <span class="muted" style="margin-left:auto;">Dashed arc = uncertain origin • Drag/Scroll map • Shift+Click sets workshop</span>
+        <span class="muted" style="margin-left:auto;">Dashed arc = uncertain origin • Drag to pan • Pinch or ⌘/Ctrl+scroll (or +/−) to zoom • Shift+Click sets workshop</span>
       </div>
       <div id="humanLedgerPanel" class="human-ledger"></div>
     </section>

@@ -1,3 +1,4 @@
+import { getCitesTooltip } from '../domain/citesInfo.js';
 import { BUILD_SLOTS } from '../domain/buildAnalysis.js';
 import { WORKSHOP_PRESETS } from '../domain/workshops.js';
 
@@ -45,9 +46,9 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
 
   const citesBadges = analysis.citesFlags.length
     ? analysis.citesFlags
-        .map((x) => `<div class="flag-item warn"><strong>${x.species.common_name}:</strong> ${x.species.cites_note}</div>`)
+        .map((x) => `<div class="flag-item warn" data-tip="${getCitesTooltip(x.species.cites)}"><strong>${x.species.common_name} (${x.species.cites}):</strong> ${x.species.cites_note}</div>`)
         .join('')
-    : '<div class="flag-item ok">No CITES-listed species in current build.</div>';
+    : `<div class="flag-item ok" data-tip="${getCitesTooltip('None')}">No CITES-listed species in current build.</div>`;
 
   const govBadges = analysis.highGovFlags.length
     ? analysis.highGovFlags
@@ -66,9 +67,12 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
       </div>
     </div>
     <p class="muted" style="margin:2px 0 4px;">${activeObj?.specs || 'Custom Luthier Build'}</p>
-    <div class="build-slot">
-      <div class="build-slot-top"><span>Workshop Location</span><span class="muted">${workshop.lat.toFixed(2)}°, ${workshop.lon.toFixed(2)}°</span></div>
-      <select id="workshopSelect">${workshopOpts}</select>
+    <details class="build-slot shop-details" ${pickingShopOnMap || workshop.presetId === 'custom' ? 'open' : ''}>
+      <summary class="build-slot-top" style="cursor:pointer;">
+        <span>Workshop: <strong>${workshop.name}</strong></span>
+        <span class="muted">${workshop.lat.toFixed(2)}°, ${workshop.lon.toFixed(2)}° ▾</span>
+      </summary>
+      <select id="workshopSelect" style="margin-top:4px;">${workshopOpts}</select>
       <div class="coord-row">
         <input type="number" step="0.01" id="shopLatInp" value="${workshop.lat}" placeholder="Lat" title="Workshop Latitude" />
         <input type="number" step="0.01" id="shopLonInp" value="${workshop.lon}" placeholder="Lon" title="Workshop Longitude" />
@@ -76,7 +80,7 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
           ${pickingShopOnMap ? 'Click Map...' : 'Pick Map'}
         </button>
       </div>
-    </div>
+    </details>
     <div class="build-slots">${slotRowsHtml}</div>
     <div class="freight-row">
       <span>Transport Mode:</span>

@@ -1,3 +1,4 @@
+import { getCitesTooltip } from '../domain/citesInfo.js';
 import { BUILD_SLOTS } from '../domain/buildAnalysis.js';
 import { findAcousticSubstitutes } from '../domain/substitutions.js';
 
@@ -55,7 +56,7 @@ export function renderSubstitutionPanel(container, allSpecies, speciesById, buil
         '</div>',
         '<div class="sub-bottom">',
         '<div class="sub-tags">',
-        `<span class="pill-tag ${citesOk ? 'tag-ok' : 'tag-warn'}">CITES: ${sp.cites}</span>`,
+        `<span class="pill-tag ${citesOk ? 'tag-ok' : 'tag-warn'}" data-tip="${getCitesTooltip(sp.cites)}">CITES: ${sp.cites}</span>`,
         `<span class="pill-tag ${govOk ? 'tag-ok' : 'tag-warn'}">Human/Land Risk: ${sp.governance_risk}</span>`,
         '</div>',
         `<button type="button" class="mini-btn active-pick" data-swap-slot="${activeSlot}" data-swap-id="${sp.id}" data-swap-name="${sp.common_name}">Swap Into Build &rarr;</button>`,
