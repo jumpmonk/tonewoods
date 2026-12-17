@@ -113,7 +113,7 @@ export function drawAshbyOverlays(ctx, points, toX, toY, opts) {
 
   if (opts.showClimateDrift) {
     for (const p of points) {
-      const drift = getClimateDriftTarget(p.sp, p.metrics);
+      const drift = getClimateDriftTarget(p.sp, p.metrics, opts.climateYear ?? 2026);
       if (!drift) continue;
       const tx = toX(drift.targetRho);
       const ty = toY(drift.targetSpeed);
@@ -141,7 +141,7 @@ export function drawAshbyOverlays(ctx, points, toX, toY, opts) {
       if (p.isActive) {
         ctx.fillStyle = '#fda4af';
         ctx.font = '9px sans-serif';
-        ctx.fillText('Climate shift', tx - 38, ty + 13);
+        ctx.fillText(`${opts.climateYear ?? 2026} shift`, tx - 32, ty + 13);
       }
       ctx.restore();
     }

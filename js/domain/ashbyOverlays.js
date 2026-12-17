@@ -1,3 +1,5 @@
+import { getEpochByYear } from './climateEpochs.js';
+
 const TROPICAL_REGIONS = new Set([
   'Amazon & Neotropics',
   'West & Central Africa',
@@ -37,29 +39,43 @@ export function computeConvexHull(pts) {
   return lower.concat(upper);
 }
 
-// Projected climate-warming & drought-stress shift in (density kg/m3, sound speed m/s)
-export function getClimateDriftTarget(sp, metrics) {
+// Era-driven climate shift in (density kg/m3, sound speed m/s) scaled by regional tempDelta & vpdDelta
+export function getClimateDriftTarget(sp, metrics, climateYear = 2026) {
   if (!sp || sp.is_abstraction) return null;
 
-  // Conifers: warmer springs widen earlywood rings -> lower latewood ratio -> lower rho & disproportionately lower E_L
-  if (sp.role === 'soundboard') {
-    const isMontane = sp.id === 'carpathian_spruce' || sp.id === 'adirondack_spruce' || sp.id === 'engelmann_spruce';
-    const rhoShift = isMontane ? -32 : -24;
-    const speedShift = isMontane ? -230 : -170;
+  const epoch = getEpochByYear(climateYear);
+  const reg = epoch.regions[sp.region] || { tempDelta: 1.5, vpdDelta: 0.5, stress: 75 };
+  const temp = Number(reg.tempDelta) || 0;
+  const vpd = Number(reg.vpdDelta) || 0;
+
+  if (Math.abs(temp) < 0.08 && Math.abs(vpd) < 0.05) {
     return {
-      targetRho: sp.density_kg_m3 + rhoShift,
-      targetSpeed: metrics.soundSpeedMs + speedShift,
-      note: `${rhoShift} kg/m³, ${speedShift} m/s (higher earlywood fraction)`
+      targetRho: sp.density_kg_m3,
+      targetSpeed: metrics.soundSpeedMs,
+      note: 'Baseline reference climate (~0 shift)'
     };
   }
 
-  // Hardwoods: heat & drought stress narrow growth rings / vessel lumens -> higher rho, slightly lower c = sqrt(E/rho)
-  const isTropical = TROPICAL_REGIONS.has(sp.region);
-  const rhoShift = isTropical ? 38 : 26;
-  const speedShift = isTropical ? -165 : -125;
+  // Conifers: cool eras (temp < 0, e.g. 1685 Maunder Minimum) yield tighter, denser rings (+rho, +c);
+  // warm eras (temp > 0) widen earlywood rings (-rho, -c).
+  if (sp.role === 'soundboard') {
+    const isMontane = sp.id === 'carpathian_spruce' || sp.id === 'adirondack_spruce' || sp.id === 'engelmann_spruce' || sp.id === 'swiss_alpine_spruce';
+    const scale = isMontane ? 1.15 : 0.9;
+    const rhoShift = Math.round(-temp * 17 * scale);
+    const speedShift = Math.round(-temp * 125 * scale);
+    return {
+      targetRho: sp.density_kg_m3 + rhoShift,
+      targetSpeed: metrics.soundSpeedMs + speedShift,
+      note: `${rhoShift >= 0 ? '+' : ''}${rhoShift} kg/m³, ${speedShift >= 0 ? '+' : ''}${speedShift} m/s (${epoch.year})`
+    };
+  }
+
+  // Hardwoods: elevated VPD / drought stress narrows vessels (+rho, -c)
+  const rhoShift = Math.round(vpd * 52);
+  const speedShift = Math.round(-vpd * 225);
   return {
     targetRho: sp.density_kg_m3 + rhoShift,
     targetSpeed: metrics.soundSpeedMs + speedShift,
-    note: `+${rhoShift} kg/m³, ${speedShift} m/s (drought-stressed denser rings)`
+    note: `${rhoShift >= 0 ? '+' : ''}${rhoShift} kg/m³, ${speedShift >= 0 ? '+' : ''}${speedShift} m/s (${epoch.year})`
   };
 }

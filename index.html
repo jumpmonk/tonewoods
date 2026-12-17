@@ -115,6 +115,11 @@
         <div class="map-controls">
           <label class="toggle-chip"><input type="checkbox" id="hullsToggle" /> Tropical vs. Temperate Zones</label>
           <label class="toggle-chip"><input type="checkbox" id="climateToggle" checked /> Climate Drift</label>
+          <div id="acousticEpochWrap" class="toggle-chip" style="gap:6px;" title="Scrub historical climate year (1685 Little Ice Age to 2026)">
+            <span class="muted" style="font-size:0.68rem;">Era:</span>
+            <input type="range" id="acousticEpochSlider" min="1685" max="2026" step="1" value="2026" style="width:92px;accent-color:var(--accent);cursor:pointer;" />
+            <strong id="acousticEpochBadge" style="font-family:ui-monospace,monospace;font-size:0.71rem;color:var(--accent);min-width:34px;">2026</strong>
+          </div>
           <span class="badge">R = c / &rho;</span>
         </div>
       </div>

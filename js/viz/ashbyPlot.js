@@ -14,7 +14,7 @@ function rectsOverlap(a, b) {
 }
 
 export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = null, buildIds = new Set(), opts = {}) {
-  const { showHulls = true, showClimateDrift = true } = opts;
+  const { showHulls = true, showClimateDrift = true, climateYear = 2026 } = opts;
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
   const h = canvas.height;
@@ -44,7 +44,7 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
     };
   });
 
-  drawAshbyOverlays(ctx, points, toX, toY, { showHulls, showClimateDrift });
+  drawAshbyOverlays(ctx, points, toX, toY, { showHulls, showClimateDrift, climateYear });
 
   const buildPts = points.filter((p) => p.inBuild).sort((a, b) => a.x - b.x);
   if (buildPts.length >= 2) {

@@ -1,3 +1,4 @@
+import { buildSupplyRoute } from './routing.js';
 import { computeAcousticMetrics, relativePlateThickness } from './acoustics.js';
 
 export const WORKSHOP_PORTLAND = { name: 'Portland, OR', lat: 45.5152, lon: -122.6784 };
@@ -57,7 +58,15 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
         ? sp.occurrences
         : [{ lat: workshop.lat, lon: workshop.lon }];
 
-    const distances = points.map((pt) => haversineKm(pt.lat, pt.lon, workshop.lat, workshop.lon));
+    const routes = points.map((pt) => buildSupplyRoute(pt, workshop, sp.region, freight));
+    const routeDistance = (rt) => {
+      let km = 0;
+      for (let i = 1; i < rt.waypoints.length; i++) {
+        km += haversineKm(rt.waypoints[i - 1].lat, rt.waypoints[i - 1].lon, rt.waypoints[i].lat, rt.waypoints[i].lon);
+      }
+      return km;
+    };
+    const distances = routes.map(routeDistance);
     const minKm = Math.min(...distances);
     const maxKm = Math.max(...distances);
 
@@ -91,7 +100,8 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
       storedCo2,
       effectiveRotation,
       isUncertain: Boolean(sp.is_abstraction) && !isSalvaged,
-      points
+      points,
+      routes
     });
   }
 
@@ -120,6 +130,7 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
 
   return {
     items,
+    freight,
     provenance,
     minShipCo2,
     maxShipCo2,

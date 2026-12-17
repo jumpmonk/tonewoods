@@ -31,7 +31,7 @@ describe('Guitar Build Supply-Chain & Carbon Ledger', () => {
     const airRes = analyzeGuitarBuild(sel, mockSpecies, { freight: 'air', salvaged: { top: true, purfling: true } });
 
     expect(seaRes.maxShipCo2).toBeGreaterThan(seaRes.minShipCo2);
-    expect(airRes.minShipCo2).toBeGreaterThan(seaRes.maxShipCo2 * 20);
+    expect(airRes.minShipCo2).toBeGreaterThan(seaRes.maxShipCo2 * 8);
     expect(seaRes.maxRotation).toBe(57);
     expect(seaRes.citesFlags).toHaveLength(1);
   });

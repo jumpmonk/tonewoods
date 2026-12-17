@@ -12,6 +12,33 @@ function pointInPoly(lon, lat, poly) {
   return inside;
 }
 
+function distToSeg(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+function findNearestArc(canvas, e, arcHits, maxDist = 8) {
+  const rect = canvas.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+  let nearest = null;
+  let best = maxDist;
+  for (const arc of arcHits || []) {
+    for (const seg of arc.segments || []) {
+      const d = distToSeg(sx, sy, seg.x1, seg.y1, seg.x2, seg.y2);
+      if (d < best) {
+        best = d;
+        nearest = arc;
+      }
+    }
+  }
+  return { nearest, rect };
+}
+
 export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, onSelectWorkshopCoords) {
   const { mapCanvas, ashbyCanvas, mapTooltip, ashbyTooltip } = els;
   let dragging = false;
@@ -136,8 +163,9 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
 
     const { nearest, rect } = findNearest(mapCanvas, e, state.mapHits, 11);
     if (nearest) {
-      if (state.hoveredId !== nearest.id) {
+      if (state.hoveredId !== nearest.id || state.hoveredArcKey !== null) {
         state.hoveredId = nearest.id;
+        state.hoveredArcKey = null;
         onRenderCharts();
       }
       if (mapTooltip) {
@@ -147,10 +175,35 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
         mapTooltip.classList.remove('hidden');
       }
     } else {
+      let dirty = false;
       if (state.hoveredId !== null) {
         state.hoveredId = null;
-        onRenderCharts();
+        dirty = true;
       }
+      if (state.showArcs && state.arcHits?.length) {
+        const { nearest: arc, rect: arcRect } = findNearestArc(mapCanvas, e, state.arcHits, 8);
+        if (arc) {
+          if (state.hoveredArcKey !== arc.arcKey) {
+            state.hoveredArcKey = arc.arcKey;
+            dirty = true;
+          }
+          if (dirty) onRenderCharts();
+          if (mapTooltip) {
+            const modeLbl = arc.freight === 'air' ? 'Air Billet' : 'Sea + Port Haul';
+            const kmStr = Math.abs(arc.maxKm - arc.minKm) > 80 ? `${Math.round(arc.minKm).toLocaleString()}–${Math.round(arc.maxKm).toLocaleString()} km` : `${Math.round(arc.minKm).toLocaleString()} km`;
+            mapTooltip.innerHTML = `<strong>${arc.slotLabel}: ${arc.commonName}</strong><br/><span class="muted">${arc.region} • ${modeLbl}</span><br/>Route: <strong>${kmStr}</strong> • <strong>${arc.minPartCo2.toFixed(2)} kg CO₂e</strong><br/>CITES: ${arc.cites}${arc.isUncertain ? ' (Candidate origin)' : ''}`;
+            mapTooltip.style.left = `${Math.min(arcRect.width - 220, e.clientX - arcRect.left + 12)}px`;
+            mapTooltip.style.top = `${Math.max(8, e.clientY - arcRect.top - 12)}px`;
+            mapTooltip.classList.remove('hidden');
+          }
+          return;
+        }
+      }
+      if (state.hoveredArcKey !== null) {
+        state.hoveredArcKey = null;
+        dirty = true;
+      }
+      if (dirty) onRenderCharts();
       if (state.showBiomes && mapTooltip) {
         const rect2 = mapCanvas.getBoundingClientRect();
         const sx2 = (e.clientX - rect2.left) * (mapCanvas.width / rect2.width);
@@ -172,8 +225,9 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
   ashbyCanvas?.addEventListener('mousemove', (e) => {
     const { nearest, rect } = findNearest(ashbyCanvas, e, state.ashbyHits, 14);
     if (nearest) {
-      if (state.hoveredId !== nearest.id) {
+      if (state.hoveredId !== nearest.id || state.hoveredArcKey !== null) {
         state.hoveredId = nearest.id;
+        state.hoveredArcKey = null;
         onRenderCharts();
       }
       if (ashbyTooltip) {

@@ -29,7 +29,9 @@ const state = {
   zView: { mode: 'asymmetry', yawDeg: -18, pitchDeg: 52 },
   speciesById: new Map(),
   selectedId: firstBuild.woods.top,
+  spotlightUntil: 0,
   hoveredId: null,
+  hoveredArcKey: null,
   region: 'all',
   role: 'all',
   cites: 'all',
@@ -57,6 +59,7 @@ const state = {
     bodyCfg: { archetype: 'asym_000', bracing: 'radial', topMm: 2.65, backMm: 2.40 }
   },
   mapHits: [],
+  arcHits: [],
   ashbyHits: []
 };
 
@@ -73,6 +76,17 @@ const els = {
   humanLedger: document.getElementById('humanLedgerPanel'),
   coupledBody: document.getElementById('coupledBodyPanel')
 };
+
+let spotlightTimer = null;
+function triggerSpeciesSpotlight(id) {
+  state.selectedId = id;
+  state.spotlightUntil = Date.now() + 7000;
+  clearTimeout(spotlightTimer);
+  spotlightTimer = setTimeout(() => {
+    state.spotlightUntil = 0;
+    renderChartsOnly();
+  }, 7050);
+}
 
 function applyBuildToState(b) {
   state.build.activeBuildId = b.id;
@@ -128,7 +142,7 @@ function renderDetail(filtered) {
               ? `${sp.rotation_years} yrs`
               : sp.region;
     btn.innerHTML = `<span>${sp.common_name}</span><span class="muted">${subTag}</span>`;
-    btn.addEventListener('click', () => { state.selectedId = sp.id; render(); });
+    btn.addEventListener('click', () => { triggerSpeciesSpotlight(sp.id); render(); });
     els.speciesList.appendChild(btn);
   }
 
@@ -203,6 +217,8 @@ function renderChartsOnly() {
     basemap: state.basemap,
     showBiomes: state.showBiomes,
     showArcs: state.showArcs,
+    hoveredArcKey: state.hoveredArcKey,
+    spotlightActive: Date.now() < state.spotlightUntil,
     buildAnalysis: getAnalysis(),
     workshop: resolveWorkshop(state.build.workshop),
     viewport: state.viewport,
@@ -211,8 +227,13 @@ function renderChartsOnly() {
   els.occCountBadge.textContent = `${mapRes.totalPlotted} occurrences`;
   els.mapCanvas?.classList.toggle('pick-mode', Boolean(state.build.pickingShopOnMap));
   state.mapHits = mapRes.hitTargets;
+  state.arcHits = mapRes.arcHits || [];
   const buildIds = new Set(Object.values(state.build.selection).filter((id) => id && id !== 'none'));
-  state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds, { showHulls: state.showHulls, showClimateDrift: state.showClimateDrift });
+  state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds, { showHulls: state.showHulls, showClimateDrift: state.showClimateDrift, climateYear: state.climateYear });
+  const acSlider = document.getElementById('acousticEpochSlider');
+  const acBadge = document.getElementById('acousticEpochBadge');
+  if (acSlider && Number(acSlider.value) !== state.climateYear) acSlider.value = String(state.climateYear);
+  if (acBadge) acBadge.textContent = String(state.climateYear);
 }
 
 function render() {
@@ -305,7 +326,12 @@ document.getElementById('speciesSortSel')?.addEventListener('change', (e) => { s
 bindToggle('biomeToggle', (t) => { state.showBiomes = t.checked; renderChartsOnly(); });
 bindToggle('arcsToggle', (t) => { state.showArcs = t.checked; renderChartsOnly(); });
 bindToggle('hullsToggle', (t) => { state.showHulls = t.checked; renderChartsOnly(); });
-bindToggle('climateToggle', (t) => { state.showClimateDrift = t.checked; renderChartsOnly(); });
+document.getElementById('acousticEpochSlider')?.addEventListener('input', (e) => {
+  stopClimateAnim();
+  state.climateYear = Number(e.target.value);
+  renderChartsOnly();
+});
+bindToggle('climateToggle', (t) => { state.showClimateDrift = t.checked; document.getElementById('acousticEpochWrap')?.classList.toggle('hidden', !t.checked); if (!t.checked) stopClimateAnim(); renderChartsOnly(); });
 
 const satBtn = document.getElementById('baseSatBtn');
 const topoBtn = document.getElementById('baseTopoBtn');
@@ -388,7 +414,10 @@ renderInstrumentsView(pageBen, (sampleId, targetPage = 'ecology') => {
 });
 
 navEco?.addEventListener('click', () => setActivePage('ecology'));
-navAco?.addEventListener('click', () => setActivePage('acoustic'));
+navAco?.addEventListener('click', () => {
+  setActivePage('acoustic');
+  if (state.showClimateDrift) startClimateSweep();
+});
 function renderEcon() {
   renderEconomicsView(pageEco3, state.econData, state.zView, (patch) => {
     Object.assign(state.zView, patch);
@@ -425,7 +454,8 @@ function startClimateSweep() {
     const p = Math.min(1, (now - t0) / durationMs);
     const eased = 1 - (1 - p) ** 2;
     state.climateYear = Math.round(startYr + (endYr - startYr) * eased);
-    renderClimate();
+    if (!pageClim?.classList.contains('hidden')) renderClimate();
+    if (!pageAco?.classList.contains('hidden')) renderChartsOnly();
     if (p < 1) {
       climateAnimId = requestAnimationFrame(step);
     } else {

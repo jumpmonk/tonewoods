@@ -46,6 +46,8 @@ export function renderWorldMap(canvas, speciesList, options) {
     buildAnalysis = null,
     workshop = null,
     showArcs = true,
+    hoveredArcKey = null,
+    spotlightActive = false,
     onTileLoad = null
   } = options || {};
 
@@ -128,10 +130,22 @@ export function renderWorldMap(canvas, speciesList, options) {
       const { x, y } = worldNormToScreen(norm.x, norm.y, viewport, w, h);
       if (x < -12 || x > w + 12 || y < -12 || y > h + 12) continue;
 
-      const r = isActive ? 5.6 : 3.8;
+      const isSpot = isActive && spotlightActive;
+      if (isSpot) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, 13, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.28)';
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = '#34d399';
+        ctx.stroke();
+        ctx.restore();
+      }
+      const r = isSpot ? 6.5 : isActive ? 5.6 : 3.8;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = color;
+      ctx.fillStyle = isSpot ? '#34d399' : color;
       ctx.globalAlpha = isActive ? 1.0 : 0.85;
       ctx.fill();
 
@@ -156,8 +170,11 @@ export function renderWorldMap(canvas, speciesList, options) {
   }
 
   ctx.globalAlpha = 1.0;
+  let arcHits = [];
   if (showArcs && buildAnalysis && workshop) {
-    renderSupplyChainArcs(ctx, buildAnalysis, workshop, viewport, w, h);
+    const spotSp = spotlightActive ? speciesList.find((s) => s.id === selectedId) : null;
+    const inBuild = spotSp && buildAnalysis.items?.some((it) => it.species.id === spotSp.id);
+    arcHits = renderSupplyChainArcs(ctx, buildAnalysis, workshop, viewport, w, h, hoveredArcKey, inBuild ? null : spotSp);
   }
-  return { totalPlotted, hitTargets };
+  return { totalPlotted, hitTargets, arcHits };
 }
