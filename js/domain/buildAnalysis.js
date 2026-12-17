@@ -117,14 +117,20 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
 
   let radiationContrast = 1.0;
   let topVsSitkaThick = 1.0;
+  let topRadiation = 0;
+  let targetTopMm = 2.65;
 
-  if (topSp && backSp) {
+  if (topSp) {
     const mTop = computeAcousticMetrics(topSp.density_kg_m3, topSp.youngs_modulus_gpa);
-    const mBack = computeAcousticMetrics(backSp.density_kg_m3, backSp.youngs_modulus_gpa);
-    radiationContrast = mTop.radiationRatio / mBack.radiationRatio;
+    topRadiation = mTop.radiationRatio;
     if (sitkaSp) {
       const mSitka = computeAcousticMetrics(sitkaSp.density_kg_m3, sitkaSp.youngs_modulus_gpa);
       topVsSitkaThick = relativePlateThickness(mTop.soundSpeedMs, mSitka.soundSpeedMs);
+      targetTopMm = 2.65 * topVsSitkaThick;
+    }
+    if (backSp) {
+      const mBack = computeAcousticMetrics(backSp.density_kg_m3, backSp.youngs_modulus_gpa);
+      radiationContrast = mTop.radiationRatio / mBack.radiationRatio;
     }
   }
 
@@ -139,6 +145,8 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
     citesFlags,
     highGovFlags,
     radiationContrast,
-    topVsSitkaThick
+    topVsSitkaThick,
+    topRadiation,
+    targetTopMm
   };
 }

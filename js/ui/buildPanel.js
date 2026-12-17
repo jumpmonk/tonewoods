@@ -96,13 +96,28 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
         <button type="button" class="seg-btn ${provenance === 'unverified' ? 'active' : ''}" data-prov="unverified" title="Open-market or undocumented origin">Unverified</button>
       </div>
     </div>
-    <div class="section-mini">Macro Footprint vs. Micro Physics</div>
+    <div class="section-mini">Macro Footprint &amp; Micro Wood Physics</div>
     <div class="metric-grid">
-      <div class="metric-box"><span>Macro: Transport CO₂e</span><strong>${fmtRange(analysis.minShipCo2, analysis.maxShipCo2, 2, ' kg')}</strong></div>
-      <div class="metric-box"><span>Macro: Rotation Debt</span><strong>${analysis.maxRotation} yrs</strong></div>
-      <div class="metric-box"><span>Micro: Top/Back Volume Contrast</span><strong>${analysis.radiationContrast.toFixed(2)}x</strong></div>
-      <div class="metric-box"><span>Micro: Top Thickness vs Sitka</span><strong>${analysis.topVsSitkaThick.toFixed(2)}x</strong></div>
+      <div class="metric-box" title="Sea or air freight emissions vs. biogenic carbon physically locked inside the finished guitar wood">
+        <span>Freight vs. Locked CO₂</span>
+        <strong>${fmtRange(analysis.minShipCo2, analysis.maxShipCo2, 2, ' kg')} <em class="muted">/ ${analysis.totalStoredCo2.toFixed(1)} kg</em></strong>
+      </div>
+      <div class="metric-box" title="Mass-weighted forest regrowth horizon across newly harvested parts">
+        <span>Forest Regrowth Debt</span>
+        <strong>${analysis.maxRotation} yrs</strong>
+      </div>
+      <div class="metric-box" title="Soundboard acoustic radiation ratio (R = c / ρ) — higher values project louder per unit plate mass">
+        <span>Top Projection (R)</span>
+        <strong>${analysis.topRadiation ? analysis.topRadiation.toFixed(1) : '—'} <em class="muted">(${analysis.radiationContrast.toFixed(1)}x back)</em></strong>
+      </div>
+      <div class="metric-box" title="Target soundboard graduation thickness to match a 2.65 mm Sitka spruce tap pitch">
+        <span>Target Top Thickness</span>
+        <strong>${analysis.targetTopMm.toFixed(2)} mm <em class="muted">(${analysis.topVsSitkaThick.toFixed(2)}x)</em></strong>
+      </div>
     </div>
+    <p class="muted" style="margin:2px 0 4px;font-size:0.7rem;line-height:1.35;">
+      <strong>Synthesis:</strong> Finished guitar wood locks <strong>${analysis.totalStoredCo2.toFixed(2)} kg CO₂</strong> (${analysis.totalStoredCo2 >= analysis.maxShipCo2 ? 'exceeds' : 'offsets'} ${fmtRange(analysis.minShipCo2, analysis.maxShipCo2, 2, ' kg')} transport) while achieving <strong>${analysis.targetTopMm.toFixed(2)} mm</strong> top graduation across a <strong>${analysis.maxRotation}-yr</strong> regrowth horizon.
+    </p>
     <div class="section-mini">CITES &amp; Cross-Border Compliance</div>
     ${citesBadges}
     <div class="section-mini">Human Cost, Land Rights &amp; Provenance</div>
