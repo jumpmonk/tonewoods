@@ -979,16 +979,25 @@ canvas {
   font-size: 0.72rem;
 }
 
-/* Independent desktop scrolling for right-hand build & species sidebar */
-@media (min-width: 1181px) {
-  .workspace {
-    align-items: start;
+/* Independent desktop scrolling for left lens pane and right build/species sidebar */
+@media (min-width: 1024px) {
+  body {
+    height: 100vh;
+    overflow: hidden;
   }
 
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: 1fr 340px;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .primary-panel,
   .detail-panel {
-    position: sticky;
-    top: 12px;
-    max-height: calc(100vh - 24px);
+    height: 100%;
+    max-height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -1205,4 +1214,48 @@ canvas {
   padding: 5px 4px 3px;
   border-bottom: 1px solid var(--border);
   pointer-events: none;
+}
+
+/* Sleek, thin dark scrollbars for independent panes and lists */
+.primary-panel,
+.detail-panel,
+.species-list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.primary-panel::-webkit-scrollbar,
+.detail-panel::-webkit-scrollbar,
+.species-list::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.primary-panel::-webkit-scrollbar-track,
+.detail-panel::-webkit-scrollbar-track,
+.species-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.primary-panel::-webkit-scrollbar-thumb,
+.detail-panel::-webkit-scrollbar-thumb,
+.species-list::-webkit-scrollbar-thumb {
+  background: rgba(139, 155, 176, 0.28);
+  border-radius: 3px;
+}
+
+.primary-panel::-webkit-scrollbar-thumb:hover,
+.detail-panel::-webkit-scrollbar-thumb:hover,
+.species-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 155, 176, 0.5);
+}
+
+.inst-media {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+}
+
+.inst-media img {
+  object-position: center 35%;
 }

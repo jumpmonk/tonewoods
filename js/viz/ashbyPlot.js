@@ -1,3 +1,4 @@
+import { syncCanvasToDisplay } from './canvasDpr.js';
 import { computeAcousticMetrics } from '../domain/acoustics.js';
 import { drawAshbyGridAndAxes, drawAshbyOverlays } from './ashbyLayers.js';
 
@@ -15,9 +16,11 @@ function rectsOverlap(a, b) {
 
 export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = null, buildIds = new Set(), opts = {}) {
   const { showHulls = true, showClimateDrift = true, climateYear = 2026 } = opts;
+  const { w, h, dpr } = syncCanvasToDisplay(canvas, 520 / 1040, 1280);
+  canvas._logicalSize = { w, h };
   const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
+  ctx.save();
+  ctx.scale(dpr, dpr);
   const pad = { left: 62, right: 24, top: 24, bottom: 46 };
 
   ctx.fillStyle = '#0b1015';
@@ -134,5 +137,6 @@ export function renderAshbyPlot(canvas, speciesList, selectedId, hoveredId = nul
     ctx.restore();
     hitTargets.push({ id: p.sp.id, commonName: p.sp.common_name, scientificName: p.sp.scientific_name, density: p.sp.density_kg_m3, metrics: p.metrics, cites: p.sp.cites, x: p.x, y: p.y });
   }
+  ctx.restore();
   return hitTargets;
 }

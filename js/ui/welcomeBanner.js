@@ -1,79 +1,57 @@
-let overlayOpen = true;
+let dismissedThisLoad = false;
 
 export function isWelcomeDismissed() {
-  return !overlayOpen;
+  return dismissedThisLoad;
 }
 
 export function setWelcomeDismissed(val) {
-  overlayOpen = !val;
+  dismissedThisLoad = Boolean(val);
 }
 
-export function renderWelcomeBanner(container, onNavigate, onDismiss) {
+export function renderWelcomeBanner(container, _onNavigate, onDismiss) {
   if (!container) return;
-
-  if (!overlayOpen) {
-    container.classList.add('hidden');
+  if (isWelcomeDismissed()) {
     container.innerHTML = '';
+    container.classList.add('hidden');
     return;
   }
 
   container.classList.remove('hidden');
   container.innerHTML = `
-    <div class="welcome-backdrop" id="welcomeBackdrop">
-      <div class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-backdrop" id="welcomeBackdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="welcome-modal" style="cursor:pointer;" title="Click anywhere to explore the atlas">
         <div class="welcome-modal-head">
-          <span class="lens-tag" style="padding:0">The Cost of Sound &bull; Global Tonewood Atlas</span>
-          <button type="button" class="mini-btn" id="dismissWelcomeBtn" title="Close overview">Enter Atlas &times;</button>
+          <span class="lens-tag" style="padding:0;">THE COST OF SOUND • GLOBAL TONEWOOD ATLAS</span>
         </div>
         <h2 id="welcomeTitle">Every wooden instrument connects global forest politics with the physics of sound.</h2>
         <p class="welcome-copy">
-          Configure any custom guitar build on the right—including salvaged local woods or unverified-origin billets—to trace its shipping carbon, CITES trade laws, human and forest impact, and acoustic properties simultaneously.
+          Configure any custom guitar build on the right—including salvaged local woods or unverified-origin billets—to trace its shipping carbon, biogenic carbon balance, CITES trade laws, and acoustic properties simultaneously.
         </p>
         <div class="welcome-pillars">
           <div class="pillar-box">
             <strong>1. Macro Lens</strong>
-            <span>Shipping carbon, CITES trade laws, human &amp; forest impact, and a 34-country global demand vs. extraction map.</span>
+            <span>Maritime port &amp; inland supply chains, Builder’s Bench perspective, 1685–2026 climate &amp; drought epochs, and a 3D global extraction vs. demand map.</span>
           </div>
           <div class="pillar-box">
             <strong>2. Micro Lens</strong>
-            <span>Wood weight vs. wave speed chart, Tropical vs. Temperate wood overlap, climate warming shifts, and plate thickness guide.</span>
+            <span>Wood weight vs. wave speed chart, era-linked climate drift vectors, coupled top/back resonance, and millimeter plate graduation.</span>
           </div>
           <div class="pillar-box">
-            <strong>3. Synthesis</strong>
-            <span>Real-world Portland guitar builds paired with an acoustic twin &amp; low-impact wood substitution finder.</span>
+            <strong>3. Synthesis &amp; Catalog</strong>
+            <span>Real-world Portland guitar case studies, an acoustic-twin &amp; low-impact substitution finder, and an 84-species CITES &amp; governance reference.</span>
           </div>
         </div>
         <div class="welcome-actions">
-          <button type="button" class="cta-link" data-jump="ecology">Start with Macro Supply Chain &rarr;</button>
-          <button type="button" class="mini-btn" data-jump="economics">Explore Global Imbalance Map</button>
-          <button type="button" class="mini-btn" data-jump="acoustic">Compare Micro Wood Physics</button>
-          <button type="button" class="mini-btn" data-jump="bench">View Bench Case Studies</button>
+          <button type="button" id="dismissWelcomeBtn" class="nav-pill active">Explore the Atlas &rarr;</button>
         </div>
       </div>
     </div>
   `;
 
-  const closeOverlay = () => {
+  const close = () => {
     setWelcomeDismissed(true);
-    onDismiss();
+    onDismiss?.();
   };
 
-  container.querySelectorAll('[data-jump]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      closeOverlay();
-      onNavigate(btn.dataset.jump);
-    });
-  });
-
-  container.querySelector('#dismissWelcomeBtn')?.addEventListener('click', closeOverlay);
-  container.querySelector('#welcomeBackdrop')?.addEventListener('click', (e) => {
-    if (e.target.id === 'welcomeBackdrop') closeOverlay();
-  });
-  const onKey = (e) => {
-    if (e.key === 'Escape' && overlayOpen) {
-      window.removeEventListener('keydown', onKey);
-      closeOverlay();
-    }
-  };
-  window.addEventListener('keydown', onKey);
+  document.getElementById('welcomeBackdrop')?.addEventListener('click', close);
 }
