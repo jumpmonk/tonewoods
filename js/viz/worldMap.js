@@ -53,6 +53,7 @@ export function renderWorldMap(canvas, speciesList, options) {
   } = options || {};
 
   const { w, h, dpr } = syncCanvasToDisplay(canvas, 440 / 1040, 1280);
+  canvas._logicalSize = { w, h };
   const ctx = canvas.getContext('2d');
   ctx.save();
   ctx.scale(dpr, dpr);

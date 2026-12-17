@@ -64,7 +64,7 @@ export function renderSupplyChainArcs(ctx, buildAnalysis, workshop, viewport, w,
         drawPolyline(ctx, route.seaWaypoints, viewport, w, h, item.isUncertain, segments);
       }
       for (const leg of route.landLegs || []) {
-        ctx.lineWidth = isHovered ? 2.4 : 1.4;
+        ctx.lineWidth = isHovered ? 2.8 : 1.9;
         drawPolyline(ctx, leg, viewport, w, h, true, segments);
       }
 

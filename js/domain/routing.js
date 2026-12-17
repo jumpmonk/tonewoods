@@ -14,6 +14,7 @@ const IMPORT_PORTS = {
   us_la: { name: 'Port of Los Angeles', lat: 33.7, lon: -118.3, coast: 'us_west' },
   us_east: { name: 'Port of Newark / Savannah', lat: 36.5, lon: -76.0, coast: 'us_east' },
   eu: { name: 'Port of Rotterdam', lat: 51.9, lon: 4.1, coast: 'eu' },
+  eu_med: { name: 'Port of Algeciras / Valencia', lat: 37.5, lon: -2.5, coast: 'eu' },
   asia: { name: 'Port of Tokyo', lat: 35.5, lon: 139.8, coast: 'asia' }
 };
 

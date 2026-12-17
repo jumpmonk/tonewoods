@@ -12,6 +12,18 @@ function pointInPoly(lon, lat, poly) {
   return inside;
 }
 
+function getLogicalMouse(canvas, e) {
+  const rect = canvas.getBoundingClientRect();
+  const sz = canvas._logicalSize || { w: canvas.clientWidth || rect.width, h: canvas.clientHeight || rect.height };
+  const borderX = (rect.width - (canvas.clientWidth || rect.width)) * 0.5;
+  const borderY = (rect.height - (canvas.clientHeight || rect.height)) * 0.5;
+  const cssX = e.clientX - rect.left - borderX;
+  const cssY = e.clientY - rect.top - borderY;
+  const scaleX = sz.w / (canvas.clientWidth || rect.width || 1);
+  const scaleY = sz.h / (canvas.clientHeight || rect.height || 1);
+  return { sx: cssX * scaleX, sy: cssY * scaleY, w: sz.w, h: sz.h, rect };
+}
+
 function distToSeg(px, py, x1, y1, x2, y2) {
   const dx = x2 - x1;
   const dy = y2 - y1;
@@ -22,9 +34,7 @@ function distToSeg(px, py, x1, y1, x2, y2) {
 }
 
 function findNearestArc(canvas, e, arcHits, maxDist = 8) {
-  const rect = canvas.getBoundingClientRect();
-  const sx = (e.clientX - rect.left) * ((canvas.id === 'worldMapCanvas' ? 1040 : canvas.width) / rect.width);
-  const sy = (e.clientY - rect.top) * ((canvas.id === 'worldMapCanvas' ? 440 : canvas.height) / rect.height);
+  const { sx, sy, rect } = getLogicalMouse(canvas, e);
   let nearest = null;
   let best = maxDist;
   for (const arc of arcHits || []) {
@@ -75,10 +85,8 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
   mapCanvas?.addEventListener('click', (e) => {
     if (movedPx > 5) return;
     if (state.build.pickingShopOnMap || e.shiftKey) {
-      const rect = mapCanvas.getBoundingClientRect();
-      const sx = (e.clientX - rect.left) * (1040 / rect.width);
-      const sy = (e.clientY - rect.top) * (440 / rect.height);
-      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, 1040, 440);
+      const { sx, sy, w, h } = getLogicalMouse(mapCanvas, e);
+      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, w, h);
       onSelectWorkshopCoords?.(Number(lat.toFixed(3)), Number(lon.toFixed(3)));
     }
   });
@@ -132,9 +140,7 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
   mapCanvas?.addEventListener('touchend', () => { dragging = false; });
 
   const findNearest = (canvas, e, hits, maxDist) => {
-    const rect = canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * ((canvas.id === 'worldMapCanvas' ? 1040 : canvas.width) / rect.width);
-    const sy = (e.clientY - rect.top) * ((canvas.id === 'worldMapCanvas' ? 440 : canvas.height) / rect.height);
+    const { sx, sy, rect } = getLogicalMouse(canvas, e);
     let nearest = null;
     let best = maxDist;
     for (const h of hits) {
@@ -150,10 +156,8 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
   mapCanvas?.addEventListener('mousemove', (e) => {
     if (dragging) return mapTooltip?.classList.add('hidden');
     if (state.build.pickingShopOnMap && mapTooltip) {
-      const rect = mapCanvas.getBoundingClientRect();
-      const sx = (e.clientX - rect.left) * (1040 / rect.width);
-      const sy = (e.clientY - rect.top) * (440 / rect.height);
-      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, 1040, 440);
+      const { sx, sy, w, h, rect } = getLogicalMouse(mapCanvas, e);
+      const { lon, lat } = screenToLonLat(sx, sy, state.viewport, w, h);
       mapTooltip.innerHTML = `<strong>Set Custom Workshop</strong><br/>${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
       mapTooltip.style.left = `${Math.min(rect.width - 180, e.clientX - rect.left + 12)}px`;
       mapTooltip.style.top = `${Math.max(8, e.clientY - rect.top - 12)}px`;
@@ -205,10 +209,8 @@ export function bindCanvasInteractions(els, state, onRenderAll, onRenderCharts, 
       }
       if (dirty) onRenderCharts();
       if (state.showBiomes && mapTooltip) {
-        const rect2 = mapCanvas.getBoundingClientRect();
-        const sx2 = (e.clientX - rect2.left) * (mapCanvas.width / rect2.width);
-        const sy2 = (e.clientY - rect2.top) * (mapCanvas.height / rect2.height);
-        const { lon, lat } = screenToLonLat(sx2, sy2, state.viewport, 1040, 440);
+        const { sx: sx2, sy: sy2, w: w2, h: h2, rect: rect2 } = getLogicalMouse(mapCanvas, e);
+        const { lon, lat } = screenToLonLat(sx2, sy2, state.viewport, w2, h2);
         const hitBiome = REGIONAL_BIOMES.find((b) => pointInPoly(lon, lat, b.polygon));
         if (hitBiome) {
           mapTooltip.innerHTML = `<strong>${hitBiome.name}</strong><br/><span class="muted">${hitBiome.region}</span><br/>${hitBiome.climate}`;

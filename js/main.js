@@ -3,7 +3,7 @@ import { renderClimateEpochsView } from './viz/climateEpochsView.js';
 import { fetchOriginForestWeather } from './domain/forestWeather.js';
 import { getCitesTooltip } from './domain/citesInfo.js';
 import { computeAcousticMetrics, relativePlateThickness } from './domain/acoustics.js';
-import { filterSpecies } from './domain/spatial.js';
+import { filterSpecies, lonLatToWorldNorm } from './domain/spatial.js';
 import { analyzeGuitarBuild } from './domain/buildAnalysis.js';
 import { WORKSHOP_PRESETS, resolveWorkshop } from './domain/workshops.js';
 import { SAMPLE_BUILDS, getAllBuilds, saveUserBuild, deleteUserBuild } from './domain/buildStore.js';
@@ -403,15 +403,29 @@ document.getElementById('fitBuildMapBtn')?.addEventListener('click', () => {
   for (const item of analysis.items) {
     for (const p of item.points || []) pts.push(p);
   }
-  const lats = pts.map((p) => p.lat);
-  const lons = pts.map((p) => p.lon);
-  const minLat = Math.min(...lats);
-  const maxLat = Math.max(...lats);
-  const minLon = Math.min(...lons);
-  const maxLon = Math.max(...lons);
-  const span = Math.max(25, maxLon - minLon, (maxLat - minLat) * 1.6);
-  const zoom = Math.max(1.35, Math.min(4.2, Math.log2(320 / span)));
-  state.viewport = { centerLon: (minLon + maxLon) * 0.5, centerLat: (minLat + maxLat) * 0.5, zoom };
+  const norms = pts.map((p) => lonLatToWorldNorm(p.lon, p.lat));
+  const minX = Math.min(...norms.map((n) => n.x));
+  const maxX = Math.max(...norms.map((n) => n.x));
+  const minY = Math.min(...norms.map((n) => n.y));
+  const maxY = Math.max(...norms.map((n) => n.y));
+
+  const rect = els.mapCanvas?.getBoundingClientRect();
+  const cw = Math.max(800, rect?.width || 1280);
+  const ch = Math.max(320, rect?.height || 520);
+
+  const spanX = Math.max(0.06, maxX - minX);
+  const spanY = Math.max(0.05, maxY - minY);
+  const zoomX = Math.log2((cw * 0.82) / (256 * spanX));
+  const zoomY = Math.log2((ch * 0.78) / (256 * spanY));
+  const zoom = Math.max(2.05, Math.min(5.2, Math.min(zoomX, zoomY)));
+
+  const midX = (minX + maxX) * 0.5;
+  const midY = (minY + maxY) * 0.5;
+  const centerLon = midX * 360 - 180;
+  const n = Math.PI - 2 * Math.PI * midY;
+  const centerLat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+
+  state.viewport = { centerLon, centerLat, zoom };
   renderChartsOnly();
 });
 
