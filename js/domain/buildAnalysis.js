@@ -2,114 +2,130 @@ import { computeAcousticMetrics, relativePlateThickness } from './acoustics.js';
 
 export const WORKSHOP_PORTLAND = { name: 'Portland, OR', lat: 45.5152, lon: -122.6784 };
 
-// Typical finished mass (kg) & raw billet yield factor per guitar component
 export const BUILD_SLOTS = [
-  { key: 'top', label: 'Soundboard', finishedKg: 0.42, yieldRatio: 0.30 },
-  { key: 'backSides', label: 'Back & Sides', finishedKg: 0.68, yieldRatio: 0.32 },
-  { key: 'neck', label: 'Neck', finishedKg: 0.55, yieldRatio: 0.35 },
-  { key: 'fretboardBridge', label: 'Fingerboard & Bridge', finishedKg: 0.32, yieldRatio: 0.28 },
-  { key: 'purfling', label: 'Binding & Purfling', finishedKg: 0.12, yieldRatio: 0.25 }
+  { key: 'top', label: 'Soundboard', rawBilletKg: 0.72 },
+  { key: 'backSides', label: 'Back & Sides', rawBilletKg: 2.45 },
+  { key: 'neck', label: 'Neck', rawBilletKg: 1.85 },
+  { key: 'fingerboard', label: 'Fingerboard', rawBilletKg: 0.42 },
+  { key: 'bridge', label: 'Bridge', rawBilletKg: 0.16 },
+  { key: 'binding', label: 'Binding', rawBilletKg: 0.14 },
+  { key: 'purfling', label: 'Purfling & Rosette', rawBilletKg: 0.08 }
 ];
 
-// Emission factors in kg CO2e per metric-ton-km (DEFRA / GLEC freight benchmarks)
-const FREIGHT_KG_CO2_PER_TON_KM = {
-  sea: 0.016,
-  air: 0.602
+const CITES_SEVERITY = {
+  None: 0,
+  'Appendix II': 1,
+  'Precautionary (App. I/II)': 2,
+  'Appendix I': 3
 };
 
 export function haversineKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
-  const r = 6371.0;
+  const r = 6371;
   const dLat = toRad(lat2 - lat1);
   const dLon = toRad(lon2 - lon1);
   const a =
-    Math.sin(dLat * 0.5) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon * 0.5) ** 2;
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return 2 * r * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function getCandidateOrigins(species) {
-  const pts = species?.occurrences || [];
-  if (!pts.length) return [{ lat: 45.5, lon: -122.6 }];
-  if (species.is_abstraction) return pts.slice(0, 4);
+export function analyzeGuitarBuild(selection, speciesById, options = {}) {
+  const workshop = options.workshop || WORKSHOP_PORTLAND;
+  const freight = options.freight || 'sea';
+  const salvaged = options.salvaged || {};
+  const emissionFactor = freight === 'air' ? 0.602 : 0.016;
 
-  const avgLat = pts.reduce((s, p) => s + p.lat, 0) / pts.length;
-  const avgLon = pts.reduce((s, p) => s + p.lon, 0) / pts.length;
-  return [{ lat: avgLat, lon: avgLon }];
-}
-
-export function analyzeSlot(species, slotCfg, options = {}) {
-  const { workshop = WORKSHOP_PORTLAND, freight = 'sea', salvaged = false } = options;
-  const origins = getCandidateOrigins(species);
-  const distances = origins.map((o) => haversineKm(o.lat, o.lon, workshop.lat, workshop.lon));
-  const minKm = Math.min(...distances);
-  const maxKm = Math.max(...distances);
-
-  const rawBilletKg = slotCfg.finishedKg / slotCfg.yieldRatio;
-  // Biogenic carbon stored in finished instrument (~50% dry mass C * 44/12 CO2/C)
-  const storedCo2Kg = slotCfg.finishedKg * 0.5 * (44 / 12);
-
-  const ef = FREIGHT_KG_CO2_PER_TON_KM[freight] || FREIGHT_KG_CO2_PER_TON_KM.sea;
-  const minShipCo2 = (rawBilletKg / 1000) * minKm * ef;
-  const maxShipCo2 = (rawBilletKg / 1000) * maxKm * ef;
-
-  const effectiveRotation = salvaged ? 0 : species.rotation_years || 60;
-  const acoustics = computeAcousticMetrics(species.density_kg_m3, species.youngs_modulus_gpa);
-
-  return {
-    slotKey: slotCfg.key,
-    slotLabel: slotCfg.label,
-    species,
-    origins,
-    minKm,
-    maxKm,
-    rawBilletKg,
-    storedCo2Kg,
-    minShipCo2,
-    maxShipCo2,
-    effectiveRotation,
-    acoustics,
-    isUncertain: Boolean(species.is_abstraction || origins.length > 1)
-  };
-}
-
-export function analyzeGuitarBuild(selectionMap, speciesById, options = {}) {
   const items = [];
+  let minShipCo2 = 0;
+  let maxShipCo2 = 0;
+  let totalStoredCo2 = 0;
+  const citesFlags = [];
+  const highGovFlags = [];
+
   for (const slot of BUILD_SLOTS) {
-    const sp = speciesById.get(selectionMap[slot.key]);
+    const spId = selection[slot.key];
+    if (!spId || spId === 'none') continue;
+    const sp = speciesById.get(spId);
     if (!sp) continue;
-    items.push(analyzeSlot(sp, slot, { ...options, salvaged: Boolean(options.salvaged?.[slot.key]) }));
+
+    const isSalvaged = Boolean(salvaged[slot.key]);
+    const points = isSalvaged
+      ? [{ lat: workshop.lat, lon: workshop.lon }]
+      : sp.occurrences?.length
+        ? sp.occurrences
+        : [{ lat: workshop.lat, lon: workshop.lon }];
+
+    const distances = points.map((pt) => haversineKm(pt.lat, pt.lon, workshop.lat, workshop.lon));
+    const minKm = Math.min(...distances);
+    const maxKm = Math.max(...distances);
+
+    const minPartCo2 = (slot.rawBilletKg / 1000) * minKm * emissionFactor;
+    const maxPartCo2 = (slot.rawBilletKg / 1000) * maxKm * emissionFactor;
+    minShipCo2 += minPartCo2;
+    maxShipCo2 += maxPartCo2;
+
+    const finishedRatio = slot.key === 'top' ? 0.30 : 0.32;
+    const storedCo2 = slot.rawBilletKg * finishedRatio * 0.5 * (44 / 12);
+    totalStoredCo2 += storedCo2;
+
+    const effectiveRotation = isSalvaged ? 0 : sp.rotation_years;
+
+    if ((CITES_SEVERITY[sp.cites] || 0) > 0) {
+      citesFlags.push({ slot: slot.label, species: sp });
+    }
+    if (sp.governance_risk === 'High') {
+      highGovFlags.push({ slot: slot.label, species: sp });
+    }
+
+    items.push({
+      slot: slot.key,
+      label: slot.label,
+      species: sp,
+      rawBilletKg: slot.rawBilletKg,
+      minKm,
+      maxKm,
+      minPartCo2,
+      maxPartCo2,
+      storedCo2,
+      effectiveRotation,
+      isUncertain: Boolean(sp.is_abstraction) && !isSalvaged,
+      points
+    });
   }
 
-  const totalStoredCo2 = items.reduce((s, x) => s + x.storedCo2Kg, 0);
-  const minShipCo2 = items.reduce((s, x) => s + x.minShipCo2, 0);
-  const maxShipCo2 = items.reduce((s, x) => s + x.maxShipCo2, 0);
   const totalBilletKg = items.reduce((s, x) => s + x.rawBilletKg, 0);
-  const weightedRotation = totalBilletKg > 0
-    ? Math.round(items.reduce((s, x) => s + x.rawBilletKg * x.effectiveRotation, 0) / totalBilletKg)
-    : 0;
-  const maxRotation = weightedRotation;
+  const maxRotation =
+    totalBilletKg > 0
+      ? Math.round(items.reduce((s, x) => s + x.rawBilletKg * x.effectiveRotation, 0) / totalBilletKg)
+      : 0;
 
-  const citesFlags = items.filter((x) => x.species.cites !== 'None');
-  const highGovFlags = items.filter((x) => x.species.governance_risk === 'High');
+  const topSp = selection.top && selection.top !== 'none' ? speciesById.get(selection.top) : null;
+  const backSp = selection.backSides && selection.backSides !== 'none' ? speciesById.get(selection.backSides) : null;
+  const sitkaSp = speciesById.get('sitka_spruce');
 
-  const topItem = items.find((x) => x.slotKey === 'top');
-  const backItem = items.find((x) => x.slotKey === 'backSides');
-  const topVsSitkaThick = topItem ? relativePlateThickness(topItem.acoustics.soundSpeedMs, 5196.2) : 1.0;
-  const radiationContrast =
-    topItem && backItem ? topItem.acoustics.radiationRatio / backItem.acoustics.radiationRatio : 1.0;
+  let radiationContrast = 1.0;
+  let topVsSitkaThick = 1.0;
+
+  if (topSp && backSp) {
+    const mTop = computeAcousticMetrics(topSp.density_kg_m3, topSp.youngs_modulus_gpa);
+    const mBack = computeAcousticMetrics(backSp.density_kg_m3, backSp.youngs_modulus_gpa);
+    radiationContrast = mTop.radiationRatio / mBack.radiationRatio;
+    if (sitkaSp) {
+      const mSitka = computeAcousticMetrics(sitkaSp.density_kg_m3, sitkaSp.youngs_modulus_gpa);
+      topVsSitkaThick = relativePlateThickness(mTop.soundSpeedMs, mSitka.soundSpeedMs);
+    }
+  }
 
   return {
     items,
-    totalStoredCo2,
     minShipCo2,
     maxShipCo2,
-    netCo2Min: minShipCo2 - totalStoredCo2,
-    netCo2Max: maxShipCo2 - totalStoredCo2,
+    totalStoredCo2,
     maxRotation,
     citesFlags,
     highGovFlags,
-    topVsSitkaThick,
-    radiationContrast
+    radiationContrast,
+    topVsSitkaThick
   };
 }

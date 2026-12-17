@@ -21,12 +21,15 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
   ).join('');
 
   const slotRowsHtml = BUILD_SLOTS.map((slot) => {
-    const opts = allSpecies
-      .map(
-        (sp) =>
-          `<option value="${sp.id}" ${selection[slot.key] === sp.id ? 'selected' : ''}>${sp.common_name}</option>`
-      )
-      .join('');
+    const noneOpt = `<option value="none" ${!selection[slot.key] || selection[slot.key] === 'none' ? 'selected' : ''}>None</option>`;
+    const opts =
+      noneOpt +
+      allSpecies
+        .map(
+          (sp) =>
+            `<option value="${sp.id}" ${selection[slot.key] === sp.id ? 'selected' : ''}>${sp.common_name}</option>`
+        )
+        .join('');
     const checked = salvaged[slot.key] ? 'checked' : '';
     return `
       <div class="build-slot">

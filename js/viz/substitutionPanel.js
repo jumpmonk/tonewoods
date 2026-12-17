@@ -21,7 +21,7 @@ export function renderSubstitutionPanel(container, allSpecies, speciesById, buil
   const sameRoleOnly = buildState.subSameRole !== false;
   const matches = findAcousticSubstitutes(targetSp, allSpecies, { sameRoleOnly, limit: 4 });
 
-  const slotTabs = BUILD_SLOTS.filter((s) => s.key !== 'purfling')
+  const slotTabs = BUILD_SLOTS.filter((s) => s.key !== 'purfling' && s.key !== 'binding')
     .map(
       (s) =>
         `<button type="button" class="seg-btn ${activeSlot === s.key ? 'active' : ''}" data-sub-slot="${s.key}">${s.label}</button>`

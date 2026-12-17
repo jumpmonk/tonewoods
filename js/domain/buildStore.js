@@ -10,10 +10,20 @@ export const SAMPLE_BUILDS = [
       top: 'mottled_redwood',
       backSides: 'flamed_oregon_myrtle',
       neck: 'mahogany_unspecified',
-      fretboardBridge: 'gaboon_ebony',
+      fingerboard: 'gaboon_ebony',
+      bridge: 'rosewood_unspecified',
+      binding: 'gaboon_ebony',
       purfling: 'pear_unspecified'
     },
-    salvaged: { top: true, backSides: true, neck: false, fretboardBridge: false, purfling: true },
+    salvaged: {
+      top: true,
+      backSides: true,
+      neck: false,
+      fingerboard: false,
+      bridge: false,
+      binding: false,
+      purfling: true
+    },
     freight: 'sea',
     workshop: { presetId: 'portland', name: 'Portland, OR', lat: 45.5152, lon: -122.6784 }
   },
@@ -26,20 +36,48 @@ export const SAMPLE_BUILDS = [
       top: 'carpathian_spruce',
       backSides: 'east_indian_rosewood',
       neck: 'mahogany_unspecified',
-      fretboardBridge: 'doussie',
+      fingerboard: 'gaboon_ebony',
+      bridge: 'doussie',
+      binding: 'gaboon_ebony',
       purfling: 'pear_unspecified'
     },
-    salvaged: { top: false, backSides: false, neck: false, fretboardBridge: false, purfling: true },
+    salvaged: {
+      top: false,
+      backSides: false,
+      neck: false,
+      fingerboard: false,
+      bridge: false,
+      binding: false,
+      purfling: true
+    },
     freight: 'sea',
     workshop: { presetId: 'portland', name: 'Portland, OR', lat: 45.5152, lon: -122.6784 }
   }
 ];
 
+function migrateBuildRecord(b) {
+  const w = { ...(b.woods || {}) };
+  const s = { ...(b.salvaged || {}) };
+  if (w.fretboardBridge && !w.fingerboard) {
+    w.fingerboard = w.fretboardBridge;
+    w.bridge = w.fretboardBridge;
+    s.fingerboard = Boolean(s.fretboardBridge);
+    s.bridge = Boolean(s.fretboardBridge);
+    delete w.fretboardBridge;
+    delete s.fretboardBridge;
+  }
+  if (!w.binding) {
+    w.binding = 'none';
+    s.binding = false;
+  }
+  return { ...b, woods: w, salvaged: s };
+}
+
 export function loadUserBuilds() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.map(migrateBuildRecord) : [];
   } catch {
     return [];
   }

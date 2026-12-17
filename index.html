@@ -150,6 +150,19 @@
       </div>
       <div id="buildView"></div>
       <div id="speciesView" class="hidden">
+        <div class="species-sort-bar">
+          <input type="search" id="speciesSearchInp" placeholder="Filter 84 woods..." />
+          <select id="speciesSortSel" title="Sort species list">
+            <option value="default">Sort: Catalog Order</option>
+            <option value="name">Name (A → Z)</option>
+            <option value="density_asc">Weight: Light → Heavy</option>
+            <option value="density_desc">Weight: Heavy → Light</option>
+            <option value="speed_desc">Sound Speed: Fast → Slow</option>
+            <option value="radiation_desc">Volume Efficiency (R): High → Low</option>
+            <option value="janka_desc">Hardness (Janka): Hard → Soft</option>
+            <option value="rotation_asc">Regrowth: Fast → Slow</option>
+          </select>
+        </div>
         <div id="speciesList" class="species-list"></div>
         <div id="selectedCard" class="selected-card"></div>
       </div>

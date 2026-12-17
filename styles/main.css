@@ -960,3 +960,21 @@ canvas {
 .pillar-box span {
   color: var(--muted);
 }
+
+.species-sort-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.species-sort-bar input,
+.species-sort-bar select {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 0.72rem;
+}

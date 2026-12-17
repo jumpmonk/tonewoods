@@ -3,7 +3,7 @@ from schema import Species
 ABSTRACTION_SPECIES: list[Species] = [
     Species(
         id="pear_unspecified",
-        common_name="Pear (Pyrus spp. — Unverified Origin)",
+        common_name="Pear (Pyrus spp.)",
         scientific_name="Pyrus communis / Pyrus spp.",
         gbif_taxon_key=5362573,
         region="Multi-Region / Uncertain",

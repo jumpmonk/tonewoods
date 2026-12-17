@@ -29,6 +29,8 @@ const state = {
   region: 'all',
   role: 'all',
   cites: 'all',
+  speciesSearch: '',
+  speciesSort: 'default',
   basemap: 'satellite',
   showBiomes: true,
   showArcs: true,
@@ -77,16 +79,49 @@ function applyBuildToState(b) {
   state.selectedId = b.woods.top;
 }
 
+function sortAndSearchSpecies(list) {
+  const q = state.speciesSearch.trim().toLowerCase();
+  const searched = q
+    ? list.filter((s) => s.common_name.toLowerCase().includes(q) || s.scientific_name.toLowerCase().includes(q) || s.region.toLowerCase().includes(q))
+    : [...list];
+
+  const metricOf = (s) => computeAcousticMetrics(s.density_kg_m3, s.youngs_modulus_gpa);
+  const sorters = {
+    name: (a, b) => a.common_name.localeCompare(b.common_name),
+    density_asc: (a, b) => a.density_kg_m3 - b.density_kg_m3,
+    density_desc: (a, b) => b.density_kg_m3 - a.density_kg_m3,
+    speed_desc: (a, b) => metricOf(b).soundSpeedMs - metricOf(a).soundSpeedMs,
+    radiation_desc: (a, b) => metricOf(b).radiationRatio - metricOf(a).radiationRatio,
+    janka_desc: (a, b) => (b.janka_n || 0) - (a.janka_n || 0),
+    rotation_asc: (a, b) => (a.rotation_years || 0) - (b.rotation_years || 0)
+  };
+  const fn = sorters[state.speciesSort];
+  return fn ? searched.sort(fn) : searched;
+}
+
 function renderDetail(filtered) {
-  const active = filtered.find((s) => s.id === state.selectedId) || filtered[0] || null;
+  const listed = sortAndSearchSpecies(filtered);
+  const active = listed.find((s) => s.id === state.selectedId) || listed[0] || null;
   if (active) state.selectedId = active.id;
 
   els.speciesList.innerHTML = '';
-  for (const sp of filtered) {
+  for (const sp of listed) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `species-btn ${sp.id === state.selectedId ? 'active' : ''}`.trim();
-    btn.innerHTML = `<span>${sp.common_name}</span><span class="muted">${sp.region}</span>`;
+    const m = computeAcousticMetrics(sp.density_kg_m3, sp.youngs_modulus_gpa);
+    const subTag = state.speciesSort.startsWith('density')
+      ? `${sp.density_kg_m3} kg/m³`
+      : state.speciesSort === 'speed_desc'
+        ? `${m.soundSpeedMs.toFixed(0)} m/s`
+        : state.speciesSort === 'radiation_desc'
+          ? `R=${m.radiationRatio.toFixed(1)}`
+          : state.speciesSort === 'janka_desc'
+            ? `${(sp.janka_n || 0).toLocaleString()} N`
+            : state.speciesSort === 'rotation_asc'
+              ? `${sp.rotation_years} yrs`
+              : sp.region;
+    btn.innerHTML = `<span>${sp.common_name}</span><span class="muted">${subTag}</span>`;
     btn.addEventListener('click', () => { state.selectedId = sp.id; render(); });
     els.speciesList.appendChild(btn);
   }
@@ -137,7 +172,7 @@ function renderChartsOnly() {
   els.occCountBadge.textContent = `${mapRes.totalPlotted} occurrences`;
   els.mapCanvas?.classList.toggle('pick-mode', Boolean(state.build.pickingShopOnMap));
   state.mapHits = mapRes.hitTargets;
-  const buildIds = new Set(Object.values(state.build.selection));
+  const buildIds = new Set(Object.values(state.build.selection).filter((id) => id && id !== 'none'));
   state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds, { showHulls: state.showHulls, showClimateDrift: state.showClimateDrift });
 }
 
@@ -168,7 +203,7 @@ function render() {
       applyBuildToState(SAMPLE_BUILDS[0]);
       render();
     },
-    onSlotChange: (slot, id) => { state.build.selection[slot] = id; state.selectedId = id; render(); },
+    onSlotChange: (slot, id) => { state.build.selection[slot] = id; if (id !== 'none') state.selectedId = id; render(); },
     onSalvageChange: (slot, val) => { state.build.salvaged[slot] = val; render(); },
     onFreightChange: (mode) => { state.build.freight = mode; render(); },
     onWorkshopPreset: (presetId) => {
@@ -223,6 +258,8 @@ const bindToggle = (id, fn) => document.getElementById(id)?.addEventListener('ch
 bindToggle('regionFilter', (t) => { state.region = t.value; render(); });
 bindToggle('roleFilter', (t) => { state.role = t.value; render(); });
 bindToggle('citesFilter', (t) => { state.cites = t.value; render(); });
+document.getElementById('speciesSearchInp')?.addEventListener('input', (e) => { state.speciesSearch = e.target.value; renderDetail(getFiltered()); });
+document.getElementById('speciesSortSel')?.addEventListener('change', (e) => { state.speciesSort = e.target.value; renderDetail(getFiltered()); });
 bindToggle('biomeToggle', (t) => { state.showBiomes = t.checked; renderChartsOnly(); });
 bindToggle('arcsToggle', (t) => { state.showArcs = t.checked; renderChartsOnly(); });
 bindToggle('hullsToggle', (t) => { state.showHulls = t.checked; renderChartsOnly(); });
