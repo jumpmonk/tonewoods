@@ -79,12 +79,13 @@
             <option value="fingerboard_bridge">Fingerboard &amp; Bridge</option>
             <option value="purfling_rosette">Purfling &amp; Rosette</option>
           </select>
-          <select id="citesFilter" aria-label="CITES Status">
-            <option value="all">All Listings</option>
-            <option value="None">Unlisted</option>
-            <option value="Appendix II">Appendix II</option>
-            <option value="Appendix I">Appendix I</option>
-            <option value="Precautionary (App. I/II)">Precautionary</option>
+          <select id="citesFilter" aria-label="Species Map Filter">
+            <option value="active_build" selected>Active Build Woods Only</option>
+            <option value="all">All Listings (84 Species)</option>
+            <option value="None">CITES: Unlisted</option>
+            <option value="Appendix II">CITES: Appendix II</option>
+            <option value="Appendix I">CITES: Appendix I</option>
+            <option value="Precautionary (App. I/II)">CITES: Precautionary</option>
           </select>
         </div>
         <canvas id="worldMapCanvas" width="1040" height="520"></canvas>

@@ -23,22 +23,23 @@ export function renderWelcomeBanner(container, _onNavigate, onDismiss) {
         <div class="welcome-modal-head">
           <span class="lens-tag" style="padding:0;">THE COST OF SOUND • GLOBAL TONEWOOD ATLAS</span>
         </div>
-        <h2 id="welcomeTitle">Every wooden instrument connects global forest politics with the physics of sound.</h2>
+        <h2 id="welcomeTitle">Explore the history, ecological impact, and material trade-offs of tonewood decisions.</h2>
+        <p class="welcome-subhead" style="margin:4px 0 8px;font-size:0.88rem;font-weight:600;color:var(--accent);">Every wooden instrument connects global forest politics with the physics of sound.</p>
         <p class="welcome-copy">
-          Configure any custom guitar build on the right—including salvaged local woods or unverified-origin billets—to trace its shipping carbon, biogenic carbon balance, CITES trade laws, and acoustic properties simultaneously.
+          From centuries-old old-growth spruces to endangered tropical rosewoods and ebonies, the woods prized by instrument makers sit at the crossroads of ecological scarcity, international trade law, and cellular wood acoustics.
         </p>
         <div class="welcome-pillars">
           <div class="pillar-box">
-            <strong>1. Macro Lens</strong>
-            <span>Maritime port &amp; inland supply chains, Builder’s Bench perspective, 1685–2026 climate &amp; drought epochs, and a 3D global extraction vs. demand map.</span>
+            <strong>Global Supply &amp; Human Toll</strong>
+            <span>Traces maritime shipping routes, CITES treaty protections, illegal logging risks, and generational forest regrowth across 84 tonewoods.</span>
           </div>
           <div class="pillar-box">
-            <strong>2. Micro Lens</strong>
-            <span>Wood weight vs. wave speed chart, era-linked climate drift vectors, coupled top/back resonance, and millimeter plate graduation.</span>
+            <strong>340 Years of Climate &amp; Trade</strong>
+            <span>Maps how shifting climates, industrial extraction, resource depletion, and global demand asymmetry have reshaped forest availability since 1685.</span>
           </div>
           <div class="pillar-box">
-            <strong>3. Synthesis &amp; Catalog</strong>
-            <span>Real-world Portland guitar case studies, an acoustic-twin &amp; low-impact substitution finder, and an 84-species CITES &amp; governance reference.</span>
+            <strong>Climate Shifts &amp; Alternatives</strong>
+            <span>Illustrates how changing climate alters wood properties over time—and highlights lower-impact species that offer comparable acoustic traits.</span>
           </div>
         </div>
         <div class="welcome-actions">

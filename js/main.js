@@ -35,7 +35,7 @@ const state = {
   hoveredArcKey: null,
   region: 'all',
   role: 'all',
-  cites: 'all',
+  cites: 'active_build',
   speciesSearch: '',
   speciesSort: 'default',
   basemap: 'satellite',
@@ -738,6 +738,7 @@ async function init() {
   state.econData = await econRes.json();
   state.allSpecies = Array.isArray(json.species) ? json.species : [];
   state.speciesById = new Map(state.allSpecies.map((s) => [s.id, s]));
+  if (els.citesFilter) els.citesFilter.value = state.cites;
   render();
 }
 

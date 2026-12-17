@@ -2153,3 +2153,20 @@ canvas {
     margin-top: 4px;
   }
 }
+
+/* Plain-English 1-sentence build takeaway banner */
+.build-takeaway-banner {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.build-takeaway-banner strong {
+  color: #ffffff;
+}
