@@ -1,3 +1,4 @@
+import { renderBenchPerspective } from './viz/benchPerspective.js';
 import { renderClimateEpochsView } from './viz/climateEpochsView.js';
 import { fetchOriginForestWeather } from './domain/forestWeather.js';
 import { getCitesTooltip } from './domain/citesInfo.js';
@@ -40,6 +41,7 @@ const state = {
   basemap: 'satellite',
   showBiomes: true,
   showArcs: true,
+  supplyProjection: 'map',
   showHulls: false,
   showClimateDrift: true,
   viewport: { ...DEFAULT_VIEWPORT },
@@ -211,23 +213,29 @@ const getAnalysis = () => analyzeGuitarBuild(state.build.selection, state.specie
 
 function renderChartsOnly() {
   const filtered = getFiltered();
-  const mapRes = renderWorldMap(els.mapCanvas, filtered, {
-    selectedId: state.selectedId,
-    hoveredId: state.hoveredId,
-    basemap: state.basemap,
-    showBiomes: state.showBiomes,
-    showArcs: state.showArcs,
-    hoveredArcKey: state.hoveredArcKey,
-    spotlightActive: Date.now() < state.spotlightUntil,
-    buildAnalysis: getAnalysis(),
-    workshop: resolveWorkshop(state.build.workshop),
-    viewport: state.viewport,
-    onTileLoad: () => renderChartsOnly()
-  });
-  els.occCountBadge.textContent = `${mapRes.totalPlotted} occurrences`;
-  els.mapCanvas?.classList.toggle('pick-mode', Boolean(state.build.pickingShopOnMap));
-  state.mapHits = mapRes.hitTargets;
-  state.arcHits = mapRes.arcHits || [];
+  if (state.supplyProjection === 'bench') {
+    renderBenchPerspective(els.mapCanvas, getAnalysis(), resolveWorkshop(state.build.workshop));
+    state.mapHits = [];
+    state.arcHits = [];
+  } else {
+    const mapRes = renderWorldMap(els.mapCanvas, filtered, {
+      selectedId: state.selectedId,
+      hoveredId: state.hoveredId,
+      basemap: state.basemap,
+      showBiomes: state.showBiomes,
+      showArcs: state.showArcs,
+      hoveredArcKey: state.hoveredArcKey,
+      spotlightActive: Date.now() < state.spotlightUntil,
+      buildAnalysis: getAnalysis(),
+      workshop: resolveWorkshop(state.build.workshop),
+      viewport: state.viewport,
+      onTileLoad: () => renderChartsOnly()
+    });
+    els.occCountBadge.textContent = `${mapRes.totalPlotted} occurrences`;
+    els.mapCanvas?.classList.toggle('pick-mode', Boolean(state.build.pickingShopOnMap));
+    state.mapHits = mapRes.hitTargets;
+    state.arcHits = mapRes.arcHits || [];
+  }
   const buildIds = new Set(Object.values(state.build.selection).filter((id) => id && id !== 'none'));
   state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds, { showHulls: state.showHulls, showClimateDrift: state.showClimateDrift, climateYear: state.climateYear });
   const acSlider = document.getElementById('acousticEpochSlider');
@@ -337,6 +345,18 @@ const satBtn = document.getElementById('baseSatBtn');
 const topoBtn = document.getElementById('baseTopoBtn');
 satBtn?.addEventListener('click', () => { state.basemap = 'satellite'; satBtn.classList.add('active'); topoBtn?.classList.remove('active'); renderChartsOnly(); });
 topoBtn?.addEventListener('click', () => { state.basemap = 'topo'; topoBtn.classList.add('active'); satBtn?.classList.remove('active'); renderChartsOnly(); });
+document.getElementById('projMapBtn')?.addEventListener('click', () => {
+  state.supplyProjection = 'map';
+  document.getElementById('projMapBtn')?.classList.add('active');
+  document.getElementById('projBenchBtn')?.classList.remove('active');
+  renderChartsOnly();
+});
+document.getElementById('projBenchBtn')?.addEventListener('click', () => {
+  state.supplyProjection = 'bench';
+  document.getElementById('projBenchBtn')?.classList.add('active');
+  document.getElementById('projMapBtn')?.classList.remove('active');
+  renderChartsOnly();
+});
 document.getElementById('zoomInMapBtn')?.addEventListener('click', () => { state.viewport.zoom = Math.min(5.5, state.viewport.zoom + 0.45); renderChartsOnly(); });
 document.getElementById('zoomOutMapBtn')?.addEventListener('click', () => { state.viewport.zoom = Math.max(1.1, state.viewport.zoom - 0.45); renderChartsOnly(); });
 document.getElementById('resetMapBtn')?.addEventListener('click', () => { state.viewport = { ...DEFAULT_VIEWPORT }; renderChartsOnly(); });
