@@ -5,7 +5,6 @@ export const SAMPLE_BUILDS = [
     id: 'sample_redwood_myrtle',
     isSample: true,
     name: 'Sample 1: Mottled Redwood / Myrtle',
-    specs: 'Asymmetrical • Radial Bracing • Multi-Scale 25.34" / 24.9"',
     woods: {
       top: 'mottled_redwood',
       backSides: 'flamed_oregon_myrtle',
@@ -32,7 +31,6 @@ export const SAMPLE_BUILDS = [
     id: 'sample_carpathian_eir',
     isSample: true,
     name: 'Sample 2: Carpathian / EIR / Doussié',
-    specs: 'Asymmetrical • Radial Bracing • Multi-Scale 25.34" / 24.9"',
     woods: {
       top: 'carpathian_spruce',
       backSides: 'east_indian_rosewood',
@@ -96,7 +94,6 @@ export function saveUserBuild(buildObj) {
     id,
     isSample: false,
     name: (buildObj.name || '').trim() || 'Custom Instrument',
-    specs: (buildObj.specs || '').trim() || 'Custom Luthier Build',
     woods: { ...buildObj.woods },
     salvaged: { ...buildObj.salvaged },
     freight: buildObj.freight || 'sea',

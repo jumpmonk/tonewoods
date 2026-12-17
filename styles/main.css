@@ -1176,3 +1176,18 @@ canvas {
 
 .pivot-ticks-track { height: 26px; }
 .pivot-tick-low { top: 13px; border-top-style: dashed; }
+
+.welcome-modal h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.save-bar {
+  margin-bottom: 8px;
+}
+
+.shop-details {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}

@@ -36,7 +36,6 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
   const freight = options.freight || 'sea';
   const provenance = options.provenance || 'vetted';
   const salvaged = options.salvaged || {};
-  const emissionFactor = freight === 'air' ? 0.602 : 0.016;
 
   const items = [];
   let minShipCo2 = 0;
@@ -59,19 +58,29 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
         : [{ lat: workshop.lat, lon: workshop.lon }];
 
     const routes = points.map((pt) => buildSupplyRoute(pt, workshop, sp.region, freight));
-    const routeDistance = (rt) => {
+    const polyKm = (pts) => {
       let km = 0;
-      for (let i = 1; i < rt.waypoints.length; i++) {
-        km += haversineKm(rt.waypoints[i - 1].lat, rt.waypoints[i - 1].lon, rt.waypoints[i].lat, rt.waypoints[i].lon);
+      for (let i = 1; i < pts.length; i++) {
+        km += haversineKm(pts[i - 1].lat, pts[i - 1].lon, pts[i].lat, pts[i].lon);
       }
       return km;
     };
-    const distances = routes.map(routeDistance);
-    const minKm = Math.min(...distances);
-    const maxKm = Math.max(...distances);
-
-    const minPartCo2 = (slot.rawBilletKg / 1000) * minKm * emissionFactor;
-    const maxPartCo2 = (slot.rawBilletKg / 1000) * maxKm * emissionFactor;
+    const routeStats = routes.map((rt) => {
+      if (freight === 'air') {
+        const km = polyKm(rt.waypoints);
+        return { km, co2: (slot.rawBilletKg / 1000) * km * 0.602 };
+      }
+      const seaKm = polyKm(rt.seaWaypoints);
+      const landKm = (rt.landLegs || []).reduce((sum, leg) => sum + polyKm(leg), 0);
+      return {
+        km: seaKm + landKm,
+        co2: (slot.rawBilletKg / 1000) * (seaKm * 0.016 + landKm * 0.055)
+      };
+    });
+    const minKm = Math.min(...routeStats.map((r) => r.km));
+    const maxKm = Math.max(...routeStats.map((r) => r.km));
+    const minPartCo2 = Math.min(...routeStats.map((r) => r.co2));
+    const maxPartCo2 = Math.max(...routeStats.map((r) => r.co2));
     minShipCo2 += minPartCo2;
     maxShipCo2 += maxPartCo2;
 

@@ -3,19 +3,19 @@ const EXPORT_PORTS = {
   Madagascar: { name: 'Toamasina', lat: -18.15, lon: 49.4, basin: 'indian' },
   'West & Central Africa': { name: 'Douala / Libreville', lat: 2.2, lon: 9.5, basin: 'east_atlantic' },
   'Amazon & Neotropics': { name: 'Santos / Belém', lat: -12.0, lon: -42.0, basin: 'west_atlantic' },
-  'Europe & Alps': { name: 'Constanța / Rotterdam', lat: 48.0, lon: 12.0, basin: 'europe' },
+  'Europe & Alps': { name: 'Rotterdam / Constanța', lat: 51.9, lon: 4.1, basin: 'europe' },
   'Pacific & Oceania': { name: 'Honolulu / Burnie', lat: 5.0, lon: 155.0, basin: 'pacific' },
   'Pacific Northwest': { name: 'Local Mill / Portland', lat: 45.5, lon: -122.7, basin: 'local_na' },
   'Eastern North America': { name: 'Appalachian Rail/Road', lat: 40.5, lon: -78.5, basin: 'local_na' }
 };
 
-const IMPORT_PORTS = [
-  { name: 'Port of Portland / Seattle', lat: 46.2, lon: -124.0, coast: 'us_west' },
-  { name: 'Port of Los Angeles', lat: 33.7, lon: -118.3, coast: 'us_west' },
-  { name: 'Port of Newark / Savannah', lat: 36.5, lon: -76.0, coast: 'us_east' },
-  { name: 'Port of Rotterdam', lat: 51.9, lon: 4.1, coast: 'eu' },
-  { name: 'Port of Tokyo', lat: 35.5, lon: 139.8, coast: 'asia' }
-];
+const IMPORT_PORTS = {
+  us_west: { name: 'Port of Portland / Seattle', lat: 46.2, lon: -124.0, coast: 'us_west' },
+  us_la: { name: 'Port of Los Angeles', lat: 33.7, lon: -118.3, coast: 'us_west' },
+  us_east: { name: 'Port of Newark / Savannah', lat: 36.5, lon: -76.0, coast: 'us_east' },
+  eu: { name: 'Port of Rotterdam', lat: 51.9, lon: 4.1, coast: 'eu' },
+  asia: { name: 'Port of Tokyo', lat: 35.5, lon: 139.8, coast: 'asia' }
+};
 
 const PANAMA = { lat: 9.1, lon: -79.7 };
 const GIBRALTAR = { lat: 35.9, lon: -5.6 };
@@ -27,8 +27,18 @@ function degDist(a, b) {
   return Math.hypot(a.lat - b.lat, a.lon - b.lon);
 }
 
-function nearestImportPort(workshop) {
-  return IMPORT_PORTS.reduce((best, p) => (degDist(p, workshop) < degDist(best, workshop) ? p : best));
+function selectImportPort(workshop, expBasin) {
+  // North American workshops: European & African specialty hardwoods enter via USFWS CITES ports
+  // on the US East Coast (Newark/Savannah) and move west by intermodal rail/LTL truck.
+  if (workshop.lon < -50 && workshop.lat > 20) {
+    if (expBasin === 'europe' || expBasin === 'east_atlantic') {
+      return IMPORT_PORTS.us_east;
+    }
+    if (workshop.lon > -100) return IMPORT_PORTS.us_east;
+    return workshop.lat < 37 ? IMPORT_PORTS.us_la : IMPORT_PORTS.us_west;
+  }
+  const candidates = Object.values(IMPORT_PORTS);
+  return candidates.reduce((best, p) => (degDist(p, workshop) < degDist(best, workshop) ? p : best));
 }
 
 function interpolateGreatCircle(p1, p2, steps = 14) {
@@ -64,25 +74,39 @@ function interpolateGreatCircle(p1, p2, steps = 14) {
 
 export function buildSupplyRoute(origin, workshop, region, freight = 'sea') {
   if (degDist(origin, workshop) < 0.8) {
-    return { waypoints: [origin, workshop], seaWaypoints: [], landLegs: [[origin, workshop]] };
+    return {
+      waypoints: [origin, workshop],
+      seaWaypoints: [],
+      landLegs: [[origin, workshop]],
+      summary: 'Local regional haul'
+    };
   }
 
   if (freight === 'air') {
     const gc = interpolateGreatCircle(origin, workshop, 18);
-    return { waypoints: gc, seaWaypoints: gc, landLegs: [] };
+    return {
+      waypoints: gc,
+      seaWaypoints: gc,
+      landLegs: [],
+      summary: 'Direct air cargo'
+    };
   }
 
-  // Domestic North America overland haul
   if (
     (region === 'Pacific Northwest' || region === 'Eastern North America') &&
     workshop.lon < -50 &&
     workshop.lat > 20
   ) {
-    return { waypoints: [origin, workshop], seaWaypoints: [], landLegs: [[origin, workshop]] };
+    return {
+      waypoints: [origin, workshop],
+      seaWaypoints: [],
+      landLegs: [[origin, workshop]],
+      summary: 'Overland rail/truck'
+    };
   }
 
-  const exp = EXPORT_PORTS[region] || { lat: origin.lat, lon: origin.lon, basin: 'west_atlantic' };
-  const imp = nearestImportPort(workshop);
+  const exp = EXPORT_PORTS[region] || { name: 'Export Port', lat: origin.lat, lon: origin.lon, basin: 'west_atlantic' };
+  const imp = selectImportPort(workshop, exp.basin);
   const seaNodes = [{ lat: exp.lat, lon: exp.lon }];
 
   if (imp.coast === 'us_west') {
@@ -92,10 +116,6 @@ export function buildSupplyRoute(origin, workshop, region, freight = 'sea') {
       seaNodes.push({ lat: 30.0, lon: -155.0 });
     } else if (exp.basin === 'west_atlantic') {
       seaNodes.push({ lat: 11.0, lon: -75.0 }, PANAMA, { lat: 18.0, lon: -106.0 });
-    } else if (exp.basin === 'east_atlantic') {
-      seaNodes.push({ lat: 8.0, lon: -35.0 }, PANAMA, { lat: 18.0, lon: -106.0 });
-    } else if (exp.basin === 'europe') {
-      seaNodes.push(GIBRALTAR, { lat: 24.0, lon: -45.0 }, PANAMA, { lat: 18.0, lon: -106.0 });
     }
   } else if (imp.coast === 'us_east') {
     if (exp.basin === 'indian') {
@@ -103,7 +123,9 @@ export function buildSupplyRoute(origin, workshop, region, freight = 'sea') {
     } else if (exp.basin === 'pacific') {
       seaNodes.push(PANAMA, { lat: 22.0, lon: -78.0 });
     } else if (exp.basin === 'europe') {
-      seaNodes.push(GIBRALTAR, { lat: 42.0, lon: -38.0 });
+      seaNodes.push({ lat: 46.0, lon: -38.0 });
+    } else if (exp.basin === 'east_atlantic') {
+      seaNodes.push({ lat: 18.0, lon: -40.0 });
     }
   } else if (imp.coast === 'eu') {
     if (exp.basin === 'indian') {
@@ -121,14 +143,18 @@ export function buildSupplyRoute(origin, workshop, region, freight = 'sea') {
 
   seaNodes.push({ lat: imp.lat, lon: imp.lon });
 
-  const landLegs = [
-    [origin, { lat: exp.lat, lon: exp.lon }],
-    [{ lat: imp.lat, lon: imp.lon }, workshop]
-  ];
+  // Add realistic I-80/I-84 waypoint when crossing North America from East Coast port to West Coast shop
+  const finalOverland =
+    imp.coast === 'us_east' && workshop.lon < -110
+      ? [{ lat: imp.lat, lon: imp.lon }, { lat: 41.2, lon: -96.0 }, workshop]
+      : [{ lat: imp.lat, lon: imp.lon }, workshop];
+
+  const landLegs = [[origin, { lat: exp.lat, lon: exp.lon }], finalOverland];
 
   return {
-    waypoints: [origin, ...seaNodes, workshop],
+    waypoints: [origin, ...seaNodes, ...finalOverland.slice(1)],
     seaWaypoints: seaNodes,
-    landLegs
+    landLegs,
+    summary: `${exp.name} → ${imp.name}${imp.coast === 'us_east' && workshop.lon < -110 ? ' + Cross-Country Rail/Truck' : ''}`
   };
 }

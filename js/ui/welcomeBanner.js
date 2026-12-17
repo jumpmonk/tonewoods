@@ -45,7 +45,7 @@ export function renderWelcomeBanner(container, onNavigate, onDismiss) {
         </div>
         <div class="welcome-actions">
           <button type="button" class="cta-link" data-jump="ecology">Start with Macro Supply Chain &rarr;</button>
-          <button type="button" class="mini-btn" data-jump="economics">Explore 2.5D Global Imbalance</button>
+          <button type="button" class="mini-btn" data-jump="economics">Explore Global Imbalance Map</button>
           <button type="button" class="mini-btn" data-jump="acoustic">Compare Micro Wood Physics</button>
           <button type="button" class="mini-btn" data-jump="bench">View Bench Case Studies</button>
         </div>

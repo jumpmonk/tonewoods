@@ -61,12 +61,11 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
       <div class="build-slot-top"><span>Saved &amp; Sample Builds</span><span class="muted">${allBuilds.length} total</span></div>
       <select id="savedBuildSelect">${savedOpts}</select>
       <div class="save-bar">
-        <input type="text" id="buildNameInp" value="${buildName.replace(/"/g, '&quot;')}" placeholder="Instrument name..." />
+        <input type="text" id="buildNameInp" value="${buildName.replace(/"/g, '&quot;')}" placeholder="Name your build..." />
         <button type="button" class="mini-btn active-pick" id="saveBuildBtn">Save</button>
         ${canDelete ? '<button type="button" class="mini-btn" id="delBuildBtn" title="Delete saved build">Del</button>' : ''}
       </div>
     </div>
-    <p class="muted" style="margin:2px 0 4px;">${activeObj?.specs || 'Custom Luthier Build'}</p>
     <details class="build-slot shop-details" ${pickingShopOnMap || workshop.presetId === 'custom' ? 'open' : ''}>
       <summary class="build-slot-top" style="cursor:pointer;">
         <span>Workshop: <strong>${workshop.name}</strong></span>

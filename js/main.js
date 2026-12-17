@@ -46,7 +46,7 @@ const state = {
   build: {
     allBuilds: initialBuilds,
     activeBuildId: firstBuild.id,
-    buildName: 'My Custom Build',
+    buildName: '',
     selection: { ...firstBuild.woods },
     salvaged: { ...firstBuild.salvaged },
     freight: firstBuild.freight,
@@ -90,7 +90,7 @@ function triggerSpeciesSpotlight(id) {
 
 function applyBuildToState(b) {
   state.build.activeBuildId = b.id;
-  state.build.buildName = b.isSample ? `${b.name.replace(/^Sample \d+:\s*/, '')} (Copy)` : b.name;
+  state.build.buildName = b.isSample ? '' : b.name;
   state.build.selection = { ...b.woods };
   state.build.salvaged = { ...b.salvaged };
   state.build.freight = b.freight || 'sea';

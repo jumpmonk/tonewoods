@@ -16,9 +16,7 @@ export const BENCH_INSTRUMENTS = [
       ['Neck', 'Mahogany'],
       ['Fingerboard, Binding & Rosette', 'Gaboon Ebony'],
       ['Purfling', 'Pear (Pyrus spp.)'],
-      ['Bridge', 'Rosewood'],
-      ['Body & Bracing', 'Asymmetrical • Radial Bracing'],
-      ['Scale / Nut / Spacing', 'Multi-Scale 25.34" / 24.9" • 1.75" • 2.25"']
+      ['Bridge', 'Rosewood']
     ]
   },
   {
@@ -36,9 +34,7 @@ export const BENCH_INSTRUMENTS = [
       ['Neck', 'Mahogany'],
       ['Fingerboard & Binding', 'Gaboon Ebony'],
       ['Bridge & Rosette', 'Doussié / Afzelia (CITES App. II)'],
-      ['Purfling', 'Pear (Pyrus spp.)'],
-      ['Body & Bracing', 'Asymmetrical • Radial Bracing'],
-      ['Scale / Nut / Spacing', 'Multi-Scale 25.34" / 24.9" • 1.75" • 2.25"']
+      ['Purfling', 'Pear (Pyrus spp.)']
     ]
   }
 ];
