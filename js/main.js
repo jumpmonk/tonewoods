@@ -760,4 +760,16 @@ updateTopbarNavMode();
 window.addEventListener('resize', updateTopbarNavMode);
 
 renderNextChapterBar('ecology');
+document.getElementById('copyAtlasUrlBtn')?.addEventListener('click', async (e) => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    e.target.textContent = 'Link Copied ✓';
+  } catch {
+    e.target.textContent = window.location.href;
+  }
+});
+document.getElementById('bypassPhoneGuardBtn')?.addEventListener('click', () => {
+  document.body.classList.add('allow-phone-view');
+});
+
 init();
