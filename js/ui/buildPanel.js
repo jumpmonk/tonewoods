@@ -82,15 +82,16 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
         <button type="button" class="seg-btn ${freight === 'air' ? 'active' : ''}" data-freight="air">Air Billet</button>
       </div>
     </div>
+    <div class="section-mini">Macro Footprint vs. Micro Physics</div>
     <div class="metric-grid">
-      <div class="metric-box"><span>Transport CO₂e</span><strong>${fmtRange(analysis.minShipCo2, analysis.maxShipCo2, 2, ' kg')}</strong></div>
-      <div class="metric-box"><span>Stored Carbon</span><strong>-${analysis.totalStoredCo2.toFixed(2)} kg</strong></div>
-      <div class="metric-box"><span>Max Rotation Debt</span><strong>${analysis.maxRotation} yrs</strong></div>
-      <div class="metric-box"><span>Top / Back R-Ratio</span><strong>${analysis.radiationContrast.toFixed(2)}x</strong></div>
+      <div class="metric-box"><span>Macro: Transport CO₂e</span><strong>${fmtRange(analysis.minShipCo2, analysis.maxShipCo2, 2, ' kg')}</strong></div>
+      <div class="metric-box"><span>Macro: Rotation Debt</span><strong>${analysis.maxRotation} yrs</strong></div>
+      <div class="metric-box"><span>Micro: Top/Back Volume Contrast</span><strong>${analysis.radiationContrast.toFixed(2)}x</strong></div>
+      <div class="metric-box"><span>Micro: Top Thickness vs Sitka</span><strong>${analysis.topVsSitkaThick.toFixed(2)}x</strong></div>
     </div>
     <div class="section-mini">CITES &amp; Cross-Border Compliance</div>
     ${citesBadges}
-    <div class="section-mini">Governance, Human &amp; Provenance Risk</div>
+    <div class="section-mini">Human Cost, Land Rights &amp; Provenance</div>
     ${govBadges}
   `;
 

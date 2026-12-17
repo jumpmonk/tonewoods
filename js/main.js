@@ -8,15 +8,21 @@ import { renderAshbyPlot } from './viz/ashbyPlot.js';
 import { renderBuildPanel } from './ui/buildPanel.js';
 import { bindCanvasInteractions } from './ui/interactions.js';
 import { renderInstrumentsView } from './ui/instrumentsView.js';
+import { renderInfoView } from './ui/infoView.js';
+import { renderWelcomeBanner, setWelcomeDismissed } from './ui/welcomeBanner.js';
+import { renderSubstitutionPanel } from './viz/substitutionPanel.js';
+import { renderEconomicsView } from './viz/zAxisView.js';
 import { renderHumanCostPanel } from './viz/humanCostPanel.js';
 import { renderCoupledBodyView } from './viz/bodyResponsePlot.js';
 
-const DEFAULT_VIEWPORT = { centerLon: -15, centerLat: 18, zoom: 1.45 };
+const DEFAULT_VIEWPORT = { centerLon: -14, centerLat: 16, zoom: 2.02 };
 const initialBuilds = getAllBuilds();
 const firstBuild = initialBuilds[0];
 
 const state = {
   allSpecies: [],
+  econData: null,
+  zView: { mode: 'asymmetry', yawDeg: -18, pitchDeg: 52 },
   speciesById: new Map(),
   selectedId: firstBuild.woods.top,
   hoveredId: null,
@@ -26,6 +32,8 @@ const state = {
   basemap: 'satellite',
   showBiomes: true,
   showArcs: true,
+  showHulls: true,
+  showClimateDrift: false,
   viewport: { ...DEFAULT_VIEWPORT },
   build: {
     allBuilds: initialBuilds,
@@ -36,6 +44,9 @@ const state = {
     freight: firstBuild.freight,
     workshop: { ...firstBuild.workshop },
     pickingShopOnMap: false,
+    subSlot: 'backSides',
+    subSameRole: true,
+    lastSwapNote: null,
     bodyCfg: { archetype: 'asym_000', bracing: 'radial', topMm: 2.65, backMm: 2.40 }
   },
   mapHits: [],
@@ -94,11 +105,11 @@ function renderDetail(filtered) {
     <div class="metric-grid">
       <div class="metric-box"><span>Density (&rho;)</span><strong>${active.density_kg_m3} kg/m³</strong></div>
       <div class="metric-box"><span>Sound Speed (c)</span><strong>${m.soundSpeedMs.toFixed(0)} m/s</strong></div>
-      <div class="metric-box"><span>Radiation Ratio (R)</span><strong>${m.radiationRatio.toFixed(2)}</strong></div>
-      <div class="metric-box"><span>Impedance (Z)</span><strong>${m.impedanceMrayl.toFixed(2)} MRayl</strong></div>
+      <div class="metric-box"><span>Volume Efficiency (R)</span><strong>${m.radiationRatio.toFixed(2)}</strong></div>
+      <div class="metric-box"><span>Sound Reflection (Z)</span><strong>${m.impedanceMrayl.toFixed(2)} MRayl</strong></div>
     </div>
     <p class="muted">Equal-freq thickness vs. Sitka: <strong>${relThick.toFixed(2)}x</strong> • Janka: ${active.janka_n?.toLocaleString() ?? '—'} N</p>
-    <p class="muted">Shrinkage (Rad / Tan): ${active.radial_shrink_pct ?? '—'}% / ${active.tangential_shrink_pct ?? '—'}%</p>
+    <p class="muted">Humidity Shrinkage (Width / Around): ${active.radial_shrink_pct ?? '—'}% / ${active.tangential_shrink_pct ?? '—'}%</p>
     <p class="muted" style="margin-top:4px;">${active.governance_note}</p>
   `;
 }
@@ -127,7 +138,7 @@ function renderChartsOnly() {
   els.mapCanvas?.classList.toggle('pick-mode', Boolean(state.build.pickingShopOnMap));
   state.mapHits = mapRes.hitTargets;
   const buildIds = new Set(Object.values(state.build.selection));
-  state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds);
+  state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds, { showHulls: state.showHulls, showClimateDrift: state.showClimateDrift });
 }
 
 function render() {
@@ -172,6 +183,28 @@ function render() {
     onToggleMapPick: () => { state.build.pickingShopOnMap = !state.build.pickingShopOnMap; render(); }
   });
   renderHumanCostPanel(els.humanLedger, getAnalysis());
+  renderSubstitutionPanel(
+    document.getElementById('substitutionPanel'),
+    state.allSpecies,
+    state.speciesById,
+    state.build,
+    {
+      onSelectSubSlot: (slot) => { state.build.subSlot = slot; render(); },
+      onToggleSameRole: (val) => { state.build.subSameRole = val; render(); },
+      onSwapWood: (slot, spId, spName) => {
+        state.build.selection[slot] = spId;
+        state.selectedId = spId;
+        state.build.lastSwapNote = `Swapped ${spName || spId} into active build — Macro footprint & Micro physics updated in the scorecard at right.`;
+        render();
+      },
+      onResetBuild: () => {
+        const orig = state.build.allBuilds.find((b) => b.id === state.build.activeBuildId);
+        if (orig) applyBuildToState(orig);
+        state.build.lastSwapNote = null;
+        render();
+      }
+    }
+  );
   renderCoupledBodyView(
     els.coupledBody,
     state.speciesById.get(state.build.selection.top),
@@ -194,6 +227,8 @@ bindToggle('roleFilter', (t) => { state.role = t.value; render(); });
 bindToggle('citesFilter', (t) => { state.cites = t.value; render(); });
 bindToggle('biomeToggle', (t) => { state.showBiomes = t.checked; renderChartsOnly(); });
 bindToggle('arcsToggle', (t) => { state.showArcs = t.checked; renderChartsOnly(); });
+bindToggle('hullsToggle', (t) => { state.showHulls = t.checked; renderChartsOnly(); });
+bindToggle('climateToggle', (t) => { state.showClimateDrift = t.checked; renderChartsOnly(); });
 
 const satBtn = document.getElementById('baseSatBtn');
 const topoBtn = document.getElementById('baseTopoBtn');
@@ -215,37 +250,65 @@ bindCanvasInteractions(els, state, render, renderChartsOnly, (lat, lon) => {
 
 const navEco = document.getElementById('navEcologyBtn');
 const navAco = document.getElementById('navAcousticBtn');
+const navEco3 = document.getElementById('navEconBtn');
 const navBen = document.getElementById('navBenchBtn');
+const navInf = document.getElementById('navInfoBtn');
+const pageEco3 = document.getElementById('pageEconomics');
 const pageEco = document.getElementById('pageEcology');
 const pageAco = document.getElementById('pageAcoustic');
 const pageBen = document.getElementById('pageBench');
+const pageInf = document.getElementById('pageInfo');
 
 function setActivePage(page) {
   navEco?.classList.toggle('active', page === 'ecology');
   navAco?.classList.toggle('active', page === 'acoustic');
+  navEco3?.classList.toggle('active', page === 'economics');
   navBen?.classList.toggle('active', page === 'bench');
+  navInf?.classList.toggle('active', page === 'info');
   pageEco?.classList.toggle('hidden', page !== 'ecology');
   pageAco?.classList.toggle('hidden', page !== 'acoustic');
+  pageEco3?.classList.toggle('hidden', page !== 'economics');
   pageBen?.classList.toggle('hidden', page !== 'bench');
-  if (page !== 'bench') renderChartsOnly();
+  pageInf?.classList.toggle('hidden', page !== 'info');
+  if (page === 'info') renderInfoView(pageInf);
+  if (page === 'economics') renderEcon();
+  if (page === 'ecology' || page === 'acoustic') renderChartsOnly();
 }
 
-renderInstrumentsView(pageBen, (sampleId) => {
+renderInstrumentsView(pageBen, (sampleId, targetPage = 'ecology') => {
   const found = state.build.allBuilds.find((b) => b.id === sampleId);
   if (found) {
     applyBuildToState(found);
     render();
   }
-  setActivePage('ecology');
+  setActivePage(targetPage);
 });
 
 navEco?.addEventListener('click', () => setActivePage('ecology'));
 navAco?.addEventListener('click', () => setActivePage('acoustic'));
+function renderEcon() {
+  renderEconomicsView(pageEco3, state.econData, state.zView, (patch) => {
+    Object.assign(state.zView, patch);
+    renderEcon();
+  });
+}
+
+navEco3?.addEventListener('click', () => setActivePage('economics'));
 navBen?.addEventListener('click', () => setActivePage('bench'));
+navInf?.addEventListener('click', () => setActivePage('info'));
+
+const welcomeSlot = document.getElementById('welcomeBannerSlot');
+const syncWelcome = () => renderWelcomeBanner(welcomeSlot, setActivePage, syncWelcome);
+syncWelcome();
+document.getElementById('openIntroBtn')?.addEventListener('click', () => {
+  setWelcomeDismissed(false);
+  syncWelcome();
+});
 
 async function init() {
-  const res = await fetch('./data/processed/tonewoods.json');
+  const [res, econRes] = await Promise.all([fetch('./data/processed/tonewoods.json'), fetch('./data/processed/economics.json')]);
   const json = await res.json();
+  state.econData = await econRes.json();
   state.allSpecies = Array.isArray(json.species) ? json.species : [];
   state.speciesById = new Map(state.allSpecies.map((s) => [s.id, s]));
   render();

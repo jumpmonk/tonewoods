@@ -1,20 +1,21 @@
-const SITE_URL = ["https://", "guitar", ".bengreen.net"].join("");
+const SITE_URL = ['https://', 'guitar', '.bengreen.net'].join('');
 
 export const BENCH_INSTRUMENTS = [
   {
     id: 'build_redwood_myrtle',
     sampleId: 'sample_redwood_myrtle',
-    title: 'Asymmetrical Multi-Scale 000 — Redwood & Myrtle',
-    subtitle: 'Pacific Northwest Salvaged Tonewood Study',
-    image: `${SITE_URL}/assets/hero_1.jpg`, fallbackImage: './assets/build_redwood_myrtle.jpg',
-    summary:
-      'Built around salvaged mottled Coast Redwood and flamed Oregon Myrtlewood to achieve warm, responsive harmonic complexity with minimal long-haul transport carbon and zero CITES-listed body woods.',
+    title: 'Case Study 1: Salvaged Redwood & Flamed Myrtle',
+    subtitle: 'Low-Footprint Pacific Northwest Local-Ecology Synthesis',
+    image: './assets/guitar_3.jpg',
+    fallbackImage: './assets/build_redwood_myrtle.jpg',
+    macroTakeaway: 'Macro: 0 yrs new forest rotation debt (salvaged), near-zero freight CO₂e, zero CITES-listed body woods.',
+    microTakeaway: 'Micro: High radiation efficiency coast redwood top paired with responsive, mid-density Oregon myrtle back.',
     specs: [
-      ['Soundboard', 'Mottled Coast Redwood'],
-      ['Back & Sides', 'Flamed Oregon Myrtle'],
+      ['Soundboard', 'Mottled Coast Redwood (Salvaged)'],
+      ['Back & Sides', 'Flamed Oregon Myrtle (Salvaged)'],
       ['Neck', 'Mahogany'],
       ['Fingerboard, Binding & Rosette', 'Gaboon Ebony'],
-      ['Purfling', 'Pear (Pyrus spp.)'],
+      ['Purfling', 'Pear (Pyrus spp. — Unverified Origin)'],
       ['Bridge', 'Rosewood'],
       ['Body & Bracing', 'Asymmetrical • Radial Bracing'],
       ['Scale / Nut / Spacing', 'Multi-Scale 25.34" / 24.9" • 1.75" • 2.25"']
@@ -23,18 +24,19 @@ export const BENCH_INSTRUMENTS = [
   {
     id: 'build_carpathian_eir',
     sampleId: 'sample_carpathian_eir',
-    title: 'Asymmetrical Multi-Scale 000 — Carpathian & Rosewood',
-    subtitle: 'European & South Asian Classic Acoustic Study',
-    image: `${SITE_URL}/assets/hero_4.jpg`, fallbackImage: './assets/build_carpathian_eir.jpg',
-    summary:
-      'Pairs high-velocity Carpathian spruce with dense East Indian Rosewood and West African Doussié appointments for crisp fundamental projection, high top-to-back radiation contrast, and enduring stability.',
+    title: 'Case Study 2: Carpathian Spruce, EIR & Doussié',
+    subtitle: 'International Acoustic Benchmark & Provenance Study',
+    image: './assets/guitar_2.jpg',
+    fallbackImage: './assets/build_carpathian_eir.jpg',
+    macroTakeaway: 'Macro: Intercontinental supply chain requiring CITES App. II documentation (Dalbergia latifolia & Afzelia).',
+    microTakeaway: 'Micro: High-velocity European spruce top (~5,280 m/s) with dense, high-impedance rosewood reflection.',
     specs: [
       ['Soundboard', 'Carpathian Spruce'],
-      ['Back & Sides', 'East Indian Rosewood'],
+      ['Back & Sides', 'East Indian Rosewood (CITES App. II)'],
       ['Neck', 'Mahogany'],
       ['Fingerboard & Binding', 'Gaboon Ebony'],
-      ['Bridge & Rosette', 'Doussié (Afzelia)'],
-      ['Purfling', 'Pear (Pyrus spp.)'],
+      ['Bridge & Rosette', 'Doussié / Afzelia (CITES App. II)'],
+      ['Purfling', 'Pear (Pyrus spp. — Unverified Origin)'],
       ['Body & Bracing', 'Asymmetrical • Radial Bracing'],
       ['Scale / Nut / Spacing', 'Multi-Scale 25.34" / 24.9" • 1.75" • 2.25"']
     ]
@@ -51,11 +53,11 @@ export function renderInstrumentsView(container, onLoadBuild) {
 
     return `
       <article class="inst-card">
-        <div class="inst-media" id="media_${inst.id}">
-          <img src="${inst.image}" alt="${inst.title}" loading="lazy" />
+        <div class="inst-media">
+          <img src="${inst.image}" data-fallback="${inst.fallbackImage}" alt="${inst.title}" loading="lazy" />
           <div class="inst-placeholder hidden">
             <strong>${inst.title}</strong>
-            <span>Drop shop photo at <code>${inst.image}</code></span>
+            <span>Drop shop photo at <code>${inst.fallbackImage}</code></span>
           </div>
         </div>
         <div class="inst-body">
@@ -64,11 +66,13 @@ export function renderInstrumentsView(container, onLoadBuild) {
               <h3>${inst.title}</h3>
               <p class="muted">${inst.subtitle}</p>
             </div>
-            <button type="button" class="mini-btn active-pick" data-load-sample="${inst.sampleId}">
-              Analyze Woods &rarr;
-            </button>
+            <div class="seg-group">
+              <button type="button" class="seg-btn active" data-load-sample="${inst.sampleId}" data-target="ecology">Macro &rarr;</button>
+              <button type="button" class="seg-btn" data-load-sample="${inst.sampleId}" data-target="acoustic">Micro &rarr;</button>
+            </div>
           </div>
-          <p class="inst-summary">${inst.summary}</p>
+          <div class="flag-item ok">${inst.macroTakeaway}</div>
+          <div class="flag-item warn">${inst.microTakeaway}</div>
           <div class="spec-table">${specRows}</div>
         </div>
       </article>`;
@@ -77,24 +81,30 @@ export function renderInstrumentsView(container, onLoadBuild) {
   container.innerHTML = `
     <div class="panel-head">
       <div>
-        <h2>Ben Green Guitars — Portland, Oregon</h2>
-        <p class="muted">Bespoke asymmetrical multi-scale acoustic instruments built from data-informed tonewood pairings</p>
+        <h2>Synthesis: Real-World Acoustic Instruments — Ben Green Guitars (Portland, OR)</h2>
+        <p class="muted">How Macro ecological constraints and Micro wood physics converge at the luthier bench</p>
       </div>
       <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer" class="cta-link">
         Visit guitar.bengreen.net &nearr;
       </a>
     </div>
     <div class="inst-grid">${cardsHtml}</div>
+    <div id="substitutionPanel" class="human-ledger"></div>
   `;
 
   container.querySelectorAll('.inst-media img').forEach((img) => {
     img.addEventListener('error', () => {
+      if (img.dataset.fallback && !img.dataset.triedFallback) {
+        img.dataset.triedFallback = '1';
+        img.src = img.dataset.fallback;
+        return;
+      }
       img.classList.add('hidden');
       img.parentElement?.querySelector('.inst-placeholder')?.classList.remove('hidden');
     });
   });
 
   container.querySelectorAll('[data-load-sample]').forEach((btn) => {
-    btn.addEventListener('click', () => onLoadBuild(btn.dataset.loadSample));
+    btn.addEventListener('click', () => onLoadBuild(btn.dataset.loadSample, btn.dataset.target || 'ecology'));
   });
 }

@@ -63,7 +63,7 @@ describe('Guitar Build Supply-Chain & Carbon Ledger', () => {
 
     expect(seaRes.maxShipCo2).toBeGreaterThan(seaRes.minShipCo2);
     expect(airRes.minShipCo2).toBeGreaterThan(seaRes.maxShipCo2 * 20);
-    expect(seaRes.maxRotation).toBe(90);
+    expect(seaRes.maxRotation).toBe(48);
     expect(seaRes.citesFlags).toHaveLength(1);
   });
 });

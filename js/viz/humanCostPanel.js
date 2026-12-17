@@ -39,7 +39,7 @@ export function renderHumanCostPanel(container, buildAnalysis) {
 
   container.innerHTML = `
     <div class="ledger-head">
-      <h3>Human, Governance &amp; Ecological Extraction Ledger</h3>
+      <h3>Human &amp; Ecological Toll Ledger</h3>
       <span class="muted">Sources: UNODC Wildlife Crime • Chatham House • CITES CoP19</span>
     </div>
     <div class="ledger-grid">
@@ -47,11 +47,11 @@ export function renderHumanCostPanel(container, buildAnalysis) {
         <div class="card-kicker">1. Extraction &amp; Figure Grading Funnel</div>
         <div class="funnel-bars">
           <div class="f-step"><span>Felled Heartwood</span><strong>~${ledger.felledHeartwoodKg.toFixed(1)} kg</strong></div>
-          <div class="f-step"><span>Quarter-Sawn Billets</span><strong>${ledger.rawBilletKg.toFixed(1)} kg</strong></div>
+          <div class="f-step"><span>Rough-Cut Tonewood Sets</span><strong>${ledger.rawBilletKg.toFixed(1)} kg</strong></div>
           <div class="f-step accent-step"><span>Finished Guitar Wood</span><strong>${ledger.finishedKg.toFixed(2)} kg</strong></div>
         </div>
         <p class="muted" style="margin-top:6px;">
-          Visual figure grading ("flamed", "mottled", quarter-sawn runout) multiplies raw forest extraction unless salvaged timber is used.
+          Strict visual grading ("flamed", "mottled", straight grain) multiplies raw forest extraction unless salvaged timber is used.
         </p>
       </div>
 
@@ -59,12 +59,12 @@ export function renderHumanCostPanel(container, buildAnalysis) {
         <div class="card-kicker">2. Human &amp; Intergenerational Impact</div>
         ${meterRow('Illicit Trafficking & Syndicate Exposure', ledger.maxTrafficking, `${ledger.maxTrafficking}/100`)}
         ${meterRow('Indigenous & Land-Defender Conflict', ledger.maxLandConflict, `${ledger.maxLandConflict}/100`)}
-        ${meterRow('Smallholder Agroforestry / Embargo Friction', ledger.maxLivelihood, `${ledger.maxLivelihood}/100`)}
+        ${meterRow('Local Farmer &amp; Trade Ban Impact', ledger.maxLivelihood, `${ledger.maxLivelihood}/100`)}
         ${meterRow('Forest Regeneration Horizon', regenPct, regenLabel)}
       </div>
 
       <div class="ledger-card">
-        <div class="card-kicker">3. CITES "Serial Depletion" Migration</div>
+        <div class="card-kicker">3. How Timber Pressure Shifts Worldwide (CITES Bans)</div>
         <div class="tl-strip">${timelineHtml}</div>
         <div class="notes-stack">${notesHtml}</div>
       </div>

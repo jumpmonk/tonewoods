@@ -10,13 +10,28 @@
   <header class="topbar">
     <div class="brand-area">
       <div>
-        <h1>Global Tonewood &amp; Acoustic Ecology Atlas</h1>
-        <p class="subtitle">Biogeography, Supply-Chain Carbon, CITES Governance &amp; Wood Physics</p>
+        <h1>From Forest to Frequency: Tonewood Systems Atlas</h1>
+        <p class="subtitle">Connecting Global Forest Politics with Acoustic Wood Physics</p>
       </div>
-      <nav class="page-nav" aria-label="Primary Views">
-        <button type="button" id="navEcologyBtn" class="nav-pill active">1. Ecology &amp; Supply Chain</button>
-        <button type="button" id="navAcousticBtn" class="nav-pill">2. Acoustic Physics</button>
-        <button type="button" id="navBenchBtn" class="nav-pill">3. Bench &amp; Instruments</button>
+      <nav class="lens-nav" aria-label="Primary Lenses">
+        <div class="lens-group">
+          <span class="lens-tag">Macro</span>
+          <button type="button" id="navEcologyBtn" class="nav-pill active">Supply Chain &amp; Biomes</button>
+          <button type="button" id="navEconBtn" class="nav-pill">Global Asymmetry &amp; History</button>
+        </div>
+        <div class="lens-group">
+          <span class="lens-tag">Micro</span>
+          <button type="button" id="navAcousticBtn" class="nav-pill">Wood Physics &amp; Graduation</button>
+        </div>
+        <div class="lens-group">
+          <span class="lens-tag">Synthesis</span>
+          <button type="button" id="navBenchBtn" class="nav-pill">Bench Case Studies</button>
+        </div>
+        <div class="lens-group">
+          <span class="lens-tag">Reference</span>
+          <button type="button" id="navInfoBtn" class="nav-pill">CITES &amp; Data Sources</button>
+          <button type="button" id="openIntroBtn" class="nav-pill" title="Show project overview">Overview</button>
+        </div>
       </nav>
     </div>
     <div class="filters">
@@ -56,11 +71,15 @@
     </div>
   </header>
 
+  <div id="welcomeBannerSlot" class="welcome-slot hidden"></div>
+
+  <div id="welcomeBannerSlot" class="welcome-slot hidden"></div>
+
   <main class="workspace">
     <!-- PAGE 1: ECOLOGY, SUPPLY CHAIN & CITES -->
     <section id="pageEcology" class="panel primary-panel">
       <div class="panel-head">
-        <h2>Supply-Chain Geodesics, Biomes &amp; Botanical Occurrences</h2>
+        <h2>Supply-Chain Routes, Forest Biomes &amp; Native Ranges</h2>
         <div class="map-controls">
           <div class="seg-group">
             <button type="button" id="baseSatBtn" class="seg-btn active">Satellite</button>
@@ -89,8 +108,12 @@
     <!-- PAGE 2: ORTHOTROPIC WOOD ACOUSTICS -->
     <section id="pageAcoustic" class="panel primary-panel hidden">
       <div class="panel-head">
-        <h2>Ashby Acoustic Space (Density &rho; vs. Speed of Sound c)</h2>
-        <span class="badge">Iso-Radiation Ratio R = c / &rho; Contours</span>
+        <h2>Acoustic Performance Map: Wood Density (&rho;) vs. Sound Speed (c)</h2>
+        <div class="map-controls">
+          <label class="toggle-chip"><input type="checkbox" id="hullsToggle" checked /> Tropical vs. Temperate Zones</label>
+          <label class="toggle-chip"><input type="checkbox" id="climateToggle" /> Climate Drift</label>
+          <span class="badge">R = c / &rho;</span>
+        </div>
       </div>
       <div class="canvas-wrap">
         <canvas id="ashbyCanvas" width="1040" height="520"></canvas>
@@ -102,13 +125,22 @@
         <span class="leg-item"><i style="background:#f59e0b"></i>Back &amp; Sides</span>
         <span class="leg-item"><i style="background:#10b981"></i>Neck</span>
         <span class="leg-item"><i style="background:#c084fc"></i>Fingerboard &amp; Bridge</span>
-        <span class="muted" style="margin-left:auto;">Click any species point to inspect stiffness, impedance &amp; plate thickness</span>
+        <span class="leg-item"><i style="background:#10b981;border-radius:2px"></i>Temperate Envelope</span>
+        <span class="leg-item"><i style="background:#f59e0b;border-radius:2px"></i>Tropical/CITES Envelope</span>
+        <span class="leg-item"><i style="background:#f43f5e;border-radius:0"></i>Climate Drift (Earlywood &minus;&rho; / Drought +&rho;)</span>
       </div>
     </section>
 
 
-    <!-- PAGE 3: BENCH & INSTRUMENTS SHOWCASE -->
+    <!-- PAGE 3: GLOBAL ECONOMICS & 2.5D Z-AXIS -->
+    <section id="pageEconomics" class="panel primary-panel hidden"></section>
+
+    <!-- PAGE 4: BENCH & INSTRUMENTS SHOWCASE -->
     <section id="pageBench" class="panel primary-panel hidden"></section>
+
+
+    <!-- PAGE 5: METHODOLOGY, CITES & DATA SOURCES -->
+    <section id="pageInfo" class="panel primary-panel hidden"></section>
 
     <!-- SHARED SIDEBAR: SAVED BUILDS & SPECIES INSPECTOR -->
     <aside class="panel detail-panel">

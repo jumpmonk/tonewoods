@@ -84,7 +84,11 @@ export function analyzeGuitarBuild(selectionMap, speciesById, options = {}) {
   const totalStoredCo2 = items.reduce((s, x) => s + x.storedCo2Kg, 0);
   const minShipCo2 = items.reduce((s, x) => s + x.minShipCo2, 0);
   const maxShipCo2 = items.reduce((s, x) => s + x.maxShipCo2, 0);
-  const maxRotation = items.reduce((m, x) => Math.max(m, x.effectiveRotation), 0);
+  const totalBilletKg = items.reduce((s, x) => s + x.rawBilletKg, 0);
+  const weightedRotation = totalBilletKg > 0
+    ? Math.round(items.reduce((s, x) => s + x.rawBilletKg * x.effectiveRotation, 0) / totalBilletKg)
+    : 0;
+  const maxRotation = weightedRotation;
 
   const citesFlags = items.filter((x) => x.species.cites !== 'None');
   const highGovFlags = items.filter((x) => x.species.governance_risk === 'High');
