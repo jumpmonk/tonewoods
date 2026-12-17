@@ -32,8 +32,8 @@ const state = {
   basemap: 'satellite',
   showBiomes: true,
   showArcs: true,
-  showHulls: true,
-  showClimateDrift: false,
+  showHulls: false,
+  showClimateDrift: true,
   viewport: { ...DEFAULT_VIEWPORT },
   build: {
     allBuilds: initialBuilds,
@@ -205,17 +205,15 @@ function render() {
       }
     }
   );
+  const selSp = state.speciesById.get(state.selectedId);
+  const activeTop = selSp?.role === 'soundboard' ? selSp : state.speciesById.get(state.build.selection.top);
+  const activeBack = selSp && selSp.role !== 'soundboard' ? selSp : state.speciesById.get(state.build.selection.backSides);
   renderCoupledBodyView(
     els.coupledBody,
-    state.speciesById.get(state.build.selection.top),
-    state.speciesById.get(state.build.selection.backSides),
+    activeTop,
+    activeBack,
     state.speciesById.get('sitka_spruce'),
-    state.speciesById.get('east_indian_rosewood'),
-    state.build.bodyCfg,
-    (patch) => {
-      Object.assign(state.build.bodyCfg, patch);
-      render();
-    }
+    state.speciesById.get('east_indian_rosewood')
   );
   renderDetail(getFiltered());
   renderChartsOnly();
