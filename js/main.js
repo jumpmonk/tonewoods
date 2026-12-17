@@ -44,6 +44,7 @@ const state = {
     selection: { ...firstBuild.woods },
     salvaged: { ...firstBuild.salvaged },
     freight: firstBuild.freight,
+    provenance: firstBuild.provenance || 'vetted',
     workshop: { ...firstBuild.workshop },
     pickingShopOnMap: false,
     subSlot: 'backSides',
@@ -75,6 +76,7 @@ function applyBuildToState(b) {
   state.build.selection = { ...b.woods };
   state.build.salvaged = { ...b.salvaged };
   state.build.freight = b.freight || 'sea';
+  state.build.provenance = b.provenance || 'vetted';
   state.build.workshop = { ...(b.workshop || WORKSHOP_PRESETS[0]) };
   state.selectedId = b.woods.top;
 }
@@ -153,6 +155,7 @@ const getFiltered = () => filterSpecies(state.allSpecies, { region: state.region
 const getAnalysis = () => analyzeGuitarBuild(state.build.selection, state.speciesById, {
   workshop: resolveWorkshop(state.build.workshop),
   freight: state.build.freight,
+  provenance: state.build.provenance,
   salvaged: state.build.salvaged
 });
 
@@ -191,6 +194,7 @@ function render() {
         woods: state.build.selection,
         salvaged: state.build.salvaged,
         freight: state.build.freight,
+        provenance: state.build.provenance,
         workshop: state.build.workshop
       });
       state.build.allBuilds = getAllBuilds();
@@ -206,6 +210,7 @@ function render() {
     onSlotChange: (slot, id) => { state.build.selection[slot] = id; if (id !== 'none') state.selectedId = id; render(); },
     onSalvageChange: (slot, val) => { state.build.salvaged[slot] = val; render(); },
     onFreightChange: (mode) => { state.build.freight = mode; render(); },
+    onProvenanceChange: (prov) => { state.build.provenance = prov; render(); },
     onWorkshopPreset: (presetId) => {
       const found = WORKSHOP_PRESETS.find((w) => w.id === presetId) || WORKSHOP_PRESETS[0];
       state.build.workshop = { presetId: found.id, name: found.name, lat: found.lat, lon: found.lon };

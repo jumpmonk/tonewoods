@@ -7,7 +7,7 @@ function fmtRange(minVal, maxVal, digits = 2, suffix = '') {
 }
 
 export function renderBuildPanel(container, allSpecies, buildState, analysis, callbacks) {
-  const { allBuilds, activeBuildId, buildName, selection, freight, salvaged, pickingShopOnMap } = buildState;
+  const { allBuilds, activeBuildId, buildName, selection, freight, provenance = 'vetted', salvaged, pickingShopOnMap } = buildState;
   const workshop = buildState.workshop || WORKSHOP_PRESETS[0];
   const activeObj = allBuilds.find((b) => b.id === activeBuildId);
   const canDelete = Boolean(activeObj && !activeObj.isSample);
@@ -85,6 +85,13 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
         <button type="button" class="seg-btn ${freight === 'air' ? 'active' : ''}" data-freight="air">Air Billet</button>
       </div>
     </div>
+    <div class="freight-row">
+      <span>Supplier Provenance:</span>
+      <div class="seg-group">
+        <button type="button" class="seg-btn ${provenance === 'vetted' ? 'active' : ''}" data-prov="vetted" title="Lacey Act & CITES-documented specialty tonewood dealer">Vetted Dealer</button>
+        <button type="button" class="seg-btn ${provenance === 'unverified' ? 'active' : ''}" data-prov="unverified" title="Open-market or undocumented origin">Unverified</button>
+      </div>
+    </div>
     <div class="section-mini">Macro Footprint vs. Micro Physics</div>
     <div class="metric-grid">
       <div class="metric-box"><span>Macro: Transport CO₂e</span><strong>${fmtRange(analysis.minShipCo2, analysis.maxShipCo2, 2, ' kg')}</strong></div>
@@ -114,5 +121,8 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
   });
   container.querySelectorAll('[data-freight]').forEach((btn) => {
     btn.addEventListener('click', () => callbacks.onFreightChange(btn.dataset.freight));
+  });
+  container.querySelectorAll('[data-prov]').forEach((btn) => {
+    btn.addEventListener('click', () => callbacks.onProvenanceChange(btn.dataset.prov));
   });
 }

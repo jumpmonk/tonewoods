@@ -101,7 +101,7 @@ export const GLOBAL_TRADITIONS = [
     marketPriceUsd: 26000,
     materialCostUsd: 850,
     institutionalMultiplier: 4.1,
-    context: '300+ years of Cremonese auction provenance & symphony orchestra standardization create ~4x institutional pedigree rent per hour.'
+    context: '300+ years of Cremonese auction provenance & symphony orchestra standardization create ~4x historical prestige markup per hour.'
   }
 ];
 

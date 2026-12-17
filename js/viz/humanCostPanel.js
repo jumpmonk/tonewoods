@@ -61,6 +61,9 @@ export function renderHumanCostPanel(container, buildAnalysis) {
         ${meterRow('Indigenous & Land-Defender Conflict', ledger.maxLandConflict, `${ledger.maxLandConflict}/100`)}
         ${meterRow('Local Farmer &amp; Trade Ban Impact', ledger.maxLivelihood, `${ledger.maxLivelihood}/100`)}
         ${meterRow('Forest Regeneration Horizon', regenPct, regenLabel)}
+        <p class="muted" style="margin-top:8px;">
+          <strong>How this is calculated:</strong> Risk scores (0–100) reflect the highest regional exposure among non-salvaged woods in your build, grounded in UNODC trafficking, Chatham House governance, and CITES trade records (reduced ~58% for vetted CITES/Lacey Act dealers and ~80% for salvaged timber). Regeneration horizon is the weight-averaged regrowth cycle across newly harvested parts vs. a 75-year human lifespan.
+        </p>
       </div>
 
       <div class="ledger-card">

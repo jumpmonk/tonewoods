@@ -33,6 +33,7 @@ export function haversineKm(lat1, lon1, lat2, lon2) {
 export function analyzeGuitarBuild(selection, speciesById, options = {}) {
   const workshop = options.workshop || WORKSHOP_PORTLAND;
   const freight = options.freight || 'sea';
+  const provenance = options.provenance || 'vetted';
   const salvaged = options.salvaged || {};
   const emissionFactor = freight === 'air' ? 0.602 : 0.016;
 
@@ -119,6 +120,7 @@ export function analyzeGuitarBuild(selection, speciesById, options = {}) {
 
   return {
     items,
+    provenance,
     minShipCo2,
     maxShipCo2,
     totalStoredCo2,

@@ -9,7 +9,7 @@ export const SAMPLE_BUILDS = [
     woods: {
       top: 'mottled_redwood',
       backSides: 'flamed_oregon_myrtle',
-      neck: 'mahogany_unspecified',
+      neck: 'honduran_mahogany',
       fingerboard: 'gaboon_ebony',
       bridge: 'rosewood_unspecified',
       binding: 'gaboon_ebony',
@@ -17,7 +17,7 @@ export const SAMPLE_BUILDS = [
     },
     salvaged: {
       top: true,
-      backSides: true,
+      backSides: false,
       neck: false,
       fingerboard: false,
       bridge: false,
@@ -25,6 +25,7 @@ export const SAMPLE_BUILDS = [
       purfling: true
     },
     freight: 'sea',
+    provenance: 'vetted',
     workshop: { presetId: 'portland', name: 'Portland, OR', lat: 45.5152, lon: -122.6784 }
   },
   {
@@ -35,7 +36,7 @@ export const SAMPLE_BUILDS = [
     woods: {
       top: 'carpathian_spruce',
       backSides: 'east_indian_rosewood',
-      neck: 'mahogany_unspecified',
+      neck: 'honduran_mahogany',
       fingerboard: 'gaboon_ebony',
       bridge: 'doussie',
       binding: 'gaboon_ebony',
@@ -51,6 +52,7 @@ export const SAMPLE_BUILDS = [
       purfling: true
     },
     freight: 'sea',
+    provenance: 'vetted',
     workshop: { presetId: 'portland', name: 'Portland, OR', lat: 45.5152, lon: -122.6784 }
   }
 ];

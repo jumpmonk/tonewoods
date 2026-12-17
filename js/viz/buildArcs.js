@@ -16,7 +16,7 @@ export function renderSupplyChainArcs(ctx, buildAnalysis, workshop, viewport, w,
   for (const item of buildAnalysis.items) {
     const color = CITES_ARC_COLORS[item.species.cites] || '#38bdf8';
 
-    for (const origin of item.origins) {
+    for (const origin of item.points || []) {
       const origNorm = lonLatToWorldNorm(origin.lon, origin.lat);
       const origPt = worldNormToScreen(origNorm.x, origNorm.y, viewport, w, h);
 

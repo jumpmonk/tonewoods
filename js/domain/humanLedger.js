@@ -74,6 +74,7 @@ export const SERIAL_DEPLETION_TIMELINE = [
 
 export function computeHumanLedger(buildAnalysis) {
   const items = buildAnalysis?.items || [];
+  const isVetted = (buildAnalysis?.provenance || 'vetted') === 'vetted';
   let finishedKg = 0;
   let rawBilletKg = 0;
   let felledHeartwoodKg = 0;
@@ -97,10 +98,10 @@ export function computeHumanLedger(buildAnalysis) {
     activeSpeciesIds.add(sp.id);
 
     const prof = HUMAN_PROFILES[sp.region] || HUMAN_PROFILES['Multi-Region / Uncertain'];
-    const scale = isSalvaged ? 0.25 : 1.0;
+    const scale = isSalvaged ? 0.20 : isVetted ? 0.42 : 1.0;
     maxTrafficking = Math.max(maxTrafficking, Math.round(prof.trafficking * scale));
     maxLandConflict = Math.max(maxLandConflict, Math.round(prof.landConflict * scale));
-    maxLivelihood = Math.max(maxLivelihood, Math.round(prof.livelihoodTension * scale));
+    maxLivelihood = Math.max(maxLivelihood, Math.round(prof.livelihoodTension * (isSalvaged ? 0.20 : isVetted ? 0.55 : 1.0)));
 
     if (!activeRegionNotes.has(sp.region)) {
       activeRegionNotes.set(sp.region, { region: sp.region, summary: prof.summary, isSalvaged });
