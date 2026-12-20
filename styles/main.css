@@ -2225,3 +2225,10 @@ canvas {
   border-color: #6bc2a6;
   color: #ffffff;
 }
+
+/* Keep all 6 chapter pills on one crisp row on iPad landscape */
+.story-pill {
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}

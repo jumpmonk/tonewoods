@@ -546,35 +546,35 @@ const CHAPTER_ORDER = [
     id: 'climate',
     num: 2,
     lens: 'Macro',
-    title: 'Climate Epochs (1685–2026)',
+    title: 'Climate Epochs',
     teaser: '340 years of Little Ice Age cooling, industrial logging, and drought stress.'
   },
   {
     id: 'economics',
     num: 3,
     lens: 'Macro',
-    title: 'Global Asymmetry & History',
+    title: 'Global Asymmetry',
     teaser: 'Certified forest ownership vs. CITES extraction and 300-year lutherie pricing.'
   },
   {
     id: 'acoustic',
     num: 4,
     lens: 'Micro',
-    title: 'Wood Physics & Graduation',
+    title: 'Wood Physics',
     teaser: 'Weight vs. wave-speed acoustic map, climate drift vectors, and plate thickness.'
   },
   {
     id: 'bench',
     num: 5,
     lens: 'Synthesis',
-    title: 'Bench Case Studies & Substitutions',
+    title: 'Bench & Substitutions',
     teaser: 'Real Portland guitar builds and lower-impact acoustic-twin substitutions.'
   },
   {
     id: 'info',
     num: 6,
     lens: 'Reference',
-    title: 'CITES Treaties & Data Sources',
+    title: 'CITES & Sources',
     teaser: 'Appendix I/II legal thresholds, GBIF methodology, and wood physics citations.'
   }
 ];
