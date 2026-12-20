@@ -120,7 +120,6 @@ export function drawAshbyOverlays(ctx, points, toX, toY, opts) {
 
   if (opts.showClimateDrift) {
     for (const p of points) {
-      if (!opts.allDrift && !p.isActive && !p.inBuild) continue;
       const drift = getClimateDriftTarget(p.sp, p.metrics, opts.climateYear ?? 2026);
       if (!drift) continue;
       const tx = toX(drift.targetRho);

@@ -2232,3 +2232,16 @@ canvas {
   font-size: 0.72rem;
   white-space: nowrap;
 }
+
+/* Interactive "Start Here" pillar cards in the landing modal */
+.pillar-btn {
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.pillar-btn:hover {
+  border-color: var(--accent);
+  background: rgba(25, 44, 61, 0.85);
+  transform: translateY(-1px);
+}
