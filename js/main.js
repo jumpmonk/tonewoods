@@ -613,7 +613,7 @@ function renderNextChapterBar(page) {
     setActivePage(target);
     if (target === 'climate') startClimateSweep();
     if (target === 'acoustic' && state.showClimateDrift) startClimateSweep();
-    document.querySelector('.primary-panel:not(.hidden)')?.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelector('.primary-panel:not(.hidden)')?.scrollTo({ top: 0, behavior: 'auto' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
@@ -626,7 +626,7 @@ document.addEventListener('click', (e) => {
   setActivePage(target);
   if (target === 'climate') startClimateSweep();
   if (target === 'acoustic' && state.showClimateDrift) startClimateSweep();
-  document.querySelector('.primary-panel:not(.hidden)')?.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelector('.primary-panel:not(.hidden)')?.scrollTo({ top: 0, behavior: 'auto' });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 

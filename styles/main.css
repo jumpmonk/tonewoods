@@ -2170,3 +2170,25 @@ canvas {
 .build-takeaway-banner strong {
   color: #ffffff;
 }
+
+/* Sticky top Chapter & View Navigator directly below topbar */
+.next-chapter-wrap {
+  padding: 6px 14px;
+  background: #101917;
+  border-bottom: 1px solid rgba(110, 168, 146, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 955;
+}
+
+.next-chapter-card.compact-story-bar {
+  border-radius: 7px;
+  padding: 5px 10px;
+}
+
+@media (max-width: 899px) {
+  .next-chapter-wrap {
+    position: static;
+    padding: 5px 10px;
+  }
+}
