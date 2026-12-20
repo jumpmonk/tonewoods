@@ -580,42 +580,12 @@ const CHAPTER_ORDER = [
 ];
 
 function renderNextChapterBar(page) {
-  const slot = document.getElementById('nextChapterSlot');
+  const slot = document.getElementById("nextChapterSlot");
   if (!slot) return;
-  const idx = Math.max(0, CHAPTER_ORDER.findIndex((c) => c.id === page));
-  const cur = CHAPTER_ORDER[idx];
-  const prev = CHAPTER_ORDER[(idx - 1 + CHAPTER_ORDER.length) % CHAPTER_ORDER.length];
-  const next = CHAPTER_ORDER[(idx + 1) % CHAPTER_ORDER.length];
-
-  const optionsHtml = CHAPTER_ORDER.map(
-    (c) => `<option value="${c.id}" ${c.id === cur.id ? 'selected' : ''}>${c.num}/6 • ${c.lens}: ${c.title}</option>`
-  ).join('');
-
-  slot.innerHTML = `
-    <div class="next-chapter-card compact-story-bar">
-      <button type="button" class="nav-pill story-nav-btn" data-jump-page="${prev.id}" title="Previous: ${prev.title}">
-        &larr; ${prev.title}
-      </button>
-      <div class="story-center">
-        <select id="bottomChapterSelect" class="story-select" aria-label="Jump to Chapter">
-          ${optionsHtml}
-        </select>
-        <span class="story-teaser">${cur.teaser}</span>
-      </div>
-      <button type="button" class="nav-pill active story-nav-btn" data-jump-page="${next.id}" title="Next: ${next.title}">
-        Next: ${next.title} &rarr;
-      </button>
-    </div>
-  `;
-
-  slot.querySelector('#bottomChapterSelect')?.addEventListener('change', (e) => {
-    const target = e.target.value;
-    setActivePage(target);
-    if (target === 'climate') startClimateSweep();
-    if (target === 'acoustic' && state.showClimateDrift) startClimateSweep();
-    document.querySelector('.primary-panel:not(.hidden)')?.scrollTo({ top: 0, behavior: 'auto' });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  const pills = CHAPTER_ORDER.map(
+    (c) => `<button type="button" class="nav-pill story-pill ${c.id === page ? "active" : ""}" data-jump-page="${c.id}" title="${c.lens}: ${c.teaser}">${c.num}. ${c.title}</button>`
+  ).join("");
+  slot.innerHTML = `<nav class="chapter-pill-bar" aria-label="Atlas Chapters">${pills}</nav>`;
 }
 
 document.addEventListener('click', (e) => {

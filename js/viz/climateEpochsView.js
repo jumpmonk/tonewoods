@@ -11,6 +11,7 @@ import { equirectangularProject } from '../domain/spatial.js';
 import { CONTINENT_POLYGONS } from '../domain/worldCoastlines.js';
 
 let showLutherieOverlay = true;
+let showAllClimateRegions = false;
 
 function stressColor(stress) {
   if (stress >= 80) return '#ef4444';
@@ -163,6 +164,7 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
           <p id="epochSubtitle" class="muted" style="min-height:2.5em;"></p>
         </div>
         <div class="map-controls" style="flex-shrink:0;">
+          <label class="toggle-chip"><input type="checkbox" id="allClimateRegionsToggle" /> All 8 Regions</label>
           <label class="toggle-chip"><input type="checkbox" id="lutheriePivotsToggle" checked /> Lutherie Pivots</label>
           <div class="seg-group">${epochBtns}</div>
         </div>
@@ -207,7 +209,11 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
     container.querySelector('#epochRangeSlider')?.addEventListener('input', (e) => {
       onSelectYear(Number(e.target.value));
     });
-    container.querySelector('#lutheriePivotsToggle')?.addEventListener('change', (e) => {
+    container.querySelector("#allClimateRegionsToggle")?.addEventListener("change", (e) => {
+      showAllClimateRegions = Boolean(e.target.checked);
+      onSelectYear(Number(container.querySelector("#epochRangeSlider")?.value || selectedYear));
+    });
+    container.querySelector("#lutheriePivotsToggle")?.addEventListener('change', (e) => {
       showLutherieOverlay = Boolean(e.target.checked);
       onSelectYear(Number(container.querySelector('#epochRangeSlider')?.value || selectedYear));
     });
@@ -245,7 +251,10 @@ export function renderClimateEpochsView(container, selectedYear, buildAnalysis, 
 
   const cardsEl = container.querySelector('#epochCardsGrid');
   if (cardsEl) {
-    cardsEl.innerHTML = Object.keys(REGION_COORDS)
+    const regsToShow = showAllClimateRegions || activeRegions.size === 0
+      ? Object.keys(REGION_COORDS)
+      : Object.keys(REGION_COORDS).filter((r) => activeRegions.has(r));
+    cardsEl.innerHTML = regsToShow
       .map((reg) => {
         const info = epoch.regions[reg];
         const inBuild = activeRegions.has(reg);

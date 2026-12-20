@@ -2192,3 +2192,36 @@ canvas {
     padding: 5px 10px;
   }
 }
+
+/* UX Audit Declutter: 6-pill chapter strip & hide redundant desktop build ribbon */
+@media (min-width: 900px) {
+  .build-ribbon {
+    display: none !important;
+  }
+}
+
+.chapter-pill-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.story-pill {
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  background: #16221f;
+  border-color: rgba(110, 168, 146, 0.32);
+  color: #cfe3db;
+}
+
+.story-pill:hover {
+  border-color: #8fd3b8;
+  color: #ffffff;
+}
+
+.story-pill.active {
+  background: #2e6f5c;
+  border-color: #6bc2a6;
+  color: #ffffff;
+}
