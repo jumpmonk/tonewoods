@@ -32,7 +32,8 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
     (w) => `<option value="${w.id}" ${workshop.presetId === w.id ? 'selected' : ''}>${w.name}</option>`
   ).join('');
 
-  const slotRowsHtml = BUILD_SLOTS.map((slot) => {
+  const PRIMARY_KEYS = new Set(["top", "backSides", "neck", "fingerboard"]);
+  const renderSlot = (slot) => {
     const noneOpt = `<option value="none" ${!selection[slot.key] || selection[slot.key] === 'none' ? 'selected' : ''}>None</option>`;
     const targetRole = SLOT_TARGET_ROLE[slot.key];
     const sorted = [...allSpecies].sort((a, b) => a.common_name.localeCompare(b.common_name));
@@ -54,7 +55,9 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
         </div>
         <select data-slot="${slot.key}">${opts}</select>
       </div>`;
-  }).join('');
+  };
+  const primarySlotsHtml = BUILD_SLOTS.filter((s) => PRIMARY_KEYS.has(s.key)).map(renderSlot).join("");
+  const secondarySlotsHtml = BUILD_SLOTS.filter((s) => !PRIMARY_KEYS.has(s.key)).map(renderSlot).join("");
 
   const citesBadges = analysis.citesFlags.length
     ? analysis.citesFlags
@@ -96,7 +99,11 @@ export function renderBuildPanel(container, allSpecies, buildState, analysis, ca
         </button>
       </div>
     </details>
-    <div class="build-slots">${slotRowsHtml}</div>
+    <div class="build-slots">${primarySlotsHtml}</div>
+    <details class="build-slot shop-details">
+      <summary class="build-slot-top" style="cursor:pointer;"><span>Bracing, Bridge, Binding &amp; Purfling</span><span class="muted">4 parts ▾</span></summary>
+      <div class="build-slots" style="margin-top:6px;">${secondarySlotsHtml}</div>
+    </details>
     <div class="freight-row">
       <span>Transport Mode:</span>
       <div class="seg-group">

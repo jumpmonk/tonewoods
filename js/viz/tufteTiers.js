@@ -23,7 +23,7 @@ export function drawTufteEconomics(container) {
         '</div>',
         `<div class="hist-nums"><strong>$${x.marketPriceUsd.toLocaleString()}</strong> <span class="muted">($${x.realizedPerHour.toFixed(0)}/hr • ${x.institutionalMultiplier.toFixed(2)}x prestige markup)</span></div>`,
         '</div>',
-        `<div class="hist-note muted">${x.context}</div>`,
+        `<details class="hist-note muted"><summary style="cursor:pointer;">Historical &amp; market context ▾</summary><div style="margin-top:3px;">${x.context}</div></details>`,
         '</div>'
       ].join('');
     })
