@@ -27,12 +27,13 @@ describe('Spatial Projection & Filtering', () => {
     expect(pt.y).toBe(200);
   });
 
-  it('filters species by region, instrument role, and CITES listing', () => {
+  it('filters species by region, instrument role, CITES listing, and active build IDs', () => {
     const sample = [
       { id: 'a', region: 'Pacific Northwest', role: 'soundboard', cites: 'None' },
       { id: 'b', region: 'Amazon & Neotropics', role: 'back_sides', cites: 'Appendix I' }
     ];
     expect(filterSpecies(sample, { region: 'Pacific Northwest' })).toHaveLength(1);
     expect(filterSpecies(sample, { cites: 'Appendix I' })[0].id).toBe('b');
+    expect(filterSpecies(sample, { cites: 'active_build', buildIds: new Set(['a']) })).toHaveLength(1);
   });
 });

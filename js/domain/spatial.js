@@ -1,7 +1,10 @@
-export function filterSpecies(speciesList, { region = 'all', role = 'all', cites = 'all' } = {}) {
+export function filterSpecies(speciesList, { region = 'all', role = 'all', cites = 'all', buildIds = null } = {}) {
   return speciesList.filter((sp) => {
     if (region !== 'all' && sp.region !== region) return false;
     if (role !== 'all' && sp.role !== role) return false;
+    if (cites === 'active_build') {
+      return buildIds ? buildIds.has(sp.id) : true;
+    }
     if (cites !== 'all' && sp.cites !== cites) return false;
     return true;
   });

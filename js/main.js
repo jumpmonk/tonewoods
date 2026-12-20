@@ -239,7 +239,8 @@ function renderDetail(filtered) {
   }
 }
 
-const getFiltered = () => filterSpecies(state.allSpecies, { region: state.region, role: state.role, cites: state.cites });
+const getActiveBuildIds = () => new Set(Object.values(state.build.selection).filter((id) => id && id !== "none"));
+const getFiltered = () => filterSpecies(state.allSpecies, { region: state.region, role: state.role, cites: state.cites, buildIds: getActiveBuildIds() });
 const getAnalysis = () => analyzeGuitarBuild(state.build.selection, state.speciesById, {
   workshop: resolveWorkshop(state.build.workshop),
   freight: state.build.freight,
@@ -272,8 +273,9 @@ function renderChartsOnly() {
     state.mapHits = mapRes.hitTargets;
     state.arcHits = mapRes.arcHits || [];
   }
-  const buildIds = new Set(Object.values(state.build.selection).filter((id) => id && id !== 'none'));
-  state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, filtered, state.selectedId, state.hoveredId, buildIds, { showHulls: state.showHulls, showClimateDrift: state.showClimateDrift, climateYear: state.climateYear });
+  const buildIds = getActiveBuildIds();
+  const ashbySpecies = filterSpecies(state.allSpecies, { region: state.region, role: state.role, cites: state.cites === "active_build" ? "all" : state.cites, buildIds });
+  state.ashbyHits = renderAshbyPlot(els.ashbyCanvas, ashbySpecies, state.selectedId, state.hoveredId, buildIds, { showHulls: state.showHulls, showClimateDrift: state.showClimateDrift, climateYear: state.climateYear });
   const acSlider = document.getElementById('acousticEpochSlider');
   const acBadge = document.getElementById('acousticEpochBadge');
   if (acSlider && Number(acSlider.value) !== state.climateYear) acSlider.value = String(state.climateYear);
